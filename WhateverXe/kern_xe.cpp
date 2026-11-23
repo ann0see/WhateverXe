@@ -7467,6 +7467,17 @@ bool XE::processDisplay13Training(KernelPatcher &patcher,size_t index,mach_vm_ad
  KernelPatcher::RouteRequest route(e.symbol,wrapDisplay13PortTraining,orgDisplay13PortTraining);
  const bool routed=patcher.routeMultipleShort(index,&route,1,address,size);patcher.clearError();
  if(!routed)return false;
+ {
+  const char *dpcd="__ZN14AppleIntelPort11getDPCDInfoEv";
+  static const uint8_t prefix[]={0x55,0x48,0x89,0xe5,0x41,0x57,0x41,0x56,0x41,0x55,0x41,0x54,0x53};
+  const auto info=patcher.solveSymbol<mach_vm_address_t>(index,dpcd,address,size);patcher.clearError();
+  bool sst=false;
+  if(info==address+0x1DE0E && !memcmp(reinterpret_cast<void *>(info),prefix,sizeof(prefix))) {
+   KernelPatcher::RouteRequest dpcdRoute(dpcd,wrapDisplay13GetDPCDInfo,orgDisplay13GetDPCDInfo);
+   sst=patcher.routeMultipleShort(index,&dpcdRoute,1,address,size);patcher.clearError();
+  }
+  IORegistryEntry::getRegistryRoot()->setProperty("WEXDisplay13ForcedSSTReady",sst);
+ }
  trainingLeaseDP13Mask=adlnOutputWiring.links();
  display13DPImage=address;
  trainingLeaseValidate=display13LeaseValidate;trainingLeasePower=display13LeasePower;trainingLeaseStop=display13LeaseStop;
@@ -7539,6 +7550,21 @@ bool XE::display13TrainingPath(void *path,uint32_t &ddi,uint32_t &pipe) {
  }
  IORecursiveLockUnlock(s->tglPathPoolLock);return found;
 }
+uint32_t XE::wrapDisplay13GetDPCDInfo(void *port) {
+ auto s=callbackXE;
+ const auto r=FunctionCast(wrapDisplay13GetDPCDInfo,s->orgDisplay13GetDPCDInfo)(port);
+ auto object=static_cast<OSObject *>(port);
+ if(object && object->getMetaClass()->getClassSize()>=0x624) {
+  auto p=static_cast<uint8_t *>(port);auto config=Display13FBMemory::field<uint32_t *>(p,0x548);
+  if(config && config[0]>=3 && config[0]<7 && (s->adlnOutputWiring.dp&(1U<<config[0])) && (p[0x1e] || p[0x117])) {
+   uint32_t record[]={1,config[0],p[0x1e],p[0x117]};
+   p[0x1e]=0;p[0x117]=0;
+   IORegistryEntry::getRegistryRoot()->setProperty("WEXDisplay13ForcedSST",record,sizeof(record));
+  }
+ }
+ return r;
+}
+
 uint32_t XE::wrapDisplay13PortTraining(void *port,void *request) {
  auto s=callbackXE;auto &c=display13FBPower;
  if(!s->display13FramingReady || display13HDMIPort(port))

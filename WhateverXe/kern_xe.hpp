@@ -222,12 +222,14 @@ private:
  bool processDisplay13FramebufferSST(KernelPatcher &,size_t,mach_vm_address_t,size_t);
  bool display13TrainingReady {},display13FramingReady {},display13ClockOrderReady {};
  mach_vm_address_t orgDisplay13PortTraining {};
+ mach_vm_address_t orgDisplay13GetDPCDInfo {};
  bool processDisplay13Training(KernelPatcher &,size_t,mach_vm_address_t,size_t);
  static bool display13LeaseValidate(void *controller,void *port,uint32_t pipe);
  static bool display13LeasePower(void *power,uint32_t pg,bool acquire);
  static bool display13LeaseStop(void *controller,void *port);
  static bool display13TrainingPath(void *path,uint32_t &ddi,uint32_t &pipe);
  static uint32_t wrapDisplay13PortTraining(void *port,void *request);
+ static uint32_t wrapDisplay13GetDPCDInfo(void *port);
  static bool display13StopTranscoder(void *port);
  static bool display13DeferClock(void *access,uint64_t reg,uint32_t value,uintptr_t caller);
 
