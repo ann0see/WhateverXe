@@ -69,6 +69,7 @@ struct KernelPatcher {
  void routeBlock(uintptr_t,const uint8_t*,size_t){}
  void clearError(){error=Error::NoError;}
 };
+static void xePmInstall(KernelPatcher &) {}
 bool PE_parse_boot_argn(const char*,void*,size_t){return false;}
 struct {
  using PatcherCallback=void(*)(void*,KernelPatcher&);

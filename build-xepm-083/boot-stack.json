@@ -1,0 +1,6617 @@
+{
+  "_ZN11DVMTCalcFix13processKernelER13KernelPatcherP10DeviceInfo": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN11DVMTCalcFix22processFramebufferKextER13KernelPatchermym": {
+    "bytes": 136,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE16xelpReadFirmwareEP11IOPCIDevice": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE15captureFirmwareEP11IOPCIDeviceRKN4XELP7ProfileE": {
+    "bytes": 968,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZL12publishBytesP11IOPCIDevicePKcPKvj": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3VBT9panelEDIDEPKvm": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3VBT5parseEPKvmNS_6FamilyEPKh": {
+    "bytes": 200,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3VBT3ddiENS_6FamilyEj": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3VBT10panelFactsEPKhmmRNS0_5PortsES2_t": {
+    "bytes": 184,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3VBT12panelMatchesEPKhS2_mS2_mS2_": {
+    "bytes": 104,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZNK4XELP3DSI4Mode5validEv": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI14parseSequencesENS0_4SpanEh": {
+    "bytes": 296,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI16validateSequenceENS0_4SpanERNS0_9SequencesE": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN6XeHost4initEv": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN6XeHost15captureFirmwareEv": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP13deviceProfileEP11IOPCIDevice": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN6XeHost13processKernelER13KernelPatcher": {
+    "bytes": 152,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN6XeHost23processLoadedDependencyER13KernelPatcherRNS0_8KextInfoE": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN6XeHost11processKextER13KernelPatchermym": {
+    "bytes": 232,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN13KernelPatcher11solveSymbolIyEET_mPKcymb": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN6XeHost11processKextER13KernelPatchermymENK3$_0clEPKc": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZL18hostFunctionExtentyym": {
+    "bytes": 136,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN17HostPowerContract9sleepSiteEPKhmmmPFmS1_mE": {
+    "bytes": 232,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZL19hostInstructionSizePKhm": {
+    "bytes": 104,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN6XeHost17wrapDisplayChangeEPvS0_P13IOFramebufferiS0_": {
+    "bytes": 152,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN17HostPowerContract11sleepFieldsEPKhmS1_mPFmS1_mEj": {
+    "bytes": 168,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN6XeHost20pendingSleepDisplaysEPv": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN6XeHost19wrapPanelSetDisplayEP9IOServiceS1_": {
+    "bytes": 152,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN6XeHost17wrapWSAAAttributeEP13IOFramebufferjj": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN17HostPowerContract6pagingEPKhmPFmS1_mE": {
+    "bytes": 200,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN13KernelPatcher11solveSymbolIPhEET_mPKcymb": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN6XeHost19wrapFramebufferInitEP13IOFramebuffer": {
+    "bytes": 248,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZNK6XeHost16dependenciesSeenEm": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN6XeHost4initEvEN3$_08__invokeEPvR13KernelPatcher": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN6XeHost4initEvEN3$_18__invokeEPvR13KernelPatchermym": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN10XELPNative10surfaceABIEPKPKhPKmbENKUljPKcmE_clEjS7_m": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN17HostPowerContract11machineLoadEPKhmRj": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN17HostPowerContract13ownerFromThisEPKhmjPFmS1_mE": {
+    "bytes": 152,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN17HostPowerContract11occurrencesEPKhmS1_mPFmS1_mE": {
+    "bytes": 152,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN3$_08__invokeEv": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_GLOBAL__sub_I_kern_start.cpp": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "tglHangPreStopBridge": {
+    "bytes": 0,
+    "kind": "static",
+    "limit": 2048
+  },
+  "tglSonomaMatrixBridge": {
+    "bytes": 0,
+    "kind": "static",
+    "limit": 2048
+  },
+  "tglTahoeMatrixBridge": {
+    "bytes": 0,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE17setHostSurfaceABIEjj": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE19tglRecordStartOrderEjPvjyyy": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE15wrapTGLRecoveryEPv": {
+    "bytes": 136,
+    "kind": "static",
+    "limit": 2048
+  },
+  "tglPmapEntryBridge": {
+    "bytes": 0,
+    "kind": "static",
+    "limit": 2048
+  },
+  "tglPmapNewBridge": {
+    "bytes": 0,
+    "kind": "static",
+    "limit": 2048
+  },
+  "tglPmapUpdateBridge": {
+    "bytes": 0,
+    "kind": "static",
+    "limit": 2048
+  },
+  "tglMontereyPmapNewBridge": {
+    "bytes": 0,
+    "kind": "static",
+    "limit": 2048
+  },
+  "tglMontereyPmapUpdateBridge": {
+    "bytes": 0,
+    "kind": "static",
+    "limit": 2048
+  },
+  "tglVenturaPmapNewBridge": {
+    "bytes": 0,
+    "kind": "static",
+    "limit": 2048
+  },
+  "tglVenturaPmapUpdateBridge": {
+    "bytes": 0,
+    "kind": "static",
+    "limit": 2048
+  },
+  "tglTahoePmapNewBridge": {
+    "bytes": 0,
+    "kind": "static",
+    "limit": 2048
+  },
+  "tglTahoePmapUpdateBridge": {
+    "bytes": 0,
+    "kind": "static",
+    "limit": 2048
+  },
+  "tglSequoiaPmapNewBridge": {
+    "bytes": 0,
+    "kind": "static",
+    "limit": 2048
+  },
+  "tglSequoiaPmapUpdateBridge": {
+    "bytes": 0,
+    "kind": "static",
+    "limit": 2048
+  },
+  "tglSonomaPmapNewBridge": {
+    "bytes": 0,
+    "kind": "static",
+    "limit": 2048
+  },
+  "tglSonomaPmapUpdateBridge": {
+    "bytes": 0,
+    "kind": "static",
+    "limit": 2048
+  },
+  "tglGuCDMAWriteSnapshot": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_117tglGuCDMABoundaryEjPVh": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "tglGuCDMAPreStartSnapshot": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "tglHostLoadSnapshot": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_112tglHostClockEPy": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_127tglAlderLakeNPublishContextEyy": {
+    "bytes": 168,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_112tglVMCaptureEjPvPVhPKy": {
+    "bytes": 136,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_112tglHostBanksEPhPy": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "tglCCSPSBridge": {
+    "bytes": 0,
+    "kind": "static",
+    "limit": 2048
+  },
+  "tglHostLoadBridge": {
+    "bytes": 0,
+    "kind": "static",
+    "limit": 2048
+  },
+  "tglGuCDMAWriteBridge": {
+    "bytes": 0,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE4initEv": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE13selectProfileERKN4XELP7ProfileE": {
+    "bytes": 136,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZNK4XELP7Profile8admittedEv": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP8kernelOSEPKc": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE6deinitEv": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE20display13BoardWiringEP9IOService": {
+    "bytes": 376,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE18prepareDSIFirmwareEP9IOService": {
+    "bytes": 440,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZNK21Display13OutputWiring9describedEv": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE13adlnBootstrapEP11IOPCIDevice": {
+    "bytes": 2696,
+    "kind": "static",
+    "limit": 5120
+  },
+  "_ZL25xelpDisplay13RenderDeviceP11IOPCIDevice": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZL19xelpDisplay13DeviceP11IOPCIDevice": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZL18xelpPhysicalMemoryP11IOPCIDevice": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN19Display13FBTopology15supportedWiringERK21Display13OutputWiringbb": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN10AlderLakeN11readDisplayIZN2XE13adlnBootstrapEP11IOPCIDeviceE6ReadIOEEvRT_bRNS_14DisplayReadoutE": {
+    "bytes": 96,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN2XE13adlnBootstrapEP11IOPCIDeviceENK3$_0clEjRj": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI13decodeReadoutIZN2XE13adlnBootstrapEP11IOPCIDeviceE3$_0EENS0_7ReadoutET_j": {
+    "bytes": 152,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE12auditDSIBootEP11IOPCIDevicePVKhyRKN10AlderLakeN14DisplayReadoutEb": {
+    "bytes": 424,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZL17xelpMemoryMatchesP11IOPCIDevice": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN13Display13Boot18normalizeDSIMirrorIZN2XE13adlnBootstrapEP11IOPCIDeviceE6ReadIOEENS_6ResultERT_RKN10AlderLakeN14DisplayReadoutEbRK21Display13OutputWiringRKN10XELPMemory6LayoutERKN4XELP3DSI7ProfileERNS_16NormalizeScratchE": {
+    "bytes": 280,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN13Display13Boot9normalizeIZN2XE13adlnBootstrapEP11IOPCIDeviceE6ReadIOEENS_6ResultERT_RKN10AlderLakeN14DisplayReadoutEbRK21Display13OutputWiringRKN10XELPMemory6LayoutERNS_16NormalizeScratchEPKN4XELP3DSI7ReadoutE": {
+    "bytes": 568,
+    "kind": "static",
+    "limit": 1280
+  },
+  "_ZN19Display13FBTopology17multiOutputWiringERK21Display13OutputWiring": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN13Display13Boot15releaseUnusedTCIZN2XE13adlnBootstrapEP11IOPCIDeviceE6ReadIOEENS_14UnusedTCResultERT_RKN10AlderLakeN14DisplayReadoutEbRK21Display13OutputWiringPKN4XELP3DSI7ReadoutE": {
+    "bytes": 184,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN19Display13FBTopology12bootstrapDDIERK21Display13OutputWiringbjjjb": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN11Display13TC4Boot7captureIZN2XE13adlnBootstrapEP11IOPCIDeviceE6ReadIOEES0_RT_bjjbj": {
+    "bytes": 120,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN10AlderLakeN18reinitializeLinearIZN2XE13adlnBootstrapEP11IOPCIDeviceE6ReadIOEENS_12LinearResultERT_RKNS_14DisplayReadoutEbjNS_11GOPProtocolEPKN11Display13TC4BootE": {
+    "bytes": 360,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN10AlderLakeN8readGGTTIZN2XE13adlnBootstrapEP11IOPCIDeviceE6ReadIOEENS_11GGTTReadoutERT_b": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN10AlderLakeN12leaseGOPGGTTIZN2XE13adlnBootstrapEP11IOPCIDeviceE6ReadIOEENS_9GGTTLeaseERT_RKNS_14DisplayReadoutEPybRKN10XELPMemory6LayoutE": {
+    "bytes": 104,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN10AlderLakeN11testScanoutIZN2XE13adlnBootstrapEP11IOPCIDeviceE6ReadIOEENS_13ScanoutResultERT_RKNS_14DisplayReadoutEPKybSC_": {
+    "bytes": 168,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP12decodeADLPGTEPKjRNS_11GTResourcesE": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN10AlderLakeN10linearPlanERKNS_14DisplayReadoutERNS_10LinearPlanEjNS_11GOPProtocolEPKN11Display13TC4BootE": {
+    "bytes": 136,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZNK11Display13TC4Boot5validEv": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI16verifyBootPrefixIZN2XE13adlnBootstrapEP11IOPCIDeviceE6ReadIOEEbRT_RNS0_4BootERKN10XELPMemory6LayoutE": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN13Display13Boot14reservedPrefixIZN2XE13adlnBootstrapEP11IOPCIDeviceE6ReadIOEEbRT_RKN10AlderLakeN14DisplayReadoutEbjRKN10XELPMemory6LayoutEPKN11Display13TC4BootENS7_11GOPProtocolE": {
+    "bytes": 168,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN10AlderLakeN7testGPUIZN2XE13adlnBootstrapEP11IOPCIDeviceE6ReadIOEENS_9GPUResultERT_PhPKySA_b": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE13xelpBindProbeEPv": {
+    "bytes": 200,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE19xelpLoadDisplayPoolEP9IOService": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE18xelpInstallHostRPSER13KernelPatchermym": {
+    "bytes": 120,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_115tglHostPMNotifyEPvjjPyPj": {
+    "bytes": 16,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE13processKernelER13KernelPatcherP10DeviceInfo": {
+    "bytes": 648,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN10AlderLakeN6readGTIZN2XE13processKernelER13KernelPatcherP10DeviceInfoE2IOEENS_9GTReadoutERT_bPjPFbPKjRN4XELP11GTResourcesEE": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN10AlderLakeN11readDisplayIZN2XE13processKernelER13KernelPatcherP10DeviceInfoE2IOEEvRT_bRNS_14DisplayReadoutE": {
+    "bytes": 64,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN10AlderLakeN6readGTIZN2XE13processKernelER13KernelPatcherP10DeviceInfoE2IO_0EENS_9GTReadoutERT_bPjPFbPKjRN4XELP11GTResourcesEE": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP13decodeSmallGTEPKjRNS_11GTResourcesE": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP12decodeTGLGT2EPKjRNS_11GTResourcesE": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_112tglVMPrepareER13KernelPatcherP11IOPCIDevice": {
+    "bytes": 296,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_116tglPrepareMMIOUCER13KernelPatcherP11IOPCIDevice": {
+    "bytes": 568,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_116tglUpdateMMIOMapEP11IOMemoryMap": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE17tglLoadHDMIWiringEP9IOService": {
+    "bytes": 216,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZNK2XE15isGraphicsStackEm": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZNK2XE12isIntelDonorEm": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZNK2XE18isIntelFramebufferEm": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZNK2XE21requiresIntelProviderEv": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZNK2XE15isIntelProviderEm": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE11processKextER13KernelPatchermym": {
+    "bytes": 152,
+    "kind": "static",
+    "limit": 256
+  },
+  "_ZN2XE19processADLPLoadOnlyER13KernelPatchermym": {
+    "bytes": 264,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE22processFramebufferKextER13KernelPatchermym": {
+    "bytes": 152,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE36processAlderLakeNRejectedAcceleratorER13KernelPatchermym": {
+    "bytes": 104,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE25processAlderLakeNLoadOnlyER13KernelPatchermym": {
+    "bytes": 280,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE21processTGLAcceleratorER13KernelPatchermym": {
+    "bytes": 2264,
+    "kind": "static",
+    "limit": 6144
+  },
+  "_ZN2XE27processDisplay13FramebufferER13KernelPatchermym": {
+    "bytes": 872,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE23wrapAlderLakeNPowerInitEPvS0_": {
+    "bytes": 552,
+    "kind": "static",
+    "limit": 1280
+  },
+  "_ZN2XE24wrapAlderLakeNPowerGetPGEPvj": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE24wrapAlderLakeNPowerPutPGEPvj": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE25wrapAlderLakeNPowerGetDDIEPvj": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE25wrapAlderLakeNPowerPutDDIEPvj": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE25wrapAlderLakeNPowerGetAUXEPvj": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE25wrapAlderLakeNPowerPutAUXEPvj": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE23wrapAlderLakeNClockInitEP9IOService": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE24wrapAlderLakeNClockProbeEP9IOService": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE22wrapAlderLakeNClockSetEP9IOServicey": {
+    "bytes": 408,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE29wrapAlderLakeNScanoutAllocateEP9IOService": {
+    "bytes": 408,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE26wrapAlderLakeNScanoutSetupEP9IOService": {
+    "bytes": 632,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE22wrapAlderLakeNApertureEP9IOServicei": {
+    "bytes": 280,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE27wrapAlderLakeNSetupWorkLoopEP9IOServiceP10IOWorkLoop": {
+    "bytes": 888,
+    "kind": "static",
+    "limit": 1536
+  },
+  "_ZN2XE31processDisplay13FramebufferDBUFER13KernelPatchermym": {
+    "bytes": 568,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE37processDisplay13FramebufferWatermarksER13KernelPatchermym": {
+    "bytes": 152,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE36processDisplay13FramebufferWMBackendER13KernelPatchermym": {
+    "bytes": 440,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE30processDisplay13FramebufferIRQER13KernelPatchermym": {
+    "bytes": 328,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE36processDisplay13FramebufferLifecycleER13KernelPatchermym": {
+    "bytes": 504,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE33processDisplay13FramebufferOutputER13KernelPatchermym": {
+    "bytes": 728,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE21processDisplay13PanelER13KernelPatchermym": {
+    "bytes": 184,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE29processDisplay13FramebufferTCER13KernelPatchermym": {
+    "bytes": 440,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE24processDisplay13TrainingER13KernelPatchermym": {
+    "bytes": 152,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE30processDisplay13FramebufferGTTER13KernelPatchermym": {
+    "bytes": 280,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE35processDisplay13FramebufferTopologyER13KernelPatchermym": {
+    "bytes": 216,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE24processDisplay13DSIModesER13KernelPatchermym": {
+    "bytes": 744,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE32processDisplay13NativeAttributesER13KernelPatchermym": {
+    "bytes": 328,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE23processDSINativeWritersER13KernelPatchermym": {
+    "bytes": 200,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE28processDSINativeTransactionsER13KernelPatchermym": {
+    "bytes": 360,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE23processDisplay13DSIBootER13KernelPatchermym": {
+    "bytes": 136,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE24processDisplay13DSICacheER13KernelPatchermym": {
+    "bytes": 184,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZNK2XE18display13AvailableEv": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE27wrapAlderLakeNEngineDisableEPv": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE27wrapAlderLakeNPowerOverrideEPvb": {
+    "bytes": 584,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE26wrapAlderLakeNPowerRestoreEPvb": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE26wrapAlderLakeNClockDisableEP9IOService": {
+    "bytes": 200,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE28wrapAlderLakeNClockCalculateEP9IOServicey": {
+    "bytes": 136,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE25wrapAlderLakeNScanoutFreeEP9IOService": {
+    "bytes": 520,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE28wrapAlderLakeNDisableDisplayEP9IOServiceS1_P8OSObjecth": {
+    "bytes": 312,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE22processDSIPathDisposalER13KernelPatchermym": {
+    "bytes": 184,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE22wrapAlderLakeNFreePathEP9IOServiceP8OSObject": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE26processDisplay13RetirementER13KernelPatchermym": {
+    "bytes": 232,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN19Display13Retirement5patchERA47_hm": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE20retireDisplay13PathsEPv": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE26wrapDisplay13FreeResourcesEPv": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE30wrapDisplay13AllocateResourcesEPv": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE26display13RetirementHealthyEv": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN2XE20retireDisplay13PathsEPvENK3$_0clEv": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE20releaseDisplay13PathEP9IOServiceP8OSObject": {
+    "bytes": 280,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_19adlnFaultERbjj": {
+    "bytes": 312,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE25retireDisplay13ControllerEPv": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE26wrapAlderLakeNEngineEnableEPv": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE25wrapAlderLakeNPrimaryDBUFEP8OSObjectjjb": {
+    "bytes": 328,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE23wrapDisplay13CursorDBUFEP8OSObject": {
+    "bytes": 232,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE29wrapAlderLakeNPlanarDBUFWriteEPvyj": {
+    "bytes": 232,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE25wrapAlderLakeNDefaultDBUFEP9IOService": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE27wrapAlderLakeNOptimizedDBUFEP9IOService": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE25wrapAlderLakeNLatencyInitEP9IOService": {
+    "bytes": 232,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE26wrapAlderLakeNPlaneWMSetupEP8OSObjectS1_": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE26wrapDisplay13CursorWMSetupEP8OSObjectS1_": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE27wrapAlderLakeNPlaneWMEnableEP8OSObjectb": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE27wrapDisplay13CursorWMEnableEP8OSObjectb": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE24wrapDisplay13WMArmUpdateEP9IOService": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 256
+  },
+  "_ZN2XE25wrapAlderLakeNMailboxReadEP9IOServicej": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE29wrapAlderLakeNMailboxReadDataEP9IOServicejj": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE26wrapAlderLakeNMailboxWriteEP9IOServicejjb": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE25wrapAlderLakeNPipeWMSetupEP9IOServiceS1_P8OSObjectPv": {
+    "bytes": 168,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE24wrapDisplay13FBEnableIRQEP9IOService": {
+    "bytes": 664,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE25wrapDisplay13FBDisableIRQEP9IOService": {
+    "bytes": 312,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE27wrapDisplay13FBConfigureVBLEP9IOServiceS1_P8OSObjectbb": {
+    "bytes": 104,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE24wrapDisplay13FBProcessDEEP9IOServicePjS2_S2_": {
+    "bytes": 120,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE25wrapDisplay13FBProcessIRQEP9IOService": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE20wrapDisplay13FBSWIRQEP9IOServiceP22IOInterruptEventSourcei": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN19Display13FBTopology15excludedHotplugEPKvjRK21Display13OutputWiring": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14Display13FBIRQ21restoreAfterPowerLossIN12_GLOBAL__N_116Display13FBIRQIOEEENS_6StatusERT_RNS_5StateEj": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14Display13FBIRQ10deferRearmIN12_GLOBAL__N_116Display13FBIRQIOEEEbRT_RKNS_5StateEj": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14Display13FBIRQ15readActivePipesIN12_GLOBAL__N_116Display13FBIRQIOEEENS_11ActivePipesERT_jRKN19Display13Transcoder8BindingsE": {
+    "bytes": 16,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14Display13FBIRQ17extendActivePipesIN12_GLOBAL__N_116Display13FBIRQIOEEENS_6StatusERT_RNS_5StateEj": {
+    "bytes": 120,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14Display13FBIRQ6enableIN12_GLOBAL__N_116Display13FBIRQIOEEENS_6StatusERT_RNS_5StateEjjjjj": {
+    "bytes": 120,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_112adlnSharedGTEPKv": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_112adlnIRQCacheEP9IOServiceRNS_16Display13FBIRQIOE": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_123display13FBAssociationsEPKvmS1_mm": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_124display13FBExpectedOwnerEPKv": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN19Display13Transcoder7runningIN12_GLOBAL__N_116Display13FBIRQIOEEEbRT_jRKNS_8BindingsE": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14Display13FBIRQ6vblankIN12_GLOBAL__N_116Display13FBIRQIOEEENS_6StatusERT_RNS_5StateEjb": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE21wrapAlderLakeNGTTReadEP9IOServicePVvm": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE22wrapAlderLakeNDSBSetupEP9IOService": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE25wrapDisplay13FBMemoryInitEP9IOService": {
+    "bytes": 392,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE24wrapDisplay13CursorSetupEP9IOService": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE34processAlderLakeNSharedReservationER13KernelPatchermym": {
+    "bytes": 136,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE23processAlderLakeNSysMemER13KernelPatchermym": {
+    "bytes": 168,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE36wrapDisplay13FramebufferPlatformCallEP9IOServicePK8OSSymbolbPvS5_S5_S5_": {
+    "bytes": 312,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE28wrapAlderLakeNSysMemAllocateEP9IOServicej": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE24wrapAlderLakeNSysMemFreeEP9IOServicej": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE19adlnSysMemOperationEP9IOServicejb": {
+    "bytes": 584,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN17Display13FBMemory4poolEPKvj": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN2XE19adlnSysMemOperationEP9IOServicejbENK3$_1clEv": {
+    "bytes": 200,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_115adlnSysMemClaimEP9IOServicej": {
+    "bytes": 136,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN17Display13FBMemory10poolLayoutEPKvmy": {
+    "bytes": 152,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_115adlnSysMemOwnerEP9IOServiceRKN17Display13FBMemory4PoolE": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN17Display13FBMemory10singlePathIP8OSObjectEET_PKv": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_122adlnInspectPathBindingEP9IOServiceP8OSObjectPKvRK21Display13OutputWiringb": {
+    "bytes": 184,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN17Display13FBSysMem6removeIZN2XE19adlnSysMemOperationEP9IOServicejbE2IOEENS_6ResultERT_RKN17Display13FBMemory10PoolLayoutEjPKyjy": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN17Display13FBSysMem7installIZN2XE19adlnSysMemOperationEP9IOServicejbE2IOEENS_6ResultERT_RKN17Display13FBMemory10PoolLayoutEjPyjy": {
+    "bytes": 104,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE30adlnRequestedSharedReservationEP9IOService": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN17Display13FBMemory24publishSharedReservationERKNS_17SharedReservationEPvmb": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE24adlnSetupAuxiliaryMemoryEP9IOServiceb": {
+    "bytes": 184,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14Display13FBGTT7installIN12_GLOBAL__N_116Display13FBGTTIOEEEbRT_yjjbyyRjy": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE30wrapAlderLakeNGetOSInformationEP9IOService": {
+    "bytes": 600,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE23wrapAlderLakeNPortStateEP8OSObject": {
+    "bytes": 200,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN10XELPMemory11displayPoolERKNS_6LayoutEjj": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN17Display13FBMemory14setDisplayPoolEPvS0_mj": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE15resetPanelDepthEv": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE22wrapDisplay13ProbeModeEP8OSObject": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE14setDSIPortModeEP8OSObjectj": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN19Display13FBTopology8selectedEPKvS1_RK21Display13OutputWiring": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE17display13TCTargetEP8OSObjectb": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZNK21Display13OutputWiring7matchesEPKj": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE19wrapDisplay13TCModeEP8OSObjectj": {
+    "bytes": 440,
+    "kind": "static",
+    "limit": 1024
+  },
+  "_ZN11Display13TC4Boot7captureIN12_GLOBAL__N_117Display13FBBootIOEEES0_RT_bjjbj": {
+    "bytes": 168,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZNK14Display13Power12NativeBridge10retainsDDIEj": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN19Display13FBTopology7bootDDIERK21Display13OutputWiringjb": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZNK11Display13TC4Boot9unchangedIN12_GLOBAL__N_117Display13FBBootIOEEEbRT_": {
+    "bytes": 120,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN10AlderLakeN11readDisplayIN12_GLOBAL__N_117Display13FBBootIOEEEvRT_bRNS_14DisplayReadoutE": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN10AlderLakeN17dpSourceUnchangedIN12_GLOBAL__N_117Display13FBBootIOEEEbRT_RKNS_14DisplayReadoutEjjjPKN11Display13TC4BootEb": {
+    "bytes": 152,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE27framebufferLinkRequirementsEPvj": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN11Display13TC4Mode7connectIZN2XE19wrapDisplay13TCModeEP8OSObjectjE2IOEENS0_6ChangeERT_mmjj": {
+    "bytes": 136,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN11Display13TC4Mode10disconnectIZN2XE19wrapDisplay13TCModeEP8OSObjectjE2IOEENS0_6ChangeERT_mmj": {
+    "bytes": 104,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE20drainDisplay13TCModeEj": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE27wrapDisplay13TCEnableClocksEPvS0_S0_Pj": {
+    "bytes": 296,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE16comboClockTargetEPvS0_S0_": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE15comboBeginClockEPvS0_bRbS0_": {
+    "bytes": 168,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE13comboEndClockEv": {
+    "bytes": 136,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN11Display13TC7DPClock9calculateEjj": {
+    "bytes": 120,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZNK11Display13TC14DPRetainedLink7matchesIN12_GLOBAL__N_115Display13FBTCIOEEEbRT_RKNS_4PortERKNS_9TMDSClockEj": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN11Display13TC8DPSignal9startLinkIN12_GLOBAL__N_115Display13FBTCIOEEEbRT_RKNS_4PortERKNS_7DPClockEjPNS_5Clock9LinkStageEjj": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN11Display13TC9TMDSClock10nativeRateEPKjj": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN11Display13TC9TMDSClock9calculateEjj": {
+    "bytes": 176,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN11Display13TC5Clock9startLinkIN12_GLOBAL__N_115Display13FBTCIOEEEbRT_RKNS_4PortERKNS_9TMDSClockEjPNS0_9LinkStageE": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE28wrapDisplay13TCDisableClocksEPvS0_S0_": {
+    "bytes": 136,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE23display13StopTranscoderEPv": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE21wrapDisplay13TCSignalEPvjjS0_": {
+    "bytes": 152,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_115Display13FBTCIO5ownedEj": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_115Display13FBTCIO8linkHeldEv": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN11Display13TC8DPSignal7programIN12_GLOBAL__N_115Display13FBTCIOEEEbRT_RKNS_4PortEjjjj": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE22wrapDisplay13DPLightUpEPvS0_S0_PKv": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE22wrapDisplay13TCLightUpEPvS0_S0_PKv": {
+    "bytes": 200,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE23wrapDisplay13DPLaneMaskEPv": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE24wrapDisplay13DPPhyGatingEPvb": {
+    "bytes": 136,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_115Display13FBTCIO13retainedOwnedEj": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_115Display13FBTCIO9quiescentEj": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN11Display13TC3PHY6accessIN12_GLOBAL__N_115Display13FBTCIOEEEbRT_RKNS_4PortEjjRjb": {
+    "bytes": 104,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE24wrapDisplay13DPPortWriteEPvjj": {
+    "bytes": 168,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN11Display13TC8DPSignal10bufferRateEjRj": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN11Display13TC8DPSignal13prepareBufferIN12_GLOBAL__N_115Display13FBTCIOEEEbRT_RKNS_4PortEPjS9_": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE22wrapDisplay13TCSetModeEPvS0_PKv": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZL18dsiLifecycleTargetP9IOServiceP8OSObject": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE18wrapDisplay13GMBusEP9IOServicejjPv": {
+    "bytes": 296,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE22wrapDisplay13GMBusReadEPvy": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE23wrapDisplay13GMBusWriteEPvyj": {
+    "bytes": 248,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE21wrapDisplay13FBEnableEP9IOService": {
+    "bytes": 248,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE28wrapAlderLakeNConnectionAttrEP9IOServiceijPm": {
+    "bytes": 264,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE21wrapAlderLakeNPortDDCEP8OSObjectjPhb": {
+    "bytes": 152,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE18wrapDisplay13FBDDCEP9IOServiceijjjPhPy": {
+    "bytes": 296,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE32processDisplay13FramebufferColorER13KernelPatchermym": {
+    "bytes": 184,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE30processDisplay13FramebufferSSTER13KernelPatchermym": {
+    "bytes": 312,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE30processDisplay13FramebufferAUXER13KernelPatchermym": {
+    "bytes": 248,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE20wrapDisplay13ReadAUXEPvjS0_j": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE21wrapDisplay13WriteAUXEPvjS0_j": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE19wrapDisplay13I2CAUXEPvjPjjh": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE19wrapDisplay13RunAUXEPvjPjjb": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE17display13AUXReadyEPvbb": {
+    "bytes": 104,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZL22adlnWriterMappingBoundv": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14Display13Power12NativeBridge15beginAUXCommandIN12_GLOBAL__N_118Display13FBPowerIOEEEbRT_j": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE26processFramebufferTrainingER13KernelPatchermym": {
+    "bytes": 424,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE20wrapTGLTrainingBeginEPvS0_": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE15wrapTGLTrainingEPvS0_S0_": {
+    "bytes": 360,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE18wrapTGLTrainingEndEPvS0_": {
+    "bytes": 120,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE22wrapTGLAllocatePathAnyEv": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE24wrapTGLAllocatePathFixedEj": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE15wrapTGLFreePathEPv": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE14wrapTGLAddPathEPvj": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE28wrapTGLAllocatePathResourcesEPvjj": {
+    "bytes": 120,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE21wrapTGLControllerStopEPvP9IOService": {
+    "bytes": 136,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE17wrapTGLPathLookupEPv": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE25wrapDisplay13PortTrainingEPvS0_": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE24wrapDisplay13GetDPCDInfoEPv": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE22display13LeaseValidateEPvS0_j": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE19display13LeasePowerEPvjb": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE18display13LeaseStopEPvS0_": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE24wrapDisplay13DisablePortEPv": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE16display13SSTPortEPv": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZNK14Display13Power12NativeBridge8pipeHeldIN12_GLOBAL__N_118Display13FBPowerIOEEEbRT_j": {
+    "bytes": 16,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE18adlnPowerReferenceEPvjj": {
+    "bytes": 1208,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN2XE18display13LeaseStopEPvS0_ENK3$_0clEv": {
+    "bytes": 104,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE21display13TrainingPathEPvRjS1_": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN17Display13FBMemory12associationsEPKvmS1_mmbm": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE17display13HDMIPortEPv": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE19display13DeferClockEPvyjm": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE28wrapDisplay13TrainingPatternEPvj": {
+    "bytes": 136,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE25wrapDisplay13SignalLevelsEPvjjS0_": {
+    "bytes": 120,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE23wrapDisplay13EnablePortEPv": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE20display13MainLinkAUXEPvbb": {
+    "bytes": 104,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14Display13Power11MainLinkAUX5beginIN12_GLOBAL__N_118Display13FBPowerIOEEENS_6ResultERT_RNS_12NativeBridgeEmj": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14Display13Power11MainLinkAUX3endIN12_GLOBAL__N_118Display13FBPowerIOEEENS_6ResultERT_RNS_12NativeBridgeEmj": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZNK14Display13Power12NativeBridge7ddiHeldIN12_GLOBAL__N_118Display13FBPowerIOEEEbRT_j": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZNK14TGLComboSignal7programIZN2XE25wrapDisplay13SignalLevelsEPvjjS2_E3$_0ZNS1_25wrapDisplay13SignalLevelsES2_jjS2_E3$_1EEbT_T0_": {
+    "bytes": 168,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN2XE28wrapDisplay13TrainingPatternEPvjENK3$_0clEb": {
+    "bytes": 136,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZNK21Display13OutputWiring7usesDDCEj": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_116adlnObserveGMBusEbyjmm": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE24wrapAlderLakeNGammaTableEPvPt": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE21wrapAlderLakeNGamma10EPvS0_j": {
+    "bytes": 1144,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE22wrapAlderLakeNPreGammaEPvS0_j": {
+    "bytes": 664,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZL24adlnArbitrationSerializePvS_P11OSSerialize": {
+    "bytes": 232,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE24comboClockTranslateWriteEPvRmRjm": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN11Display13WM18arbitrationControlEj": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE22processFramebufferAGDCER13KernelPatchermym": {
+    "bytes": 200,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE25wrapFramebufferUserClientEP9IOServicePvS2_jPS2_": {
+    "bytes": 152,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE27wrapFramebufferAGDCCallbackEP9IOServicejmj": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE25processDisplay13TrialAGDCER13KernelPatchermym": {
+    "bytes": 152,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE24wrapDisplay13TrialCommitEPvS0_S0_": {
+    "bytes": 168,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE13tglResourceFBEPvj": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE28observeFramebufferUserClientEPvjPS0_j": {
+    "bytes": 184,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE8tglTraceEjjbjjjy": {
+    "bytes": 200,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZL20adlnFrontendSnapshotP9IOServiceRA16_y": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE15cachePanelDepthEPvjPKhj": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE27prepareDisplay13BootScanoutEP11IOPCIDevice": {
+    "bytes": 1496,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI16verifyBootPrefixIZN2XE27prepareDisplay13BootScanoutEP11IOPCIDeviceE2IOEEbRT_RNS0_4BootERKN10XELPMemory6LayoutE": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN10AlderLakeN11readDisplayIZN2XE27prepareDisplay13BootScanoutEP11IOPCIDeviceE2IOEENS_14DisplayReadoutERT_b": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN11Display13TC4Boot7captureIZN2XE27prepareDisplay13BootScanoutEP11IOPCIDeviceE2IOEES0_RT_bjjbj": {
+    "bytes": 120,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN13Display13Boot13prepareLinearIZN2XE27prepareDisplay13BootScanoutEP11IOPCIDeviceE2IOEEN10AlderLakeN12LinearResultERT_RKNS5_14DisplayReadoutEbjRKN10XELPMemory6LayoutEPKN11Display13TC4BootENS5_11GOPProtocolE": {
+    "bytes": 376,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE29wrapDisplay13FramebufferStartEP9IOServiceS1_": {
+    "bytes": 376,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP15DisplayContract4nameEy": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_120adlnGTPowerSerializeEPvS0_P11OSSerialize": {
+    "bytes": 184,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_124display13FBInspectMemoryEP9IOServicebjb": {
+    "bytes": 296,
+    "kind": "static",
+    "limit": 1536
+  },
+  "_ZN2XE16adoptDSIBootPathEP9IOServiceP8OSObject": {
+    "bytes": 104,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN10AlderLakeN14adoptDPBootAUXIN12_GLOBAL__N_117Display13FBBootIOEEEN14Display13Power6ResultERT_RKNS_14DisplayReadoutERNS3_12NativeBridgeERNS3_11MainLinkAUXEmjb": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14Display13Power12NativeBridge13adoptBootPathEmjj": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14Display13Power13publishObjectERKNS_12NativeBridgeEPvmS3_m": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_122display13FBPowerRecordERA32_yjjRKN14Display13Power6ResultE": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_122adlnPublishPowerRecordEPKcRA32_y": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE22dsiSharedWriterStoppedEP9IOServicej": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN17Display13FBMemory17identityAvailableIN12_GLOBAL__N_122Display13FBPipeContextEEEbRA3_KT_PKvj": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN17Display13FBMemory13allocatedSlotEPKvS1_": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_117adlnPublishMemoryEPKcjPvjb": {
+    "bytes": 120,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12TGLFBBinding7publishERNS_13PublishedPathEmmRKNS_7ReadoutEj": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14Display13FBIRQ16consumersStoppedIN12_GLOBAL__N_116Display13FBIRQIOEEEbRT_jRKN19Display13Transcoder8BindingsE": {
+    "bytes": 48,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE19adlnFreeStoppedPipeEP9IOService": {
+    "bytes": 520,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN17Display13FBMemory4sameERKNS_4PoolES2_": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_117adlnSharedBindingEPKvS1_": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_119adlnBeginClockGuardERNS_21Display13FBClockGuardE": {
+    "bytes": 504,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN13Display13DBUF4stopIN12_GLOBAL__N_117Display13FBDBUFIOEEENS_6StatusERT_RNS_5StateE": {
+    "bytes": 168,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_116adlnInvalidateWMEv": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_117adlnEndClockGuardERNS_21Display13FBClockGuardEb": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14Display13FBIRQ15parkStoppedPipeIN12_GLOBAL__N_116Display13FBIRQIOEEENS_6StatusERT_RNS_5StateEjjjj": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN13Display13DBUF8stopPipeIN12_GLOBAL__N_117Display13FBDBUFIOEEENS_6StatusERT_RNS_5StateEj": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN17Display13FBMemory12slotReturnedEjjjjjjj": {
+    "bytes": 16,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN17Display13FBMemory12poolReturnedERKNS_4PoolES2_j": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN13Display13DBUF6detachIN12_GLOBAL__N_117Display13FBDBUFIOEEENS_6StatusERT_RNS_5StateEj": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE14disposeDSIPathEP9IOServiceP8OSObject": {
+    "bytes": 280,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_117adlnInspectSysMemEP9IOServiceS1_jRKN17Display13FBMemory10PoolLayoutE": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE16adlnClockReadoutEP9IOService": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14Display13Clock4readIZN2XE16adlnClockReadoutEP9IOServiceE2IOEENS_7ReadoutERT_NS_7VariantE": {
+    "bytes": 80,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE16adlnSetDualClockEP9IOServicey": {
+    "bytes": 792,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN11Display13WM9busyPipesIN12_GLOBAL__N_122Display13FBPipeContextELj3EEEjRAT0__KT_b": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14Display13Clock4readIN12_GLOBAL__N_118Display13FBClockIOEEENS_7ReadoutERT_NS_7VariantE": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE17adlnVerifyWMLatchEP9IOServiceyy": {
+    "bytes": 232,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14Display13Clock3setIN12_GLOBAL__N_118Display13FBClockIOEEENS_6ChangeERT_yNS_10ConditionsENS_7VariantE": {
+    "bytes": 168,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN2XE16adlnSetDualClockEP9IOServiceyENK3$_0clERj": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN11Display13WM19clockConsumersReadyIN12_GLOBAL__N_122Display13FBPipeContextELj3EEEbRAT0__KT_jy": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14Display13Clock4stopIN12_GLOBAL__N_118Display13FBClockIOEEENS_6ChangeERT_NS_10ConditionsENS_7VariantE": {
+    "bytes": 152,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE11adlnMailboxEP9IOServicejjjb": {
+    "bytes": 152,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE11adlnWMSetupEP8OSObjectS1_b": {
+    "bytes": 1208,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12TGLFBBinding7inspectERKNS_7ObjectsEPKvRK21Display13OutputWiringb": {
+    "bytes": 120,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN13Display13DBUF11hardwareRawERKNS_5StateEjNS_5RangeE": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN13Display13DBUF13hardwareRangeERKNS_5StateEjj": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN13Display13DBUF6slicesENS_5RangeE": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN11Display13WM4planEjjyjRKNS_7LatencyEbbj": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE14quiesceDSIPathEP9IOServiceS1_P8OSObjectb": {
+    "bytes": 824,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE12adlnWMEnableEP8OSObjectbb": {
+    "bytes": 584,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN11Display13WM7programIZN2XE12adlnWMEnableEP8OSObjectbbE2IOEENS_7ProgramERT_RKNS_4PlanEbbj": {
+    "bytes": 152,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN19Display13Transcoder7controlIN12_GLOBAL__N_117Display13FBDBUFIOEEEjRT_jRKNS_8BindingsE": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN11Display13WM9clockFitsERKNS_8SnapshotEy": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN11Display13WM5latchIZN2XE17adlnVerifyWMLatchEP9IOServiceyyE2IOEENS_5LatchERT_RKNS_8SnapshotE": {
+    "bytes": 248,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE20display13WMArmUpdateEP9IOService": {
+    "bytes": 1960,
+    "kind": "static",
+    "limit": 2816
+  },
+  "_ZN2XE22dsiNativeUpdateAllowedEP9IOService": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE27enableDisplay13EngineLockedEPv": {
+    "bytes": 536,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14Display13Power7acquireIN12_GLOBAL__N_118Display13FBPowerIOEEENS_6ResultERT_RNS_5StateERNS_5LeaseEjb": {
+    "bytes": 136,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN13Display13DBUF12resumeEngineIN12_GLOBAL__N_117Display13FBDBUFIOEEENS_6StatusERT_RNS_5StateE": {
+    "bytes": 120,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE19stopDisplay13EngineEPvb": {
+    "bytes": 744,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN2XE19stopDisplay13EngineEPvbENK3$_0clEv": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14Display13FBIRQ17beginPowerReleaseIN12_GLOBAL__N_116Display13FBIRQIOEEENS_6StatusERT_RNS_5StateERNS_17PowerReleaseScopeEjjjjjjj": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14Display13FBIRQ9quiescentIN12_GLOBAL__N_116Display13FBIRQIOEEEbRT_RKNS_5StateEjj": {
+    "bytes": 32,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14Display13Power7releaseIN12_GLOBAL__N_118Display13FBPowerIOEEENS_6ResultERT_RNS_5StateERNS_5LeaseE": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14Display13FBIRQ15endPowerReleaseIN12_GLOBAL__N_116Display13FBIRQIOEEENS_6StatusERT_RNS_5StateERNS_17PowerReleaseScopeE": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN2XE19stopDisplay13EngineEPvbENK3$_1clEv": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE25finishDisplay13TCShutdownEPv": {
+    "bytes": 120,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14Display13Power12NativeBridge7suspendIN12_GLOBAL__N_118Display13FBPowerIOEEENS_6ResultERT_": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE31restoreDisplay13ResourcesLockedEPvb": {
+    "bytes": 472,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14Display13Power7restoreIN12_GLOBAL__N_117Display13FBBootIOEZN2XE31restoreDisplay13ResourcesLockedEPvbE3$_0EENS_6ResultERT_RNS_5StateEbT0_": {
+    "bytes": 104,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14Display13FBIRQ16consumersStoppedIN12_GLOBAL__N_117Display13FBBootIOEEEbRT_jRKN19Display13Transcoder8BindingsE": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14Display13Power11restoreGGTTIZN2XE31restoreDisplay13ResourcesLockedEPvbE3$_1ZNS1_31restoreDisplay13ResourcesLockedES2_bE3$_2EEbT_T0_": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE21restoreDisplay13PortsEP9IOServicej": {
+    "bytes": 136,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE20prepareDisplay13WakeEP9IOService": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZNK11Display13TC4Port6altHPDEjj": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN13Display13DBUF11bindOffPipeIN12_GLOBAL__N_117Display13FBDBUFIOEEENS_6StatusERT_RNS_5StateEj": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN13Display13DBUF10toAbsoluteERKNS_5StateEjNS_5RangeE": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN13Display13DBUF14preparePrimaryIN12_GLOBAL__N_117Display13FBDBUFIOEEENS_6StatusERT_RNS_5StateEjjj": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN13Display13DBUF13finishPrimaryIN12_GLOBAL__N_117Display13FBDBUFIOEEENS_6StatusERT_RNS_5StateEj": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN13Display13DBUF18pendingHardwareRawERKNS_5StateEj": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN13Display13DBUF13prepareCursorIN12_GLOBAL__N_117Display13FBDBUFIOEEENS_6StatusERT_RNS_5StateEj": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN13Display13DBUF12finishCursorIN12_GLOBAL__N_117Display13FBDBUFIOEEENS_6StatusERT_RNS_5StateEj": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE13adlnSetupDBUFEP9IOServiceb": {
+    "bytes": 136,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE17adlnSetupDBUFPipeEP9IOServiceS1_jb": {
+    "bytes": 456,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN13Display13DBUF10pipeLayoutIN12_GLOBAL__N_117Display13FBDBUFIOEEENS_6LayoutERT_RKNS_5StateEj": {
+    "bytes": 120,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN13Display13DBUF16singlePipeLayoutIN12_GLOBAL__N_117Display13FBDBUFIOEEENS_6LayoutERT_RKNS_5StateE": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN13Display13DBUF10toHardwareERKNS_5StateEjNS_5RangeE": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI13bootUnchangedIN12_GLOBAL__N_117Display13FBBootIOEEEbRT_RKNS0_4BootERKN10XELPMemory6LayoutE": {
+    "bytes": 104,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14Display13Power12NativeBridge5beginIN12_GLOBAL__N_118Display13FBPowerIOEEENS_6ResultERT_jj": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN10AlderLakeN13holdDPBootAUXIN12_GLOBAL__N_117Display13FBBootIOEEEN14Display13Power6ResultERT_RKNS_14DisplayReadoutERNS3_12NativeBridgeERNS3_11MainLinkAUXEjb": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE16bindDSIResourcesEP9IOService": {
+    "bytes": 104,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN13Display13DBUF14captureCreditsIN12_GLOBAL__N_117Display13FBDBUFIOEEENS_6StatusERT_RNS_5StateE": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14Display13FBIRQ14quiescentPipesIN12_GLOBAL__N_116Display13FBIRQIOEEEbRT_RKNS_5StateEjjj": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14Display13Power12NativeBridge5getPGIN12_GLOBAL__N_118Display13FBPowerIOEEENS_6ResultERT_j": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14Display13Power12NativeBridge5putPGIN12_GLOBAL__N_118Display13FBPowerIOEEENS_6ResultERT_j": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14Display13Power12NativeBridge6getDDIIN12_GLOBAL__N_118Display13FBPowerIOEEENS_6ResultERT_j": {
+    "bytes": 120,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14Display13Power12NativeBridge6putDDIIN12_GLOBAL__N_118Display13FBPowerIOEEENS_6ResultERT_j": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14Display13Power12NativeBridge6getAUXIN12_GLOBAL__N_118Display13FBPowerIOEEENS_6ResultERT_j": {
+    "bytes": 120,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14Display13Power12NativeBridge6putAUXIN12_GLOBAL__N_118Display13FBPowerIOEEENS_6ResultERT_j": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE38wrapAlderLakeNRejectedAcceleratorProbeEP9IOServiceS1_Pi": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE26rejectADLPFramebufferProbeEP9IOServiceS1_Pi": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE26rejectADLPAcceleratorProbeEP9IOServiceS1_Pi": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE15rejectADLPStartEP9IOServiceS1_": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE23wrapTGLAcceleratorProbeEP9IOServiceS1_Pi": {
+    "bytes": 120,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE23wrapTGLAcceleratorStartEP9IOServiceS1_": {
+    "bytes": 120,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE31processAlderLakeNParentBoundaryER13KernelPatchermym": {
+    "bytes": 184,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE29wrapAlderLakeNConfigureDeviceEP9IOServiceP11IOPCIDevice": {
+    "bytes": 104,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE22processXELPMemoryStageER13KernelPatchermym": {
+    "bytes": 200,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE28processAlderLakeNConfigStageER13KernelPatchermym": {
+    "bytes": 104,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE27processAlderLakeNEventStageER13KernelPatchermym": {
+    "bytes": 136,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE21processDisplay13StageER13KernelPatchermym": {
+    "bytes": 120,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE29processAlderLakeNTaskBoundaryER13KernelPatchermym": {
+    "bytes": 104,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE29wrapAlderLakeNNewEventMachineEP9IOService": {
+    "bytes": 120,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE23wrapAlderLakeNEventInitEPvP9IOServiceji": {
+    "bytes": 120,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE31wrapAlderLakeNNewDisplayMachineEP9IOService": {
+    "bytes": 104,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE17wrapDisplay13InitEPvP9IOService": {
+    "bytes": 104,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE27wrapAlderLakeNNewStatisticsEP9IOService": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE24wrapAlderLakeNKernelTaskEP9IOService": {
+    "bytes": 104,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE22processDSIBackingHooksER13KernelPatchermym": {
+    "bytes": 184,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZL26tglInstallSonomaSurfaceABIR13KernelPatchermymb": {
+    "bytes": 328,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_121adlnPrepareRCSProfileER13KernelPatchermym": {
+    "bytes": 184,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE13tglEDRAMPCODEEPv": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZL22tglPcodeEDRAMSerializePvS_P11OSSerialize": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE22wrapTGLAcceleratorStopEP9IOServiceS1_": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE25wrapTGLAcceleratorFailureEP9IOServicej": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE26wrapTGLAcceleratorRegisterEP9IOService": {
+    "bytes": 168,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE30wrapTGLAcceleratorStatusMemoryEP9IOService": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE24wrapTGLAcceleratorEngineEP9IOService": {
+    "bytes": 232,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE29wrapAlderLakeNNativeConfigureEP9IOServiceP11IOPCIDevice": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE27wrapAlderLakeNNativeGPUInfoEP9IOService": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE23wrapAlderLakeNNativeIRQEP9IOService": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE20wrapTGLGuCLoadBinaryEPvb": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE13wrapTGLGuCDMAEPvyjjjb": {
+    "bytes": 104,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE21wrapTGLGuCHeaderPanicEPv": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 1024
+  },
+  "_ZN2XE21wrapTGLGlobalMapRangeEPvPKyyy": {
+    "bytes": 104,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE16wrapTGLGuCBufferEPvmjj": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE20wrapTGLGuCGPUAddressEPv": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE20wrapTGLHostIRQEnableEPv": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE25wrapTGLHostIRQClassEnableEPv": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE26wrapTGLHostIRQClassDisableEPv": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE17wrapTGLHostSubmitEPvj": {
+    "bytes": 312,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE15wrapTGLHostWaitEPvPjjj": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE14wrapTGLHostCSBEPvPjS1_": {
+    "bytes": 168,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE19wrapTGLHostCSBPanicEPKj": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE21wrapTGLHostCSBIDPanicEPKj": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE21wrapTGLHostIRQProcessEPv": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE21wrapTGLHostIRQServiceEPvPKy": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE22wrapTGLHostSWInterruptEPvS0_i": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE27wrapAlderLakeNExecutionWakeEPvbjj": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE15installTGLCSB12ER13KernelPatchermym": {
+    "bytes": 344,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_120adlnQueueTraceCreateEPvh": {
+    "bytes": 120,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_121adlnQueueTraceProcessEPvjj": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE15wrapTGLFastCopyEPvS0_PKvS0_": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_19tglVMReadEyRy": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE23wrapTGLBlitDeferredInitEPvS0_PKv": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZL24tglBlitDeferredSerializePvS_P11OSSerialize": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE17wrapTGLSurfaceAuxEPvS0_Pjj": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_124tglCCSAlignmentSerializeEPvS0_P11OSSerialize": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZL17tglGSYNCSerializePvS_P11OSSerialize": {
+    "bytes": 152,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZL20tglSameTailSerializePvS_P11OSSerialize": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_113tglCPSRestoreEPv": {
+    "bytes": 136,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_124adlnOwnedGoldenSerializeEPvS0_P11OSSerialize": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_123tglAlderLakeNGoldenCopyEPvPS0_S1_": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_128tglAlderLakeNGoldenSerializeEPvS0_P11OSSerialize": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_115tglCPSSerializeEPvS0_P11OSSerialize": {
+    "bytes": 104,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_121tglEarlyReadSerializeEPvS0_P11OSSerialize": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_125tglStateRedirectSerializeEPvS0_P11OSSerialize": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_114tglRCSTLBSpaceEPv": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_114tglRCSTLBWriteEPv": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_118tglRCSTLBSerializeEPvS0_P11OSSerialize": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_115tglBaseTLBSpaceEPv": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_115tglBaseTLBWriteEPv": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_117tglSemaphoreSpaceEPvi": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_119tglSemaphoreCommandEPvPKv": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_121tglSemaphoreSerializeEPvS0_P11OSSerialize": {
+    "bytes": 104,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE19wrapTGLHangRingDumpEPvS0_": {
+    "bytes": 840,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_120tglRecoverySerializeEPvS0_P11OSSerialize": {
+    "bytes": 2104,
+    "kind": "static",
+    "limit": 2304
+  },
+  "_ZN2XE24processDisplay13ShutdownER13KernelPatchermym": {
+    "bytes": 136,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE21wrapDisplay13ShutdownEPvS0_": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE20wrapFramebufferStartEP9IOServiceS1_": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE24processFramebufferCommonER13KernelPatchermym": {
+    "bytes": 248,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE15processKextFullER13KernelPatchermym": {
+    "bytes": 1080,
+    "kind": "static",
+    "limit": 6144
+  },
+  "_ZN2XE16wrapTGLProbePortEPv": {
+    "bytes": 120,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE19wrapFramebufferInitEP9IOServiceS1_j": {
+    "bytes": 104,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE27wrapFramebufferComputeLanesEPvPKvjjPj": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE30processFramebufferDonorRuntimeER13KernelPatchermym": {
+    "bytes": 200,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE23wrapTGLFramebufferStartEP9IOServiceS1_": {
+    "bytes": 360,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZNK2XE23framebufferHDMIEligibleEPKj": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZNK2XE15tglHDMIEligibleEPKj": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZNK2XE12tglSSTRoutesEv": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZNK4XELP18Display12SSTRoutes8externalEjj": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE24framebufferPortWaitPollsEPv": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE26processFramebufferPortWaitER13KernelPatchermym": {
+    "bytes": 328,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE16wrapTGLHDCP2InitEPvS0_": {
+    "bytes": 152,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE25wrapTGLPanelPowerPropertyEP15IORegistryEntryPKcP8OSObject": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE15wrapTGLMEIWriteEPvS0_Pjhhb": {
+    "bytes": 104,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE18wrapTGLMailboxReadEPvj": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE22wrapTGLMailboxReadDataEPvjj": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE19wrapTGLMailboxWriteEPvjjb": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZL21tglPcodeGateSerializePvS_P11OSSerialize": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE19wrapTGLRegisterReadEPvm": {
+    "bytes": 936,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE12wrapTGLGMBusEPvjjS0_": {
+    "bytes": 328,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE18processNativePanelER13KernelPatchermym": {
+    "bytes": 264,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE23wrapTGLGetOSInformationEPv": {
+    "bytes": 152,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE20wrapTGLHDCP1DispatchEPvj": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE17wrapTGLHDCP1TimerEPvS0_": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE18wrapTGLFBEnableIRQEPv": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE17wrapTGLFBSetupIRQEPvS0_": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE13wrapTGLTopDDCEPvijjjPhPy": {
+    "bytes": 168,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE14wrapTGLPortDDCEPvjPhb": {
+    "bytes": 120,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE17wrapTGLStreamEDIDEPvS0_S0_": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE14wrapTGLSetEDIDEPvS0_": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE15wrapTGLFBOnlineEPvS0_": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE19wrapTGLAGDCRegisterEPvS0_": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE21wrapTGLConnectionAttrEPvijPm": {
+    "bytes": 152,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE20wrapTGLGPUCapabilityEPvS0_": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE17wrapTGLLinkConfigEPvS0_S0_": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE22wrapTGLClientAttributeEPvjPmmS1_S1_S0_": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE20wrapTGLStreamRequestEPvS0_S0_": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE15wrapTGLFBEnableEPv": {
+    "bytes": 136,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE16wrapTGLFBGetAttrEPvjPm": {
+    "bytes": 152,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE16wrapTGLFBSetAttrEPvjm": {
+    "bytes": 152,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE14wrapTGLAGDCAUXEPvS0_S0_": {
+    "bytes": 152,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE21wrapTGLAGDCPortStatusEPvS0_S0_": {
+    "bytes": 216,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN13KernelPatcher13solveMultipleEmPNS_12SolveRequestEmymbb": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE17wrapTGLEnablePortEPv": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE18wrapTGLDisablePortEPv": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE18wrapTGLCursorSetupEPv": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE17wrapTGLRestoreGTTEPv": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE18wrapTGLCursorImageEPvS0_S0_": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN9XELPDonor18powerWellFuseSitesEPKhm": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE16wrapADLSPortInitEPvPj": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE18wrapTGLEnableComboEPv": {
+    "bytes": 264,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE19wrapTGLEngineEnableEPv": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE20wrapTGLEngineDisableEPv": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE22wrapTGLScanoutAllocateEPv": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE19wrapTGLScanoutSetupEPv": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE18wrapTGLPlaneUpdateEPvb": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE17wrapTGLPlaneSetupEPvS0_": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE16wrapTGLColorModeEPvS0_S0_jjbPKv": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE16wrapTGLPixelInfoEPviiiS0_": {
+    "bytes": 376,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE15wrapTGLApertureEPvi": {
+    "bytes": 136,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE14wrapTGLGamma10EPvS0_j": {
+    "bytes": 360,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE20wrapTGLRegisterWriteEPvmj": {
+    "bytes": 104,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE24wrapTGLFastRegisterWriteEPvmj": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE19wrapTGLPortWriteRegEPvjj": {
+    "bytes": 168,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE19wrapTGLSetDklDPModeEPv": {
+    "bytes": 216,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE21wrapTGLPhyClockGatingEPvb": {
+    "bytes": 200,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE22wrapTGLTrainingPatternEPvj": {
+    "bytes": 328,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE20wrapTGLPowerDDIStateEPvbj": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE19wrapTGLPortTrainingEPvS0_": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE16wrapTGLLightUpDPEPvS0_S0_PKv": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE18wrapTGLLightUpTMDSEPvS0_S0_PKv": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE21wrapTGLDisableDisplayEPvS0_S0_h": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE17wrapTGLEnablePipeEPvS0_S0_PKv": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE14wrapTGLReadAUXEPvjS0_j": {
+    "bytes": 136,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE15wrapTGLWriteAUXEPvjS0_j": {
+    "bytes": 136,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE13wrapTGLI2CAUXEPvjPjjh": {
+    "bytes": 152,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE20wrapTGLFreeResourcesEPv": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE24wrapTGLFreePathResourcesEPvS0_": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE24wrapTGLAllocateResourcesEPv": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE16wrapTGLFBDisableEPvb": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE23wrapTGLReleaseResourcesEPvS0_": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE22wrapTGLCommitResourcesEPvS0_S0_": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE20wrapTGLTestResourcesEPvS0_S0_": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE17wrapTGLAttachPathEPvS0_": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE16wrapTGLMEConnectEPvS0_": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE14wrapTGLMEIInitEPv": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE19wrapTGLMEIInterruptEPvS0_i": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE16wrapTGLMEIFilterEPvS0_": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE16wrapTGLMEIHeaderEPv": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE14wrapTGLMEIReadEPvS0_PjPh": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_119tglMEILiveSerializeEPvS0_P11OSSerialize": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE16wrapTGLReadDekelEPvj": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE17wrapTGLWriteDekelEPvjj": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE19wrapTGLSignalLevelsEPvjjS0_": {
+    "bytes": 200,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE12wrapTGLFBDDCEPvjPhPyjS0_": {
+    "bytes": 152,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE11wrapTGLEDIDEPvjjPhj": {
+    "bytes": 136,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE16wrapTGLPortStateEPv": {
+    "bytes": 104,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE14wrapTGLDPPowerEPvh": {
+    "bytes": 216,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE16wrapTGLSinkCountEPvPh": {
+    "bytes": 104,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE23wrapTGLOptimalLaneCountEPvPKvj": {
+    "bytes": 216,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE22wrapTGLCheckLinkStatusEPv": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE20wrapTGLDisableClocksEPvS0_S0_": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE24wrapTGLComboEnableClocksEPvS0_S0_Pj": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE21wrapTGLEnableAUXPowerEPvj": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE22wrapTGLDisableAUXPowerEPvj": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZNK20TGLTCNativeFunctions8completeEv": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE16wrapTGLPowerInitEPvS0_": {
+    "bytes": 392,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE13wrapTGLRunAUXEPvjPjjb": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE18wrapTGLSetPortModeEPvj": {
+    "bytes": 232,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE18wrapTGLPortReadRegEPvj": {
+    "bytes": 104,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE15wrapTGLHPDStateEPv": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE15wrapTGLLaneMaskEPv": {
+    "bytes": 136,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE22wrapTGLConfiguredLanesEPv": {
+    "bytes": 136,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE19wrapTGLFIALaneCountEPvj": {
+    "bytes": 152,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE20wrapADLSEnableClocksEPvS0_S0_Pj": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE15wrapADLSPowerPGEPvbj": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZNK2XE18display12AvailableEv": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP10PanelPower10nativePPS0ERKNS_3VBT5PortsENS_6FamilyEb": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE23display13PanelPWMPeriodEPv": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE23wrapDisplay13PanelPowerEPvj": {
+    "bytes": 104,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE20display13PanelTargetEPv": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE21display13PanelHealthyEv": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE28display13PanelPowerReferenceEb": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE21display13PanelCaptureEPv": {
+    "bytes": 104,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE20display13PanelTimingEPvb": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP10PanelPower6selectERKNS_3VBT5Ports5PanelEPKjjjj": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE17display13PanelAUXEPvjj": {
+    "bytes": 200,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE24display13PanelBrightnessEPvj": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE23display13PanelPWMEnableEPv": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE17wrapTGLModeTimingEPvS0_S0_": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE18wrapTGLPanelTimingEPv": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE18wrapTGLPanelConfigEPvj": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE18wrapADLSLightUpEDPEPvS0_S0_PKv": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE22wrapADLSPanelBacklightEPvj": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE22wrapADLSPanelPWMEnableEPv": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE19tglApplyPanelTimingEPvb": {
+    "bytes": 120,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZNK10AlderLakeS6Wiring10boundPanelEPKvPKj": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE18adlsPanelPWMTargetEPvRS0_S1_": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE19adlsCapturePanelPWMEPv": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE24tglBeginTCColdProtectionEPv": {
+    "bytes": 136,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN10TGLComboDP7acceptsEjPKvm": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZNK13TGLHDMIWiring5applyEPvj": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN10TGLComboDP5applyEjPvm": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE15tglLoadTCWiringEP9IOService": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE15adlsPrepareBootEP9IOService": {
+    "bytes": 104,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN10AlderLakeS4Boot7prepareIZN2XE15adlsPrepareBootEP9IOServiceE2IOEENS0_6ResultERT_bRKNS_6WiringE": {
+    "bytes": 1768,
+    "kind": "static",
+    "limit": 2304
+  },
+  "_ZN12_GLOBAL__N_122tglTransitionSerializeEPvS0_P11OSSerialize": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_116tglDPCDSerializeEPvS0_P11OSSerialize": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_128tglComboAUXDecisionSerializeEPvS0_P11OSSerialize": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_119tglAUXLiveSerializeEPvS0_P11OSSerialize": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_122tglAUXControlSerializeEPvS0_P11OSSerialize": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZL22tglStartOrderSerializePvS_P11OSSerialize": {
+    "bytes": 3128,
+    "kind": "static",
+    "limit": 3328
+  },
+  "_ZN12_GLOBAL__N_119tglIRQLiveSerializeEPvS0_P11OSSerialize": {
+    "bytes": 1240,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_114tglVMSerializeEPvS0_P11OSSerialize": {
+    "bytes": 1080,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE12tglTimeEventEjjbjj": {
+    "bytes": 184,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_115tglFBIRQPublishEv": {
+    "bytes": 104,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN5TGLVM7inspectIPFbyRyEEENS_7MappingEyyyyT_": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_117tglPowerSerializeEPvS0_P11OSSerialize": {
+    "bytes": 168,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZNK2XE19tglLegacyTCEligibleEj": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE11tglDPAltFiaEPvR10TGLFiaPort": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE29startAlderLakeNParentBoundaryEP9IOServiceS1_": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_125tglSubmitCaptureSerializeEPvS0_P11OSSerialize": {
+    "bytes": 104,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_136tglAlderLakeNContextPublishSerializeEPvS0_P11OSSerialize": {
+    "bytes": 296,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_117tglFaultSerializeEPvS0_P11OSSerialize": {
+    "bytes": 280,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_123adlnQueueTraceSerializeEPvS0_P11OSSerialize": {
+    "bytes": 1208,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_124adlnQueueMemorySerializeEPvS0_P11OSSerialize": {
+    "bytes": 120,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_121tglExecutionSerializeEPvS0_P11OSSerialize": {
+    "bytes": 616,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE21tglObserveAcceleratorEP9IOServicejbyy": {
+    "bytes": 184,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_114tglHostPublishEv": {
+    "bytes": 264,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_125adlnRunKernelContextTrialEP9IOService": {
+    "bytes": 312,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE18runXELPMemoryStageEP9IOServiceP11IOPCIDevice": {
+    "bytes": 168,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE25configureAlderLakeNWithGTEP9IOServiceP11IOPCIDeviceP11IOMemoryMapRb": {
+    "bytes": 104,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE26wrapAlderLakeNNativeMemoryEP9IOService": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZL26adlnNativeIRQPrerequisitesPvb": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZL23tglHostIRQPrerequisitesPvS_": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE14wrapTGLCSBInitEPvS0_S0_S0_j": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE14wrapTGLCSBWakeEPv": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE15wrapTGLCSBResetEPv": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE17wrapTGLCSBProcessEPvj": {
+    "bytes": 2008,
+    "kind": "static",
+    "limit": 2304
+  },
+  "_ZN12_GLOBAL__N_129xelpRegularForceWakeProtectedEPvbj": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_125xelpForceWakeIRQSerializeEPvS0_P11OSSerialize": {
+    "bytes": 104,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_115tglCSBSerializeEPvS0_P11OSSerialize": {
+    "bytes": 504,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_119tglCSBModeSerializeEPvS0_P11OSSerialize": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_18TGLCSBIOC1EPvj": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_116tglCSBInitializeEPvj": {
+    "bytes": 104,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZL15tglHostCSBFatalPKcPKjPv": {
+    "bytes": 408,
+    "kind": "static",
+    "limit": 2048
+  },
+  "tglHangPreStopWake": {
+    "bytes": 168,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZL22tglSubmitHistoryRecordPvS_jj": {
+    "bytes": 696,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN13TGLHangSelect6selectIZN2XE19wrapTGLHangRingDumpEPvS2_E3$_1EEvRNS_9SelectionEyyPKhT_": {
+    "bytes": 264,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14TGLHangPending7collectIZN2XE19wrapTGLHangRingDumpEPvS2_E3$_1EEvRNS_7CaptureEyPKhS7_T_": {
+    "bytes": 264,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_120tglCaptureHangDetailERKN14TGLHangPending7CaptureEPKhRKN13TGLHangSelect9SelectionE": {
+    "bytes": 2552,
+    "kind": "static",
+    "limit": 2688
+  },
+  "_ZN12_GLOBAL__N_111tglHostPTEsEyjPy": {
+    "bytes": 48,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_118tglExecutionSampleEjPhjjyjyb": {
+    "bytes": 152,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_114tglFaultSampleEjPhj": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE25tglInstallGuCFirmwarePTEsEj": {
+    "bytes": 264,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE15tglSampleGuCDMAEPv": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_119tglConnectionRecordEPvjbjjS0_": {
+    "bytes": 328,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_112tglAUXRecordEPvjbjjjjj": {
+    "bytes": 200,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN13TGLDPAltProbe4modeEjjjj": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE15tglObserveHDCP1EPvjjbjj": {
+    "bytes": 376,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE26tglRecordNativeModeBindingEPvjj": {
+    "bytes": 152,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZL24tglBootstrapAUXSerializePvS_P11OSSerialize": {
+    "bytes": 504,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZL23tglTCBootstrapSerializePvS_P11OSSerialize": {
+    "bytes": 168,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14TGLBootReadout7captureI16TGLBootReadoutIOEENS_6ResultERT_": {
+    "bytes": 104,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_113tglAUXPublishEv": {
+    "bytes": 120,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_119tglTransitionRecordEjbPvyyyPKvm": {
+    "bytes": 200,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_116tglQuietTrainingEv": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_112tglMEIRecordEPvjbjjjPKvj": {
+    "bytes": 200,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE13tglSnapshotFBEPv": {
+    "bytes": 104,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZNK2XE18tglHDMIDDCEligibleEj": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE17tglPanelDepthPortEPv": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE18tglObserveResourceEPvS0_jbjyyS0_": {
+    "bytes": 392,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE22tglObserveCursorMemoryEPv": {
+    "bytes": 1208,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE17tglObserveScanoutEPvS0_jbj": {
+    "bytes": 2168,
+    "kind": "static",
+    "limit": 2304
+  },
+  "_ZN12_GLOBAL__N_114tglDPCDPublishEv": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE22tglTrainingLeaseForDDIEj": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE16tglAdoptingLeaseEv": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE18tglLeaseFBReservedEPvPKNS_16TGLTrainingLeaseE": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE23tglObserveTrainingLeaseERKNS_16TGLTrainingLeaseEjjj": {
+    "bytes": 392,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE23tglPrepareTrainingLeaseEPvRNS_16TGLTrainingLeaseE": {
+    "bytes": 184,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE23tglReleaseTrainingLeaseERNS_16TGLTrainingLeaseEb": {
+    "bytes": 120,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN2XE23tglReleaseTrainingLeaseERNS_16TGLTrainingLeaseEbENK3$_0clEv": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE14tglObservePathEPvS0_jbjyS0_": {
+    "bytes": 408,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE20tglObserveActivationEPvS0_S0_jbj": {
+    "bytes": 264,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE16tglObserveConfigEPvS0_S0_bbj": {
+    "bytes": 504,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZNK4XELP18Display12SSTRoutes7resolveEjjjRNS_17Display12SSTRouteE": {
+    "bytes": 52,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE19tglClockOrderTargetEPvS0_S0_S0_": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE15adlsClockTargetEPvS0_S0_": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN10AlderLakeS4Port7resolveEjRS0_": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE15comboClockPowerEPvb": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE14comboClockReadEPvm": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE15comboClockWriteEPvmj": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI7Restart15retainedStoppedIZN2XE15comboBeginClockEPvS4_bRbS4_E2IOEEbRT_RKNS0_7ReadoutERN14XELPComboClock15ClockAllocationEmRKNS1_5StateE": {
+    "bytes": 264,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI15sourceUnchangedIZN2XE15comboBeginClockEPvS3_bRbS3_E2IOEEbRT_RKNS0_7ReadoutE": {
+    "bytes": 136,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14XELPComboClock15ClockAllocation6retainEjjmRKNS_13ClockSnapshotE": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZNK14XELPComboClock15ClockAllocation5shareINS_4PortEEENS_11ClockChoiceERKT_RKNS_13ClockSnapshotE": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZNK14XELPComboClock15ClockAllocation6chooseINS_4PortEEENS_11ClockChoiceERKT_RKNS_13ClockSnapshotEb": {
+    "bytes": 49,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZNK10AlderLakeS6Wiring7matchesEPKj": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN10AlderLakeS14comboRegistersEjPjm": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE16tglObserveEngineEPvjbS0_": {
+    "bytes": 360,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE24tglObserveCursorLifetimeEPvS0_S0_jj": {
+    "bytes": 904,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_116tglProgramRecordEPvmjjS0_": {
+    "bytes": 136,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_112tglStreamAckEPvmjjS0_": {
+    "bytes": 184,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZL16tglObserveTimingPvS_PKvjj": {
+    "bytes": 328,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_113tglDPCDRecordEPvjS0_jbbjS0_": {
+    "bytes": 152,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP10SSTProgram7prepareIZN2XE22wrapTGLTrainingPatternEPvjE3$_0ZNS2_22wrapTGLTrainingPatternES3_jE3$_1EENS0_7PrepareET_T0_jjjbj": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP10SSTProgram7framingIZN2XE22wrapTGLTrainingPatternEPvjE3$_2ZNS2_22wrapTGLTrainingPatternES3_jE3$_3EENS0_7FramingET_T0_jjbbjb": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE15adlsPowerTargetEPv": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE22tglSnapshotTransmitterEPvbj": {
+    "bytes": 248,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE21tglProgramComboSignalEPvjjS0_Rj": {
+    "bytes": 248,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZNK10AlderLakeS6Wiring8boundSSTEPKvPKj": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN10TGLComboDP5boundEjPKvPKj": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14TGLComboSignal10selectADLSEjjjjjbb": {
+    "bytes": 32,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14TGLComboSignal6selectEjjjbbjjN4XELP11ComboPolicy8PlatformEb": {
+    "bytes": 32,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP11ComboPolicy9tigerLakeEj": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZNK14TGLComboSignal7programIZN2XE21tglProgramComboSignalEPvjjS2_RjE3$_0ZNS1_21tglProgramComboSignalES2_jjS2_S3_E3$_1EEbT_T0_": {
+    "bytes": 152,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZNK12TGLTypeCPort10resolveFiaEjR10TGLFiaPort": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE12tglLegacyFiaEPvR10TGLFiaPort": {
+    "bytes": 120,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14TGLDPAltSignal7programIZN2XE19wrapTGLSignalLevelsEPvjjS2_E3$_0EEbjjjjjT_": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE14tglDekelAccessEPvjbRj": {
+    "bytes": 248,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE18tglNativeFiaAccessEPvjmbR12TGLNativeFia": {
+    "bytes": 104,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE20tglComboAUXReferenceEPvb": {
+    "bytes": 296,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN2XE20tglComboAUXReferenceEPvbENK3$_0clEj": {
+    "bytes": 104,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI12parseProfileENS0_4SpanEb": {
+    "bytes": 728,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE18wrapDSIUpdateCacheEP9IOServiceS1_P8OSObject": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE14wrapDSIGetCRTCEP9IOServiceS1_P8OSObject": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE18updateDSIBootCacheEP9IOServiceS1_P8OSObject": {
+    "bytes": 184,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZNK4XELP3DSI7Readout10sameSourceERKS1_": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZNK14Display13Power12NativeBridge10outputHeldIN12_GLOBAL__N_117Display13FBBootIOEEEbRT_jj": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_118dsiPublishedTargetEP9IOService": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI11NativeCache10readActiveIN12_GLOBAL__N_117Display13FBBootIOEEEbRT_RKNS0_4BootEjRNS1_4ViewE": {
+    "bytes": 232,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI11NativeCache4readIN12_GLOBAL__N_117Display13FBBootIOEEEbRT_RKNS0_4BootERKN10XELPMemory6LayoutEjRNS1_4ViewE": {
+    "bytes": 232,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI11NativeCache7publishERKNS1_4ViewEPvS5_S5_": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZL12dsiCachePathP8OSObject": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE16wrapDSIBootProbeEP9IOServicePbPj": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI15sourceUnchangedIN12_GLOBAL__N_117Display13FBBootIOEEEbRT_RKNS0_7ReadoutE": {
+    "bytes": 152,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN2XE16adoptDSIBootPathEP9IOServiceP8OSObjectENK3$_0clEv": {
+    "bytes": 136,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE16bindDSIFixedModeEP9IOServiceRKN4XELP3DSI7ProfileE": {
+    "bytes": 264,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZNK14Display13Power12NativeBridge10outputHeldIZN2XE16bindDSIResourcesEP9IOServiceE2IOEEbRT_jj": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI13bootUnchangedIZN2XE16bindDSIResourcesEP9IOServiceE2IOEEbRT_RKNS0_4BootERKN10XELPMemory6LayoutE": {
+    "bytes": 104,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI11prepareGGTTIZN2XE16bindDSIResourcesEP9IOServiceE2IOEEbRT_RNS0_4BootERKN10XELPMemory6LayoutERNS0_8GGTTModeE": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14Display13Clock4readIZN2XE16bindDSIResourcesEP9IOServiceE2IOEENS_7ReadoutERT_NS_7VariantE": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE16probeDSICommandsEP9IOService": {
+    "bytes": 296,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE13probeDSIPanelEP9IOServiceb": {
+    "bytes": 1560,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE19publishDSIBacklightEv": {
+    "bytes": 104,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE22wrapDSIBackingAllocateEP8OSObjectPvj": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE18wrapDSIBackingFreeEP8OSObjectPvj": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE24validateDSINativeBackingEv": {
+    "bytes": 264,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE26initializeDSINativeBackingEv": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE22switchDSINativeSurfaceEv": {
+    "bytes": 792,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE23publishDSINativeBackingEv": {
+    "bytes": 440,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE23prepareDSINativeBackingEP9IOService": {
+    "bytes": 296,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI13NativeBacking7requestERKNS0_7ProfileEjRNS1_6RecordE": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE20probeDSIModeGeometryEP9IOService": {
+    "bytes": 328,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI13NativeBacking9allocatedERKNS1_6RecordERKNS0_7ProfileERKN17Display13FBMemory14SurfaceReadoutE": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_115dsiModeCoherentEP9IOService": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI12AppleAdapter15prepareGeometryIPFvPvPKNS1_6TimingEEEEbS3_S3_RKNS0_7ProfileERS5_T_b": {
+    "bytes": 376,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN2XE24validateDSINativeBackingEvENK3$_0clEv": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN17Display13FBMemory21inspectPendingSurfaceIN12_GLOBAL__N_118Display13SurfaceIOEEENS_14SurfaceReadoutERT_PKvmS7_mmyyRKN10XELPMemory6LayoutES7_": {
+    "bytes": 200,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN2XE22switchDSINativeSurfaceEvENK3$_0clEv": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZNK14Display13Power12NativeBridge10outputHeldIZN2XE22switchDSINativeSurfaceEvE2IOEEbRT_jj": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN2XE22switchDSINativeSurfaceEvEN2IO13nativeClockHzEv": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI7Session4bindERKNS0_12CapabilitiesERKNS0_7ReadoutERKNS0_7ProfileEyyy": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI7Surface6changeIZN2XE22switchDSINativeSurfaceEvE2IOEENS1_6ResultERT_RNS0_7SessionERKNS0_7ReadoutERKNS0_7ProfileERKNS1_5PlaneESI_RKNS1_7BackingERKN11Display13WM8SnapshotEb": {
+    "bytes": 280,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI7Surface6sourceIN12_GLOBAL__N_117Display13FBBootIOEEEbRT_RKNS0_7ReadoutEb": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI7Surface4wordIN12_GLOBAL__N_117Display13FBBootIOEEEbRT_jjj": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE20publishDSINativeModeEP9IOService": {
+    "bytes": 280,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE20dsiArmedBackingOwnedEP9IOServiceP8OSObject": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE22retireDSINativeBackingEP9IOServiceP8OSObject": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE17releaseDSILogicalEP9IOService": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI7Session7stoppedERKNS0_9StopProofE": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE23discardDSINativeBackingEP9IOService": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE21probeDSINativeBackingEP9IOService": {
+    "bytes": 168,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE16wrapDSIPixelInfoEP9IOServiceiiiPv": {
+    "bytes": 328,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE23wrapDSIValidateDetailedEP9IOServicePvy": {
+    "bytes": 568,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE21wrapDSIValidateSourceEP9IOServicePv": {
+    "bytes": 296,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE20wrapDSIScalerSupportEPvjjjjyjb": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE25wrapDSISetDetailedTimingsEP9IOServiceP7OSArray": {
+    "bytes": 696,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE19wrapDSIValidateModeEP9IOServiceiPPKvS4_": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE15wrapDSIGetModesEP9IOServicePi": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE19wrapDSIGetModeCountEP9IOService": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE25wrapDSIGetModeInformationEP9IOServiceiPv": {
+    "bytes": 168,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE21wrapDSISetDisplayModeEP9IOServiceii": {
+    "bytes": 296,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE21wrapDSIGetCurrentModeEP9IOServicePiS2_": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE20wrapDSIGetOnlineInfoEP9IOServiceP8OSObjectPhS4_": {
+    "bytes": 184,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE10wrapDSIDDCEP9IOServicejPhPyjP8OSObject": {
+    "bytes": 200,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE15recordDSIClientEP9IOServicejyj": {
+    "bytes": 328,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZNK4XELP3DSI7Readout7matchesERKNS0_7ProfileEj": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE19releaseDSIFixedModeEP9IOService": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI12AppleAdapter13makePanelEDIDERKNS0_4ModeERA128_hj": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_124dsiAdvertisePresentationEP9IOService": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE18setDSIPresentationEP9IOServicejRKN4XELP3DSI12AppleAdapter6TimingEj": {
+    "bytes": 552,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN2XE18setDSIPresentationEP9IOServicejRKN4XELP3DSI12AppleAdapter6TimingEjENK3$_0clEj": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN2XE18setDSIPresentationEP9IOServicejRKN4XELP3DSI12AppleAdapter6TimingEjENK3$_1clEjS7_j": {
+    "bytes": 232,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE20beginDSINativeWriterEP9IOServiceS1_": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE18endDSINativeWriterEi": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE18wrapDSICursorImageEP9IOServiceS1_Pv": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE18wrapDSICursorStateEP9IOServiceS1_iibb": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE25beginDSIFramebufferWriterEP9IOService": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE22wrapDSIFlipTransactionEP9IOServicePvyS2_": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE23wrapDSIGammaTransactionEP9IOServicePvS2_": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE21wrapDSICscTransactionEP9IOServicePvS2_yb": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE28wrapDSIPlaneGammaTransactionEP9IOServicePvb": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE20wrapDSISetGammaTableEP9IOServicejjjPvb": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE19wrapDSISetAttributeEP9IOServicejm": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE18recordDSIAttributeEP9IOServicejjmj": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE17saveDSIBrightnessEP9IOServicem": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE16setDSIBrightnessEP9IOServicem": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZNK14Display13Power12NativeBridge10outputHeldIZN2XE16setDSIBrightnessEP9IOServicemE2IOEEbRT_jj": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE29wrapDSISetConnectionAttributeEP9IOServiceijm": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZNK2XE16failedDSIWakeForEP9IOService": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE16wrapDSISetStreamEP9IOServiceS1_P8OSObjectPKv": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN2XE14disposeDSIPathEP9IOServiceP8OSObjectENK3$_1clEv": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN2XE14disposeDSIPathEP9IOServiceP8OSObjectENK3$_0clES3_": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN2XE14disposeDSIPathEP9IOServiceP8OSObjectENK3$_2clES3_": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN2XE14quiesceDSIPathEP9IOServiceS1_P8OSObjectbENK3$_0clEv": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI7Surface5shapeERKNS1_5PlaneERKNS0_7ProfileEb": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI7Surface7matchesIZN2XE14quiesceDSIPathEP9IOServiceS5_P8OSObjectbE2IOEEbRT_RKNS1_5PlaneEb": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI7Quiesce3runIZN2XE14quiesceDSIPathEP9IOServiceS5_P8OSObjectbE2IONS0_5Panel8ShutdownEEENS1_6ResultERT_RKNS0_7ReadoutERKNS0_7ProfileERT0_": {
+    "bytes": 264,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI7Quiesce3runIZN2XE14quiesceDSIPathEP9IOServiceS5_P8OSObjectbE2IOEENS1_6ResultERT_RKNS0_7ReadoutERKNS0_7ProfileE": {
+    "bytes": 248,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI7Restart12stopQuiescedIZN2XE14quiesceDSIPathEP9IOServiceS5_P8OSObjectbE2IOEEbRT_RKNS0_7ReadoutERKNS0_7ProfileERKNS0_7Quiesce6ResultERN14XELPComboClock15ClockAllocationEmRNS1_5StateE": {
+    "bytes": 168,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI5Clock6retireIZN2XE14quiesceDSIPathEP9IOServiceS5_P8OSObjectbE2IOEENS1_6ResultERT_RKNS0_7ReadoutERKNS0_7Quiesce6ResultEbRN14XELPComboClock15ClockAllocationEm": {
+    "bytes": 280,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE13resumeDSIPathEP9IOServiceS1_P8OSObject": {
+    "bytes": 968,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN2XE13resumeDSIPathEP9IOServiceS1_P8OSObjectENK3$_2clEv": {
+    "bytes": 104,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN2XE13resumeDSIPathEP9IOServiceS1_P8OSObjectENK3$_1clEv": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI7Surface7matchesIZN2XE13resumeDSIPathEP9IOServiceS5_P8OSObjectE2IOEEbRT_RKNS1_5PlaneEb": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI5Panel5cycleIZN2XE13resumeDSIPathEP9IOServiceS5_P8OSObjectE2IOZNS3_13resumeDSIPathES5_S5_S7_E9LifecycleEEvRT_RKNS0_7ReadoutERKNS0_7ProfileEjjRNS1_6ResultERT0_PKNS1_8ShutdownEPNS0_9BacklightEb": {
+    "bytes": 392,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN2XE13resumeDSIPathEP9IOServiceS1_P8OSObjectEN2IO5writeEjj": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI7Surface4wordIZN2XE13resumeDSIPathEP9IOServiceS5_P8OSObjectE2IOEEbRT_jjj": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN19Display13Transcoder7controlIN12_GLOBAL__N_116Display13FBIRQIOEEEjRT_jRKNS_8BindingsE": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE26wrapDisplay13SetPowerStateEP9IOServicej": {
+    "bytes": 152,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZNK2XE25ownedDisplay13FramebufferEP9IOService": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE25finishDisplay13SystemWakeEP9IOServiceb": {
+    "bytes": 184,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN8XELPCall14importedTargetIZN2XE32processDisplay13NativeAttributesER13KernelPatchermymE3$_0EEmmmT_": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN2XE16probeDSICommandsEP9IOServiceEN2IO5readyEv": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI13bootUnchangedIZN2XE16probeDSICommandsEP9IOServiceE2IOEEbRT_RKNS0_4BootERKN10XELPMemory6LayoutE": {
+    "bytes": 104,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI4Host4sendINS0_11CommandPortIZN2XE16probeDSICommandsEP9IOServiceE2IOEEEEbRT_hNS0_4SpanEj": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI7Restart4planERKNS0_7ProfileEj": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN2XE13probeDSIPanelEP9IOServicebEN2IO5readyEv": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZNK14Display13Power12NativeBridge10outputHeldIZN2XE13probeDSIPanelEP9IOServicebE2IOEEbRT_jj": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI13bootUnchangedIZN2XE13probeDSIPanelEP9IOServicebE2IOEEbRT_RKNS0_4BootERKN10XELPMemory6LayoutE": {
+    "bytes": 104,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZNK4XELP3DSI7PLLPlan4cfg1Ev": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI15sourceUnchangedIZN2XE13probeDSIPanelEP9IOServicebE2IOEEbRT_RKNS0_7ReadoutE": {
+    "bytes": 152,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN12_GLOBAL__N_127tglAlderLakeNPublishContextEyyENK3$_0clEy": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN12_GLOBAL__N_127tglAlderLakeNPublishContextEyyENK3$_2clEyyPA3_Ky": {
+    "bytes": 104,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN10AlderLakeN8dpSourceERKNS_14DisplayReadoutEjjPKN11Display13TC4BootEb": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12XELPGeometry6linearEjjjjj": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN10AlderLakeN12bootGeometryERKNS_14DisplayReadoutEjRKN12XELPGeometry6LinearEjj": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12XELPGeometry6timingERKNS_6LinearEjj": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN10XELPNative6Cursor4takeEPKcm": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_117TGLNativePmapCodeC1ER13KernelPatcherm": {
+    "bytes": 200,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZNK12_GLOBAL__N_117TGLNativePmapCode4findILm16EEEbRAT__KhRmb": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZNK12_GLOBAL__N_117TGLNativePmapCode4findILm4EEEbRAT__KhRmb": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZNK12_GLOBAL__N_117TGLNativePmapCode4findILm3EEEbRAT__KhRmb": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZNK12_GLOBAL__N_117TGLNativePmapCode4findILm8EEEbRAT__KhRmb": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZNK12_GLOBAL__N_117TGLNativePmapCode4findILm15EEEbRAT__KhRmb": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_120tglNativeProtectCallEmmN10XELPNative10ProtectABIE": {
+    "bytes": 696,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_117tglPrepareMMIOBAREP18IOMemoryDescriptor": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_124tglMMIOEvidenceSerializeEPvS0_P11OSSerialize": {
+    "bytes": 536,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_115tglCheckMMIOMapEP11IOMemoryMap": {
+    "bytes": 120,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZNK21Display13OutputWiring5applyEPvj": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZNK12_GLOBAL__N_118Display13FBTCAuxIO8readableEj": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_115Display13FBTCIO9powerHeldEv": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_115Display13FBTCIO10accessHeldEv": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14Display13Power4heldIN12_GLOBAL__N_118Display13FBPowerIOEEEbRT_RKNS_5StateEj": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14Display13Power4fuseEj": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14Display13Power5validIN12_GLOBAL__N_118Display13FBPowerIOEEEbRT_jRj": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZNK14Display13Power12NativeBridge10outputHeldIN12_GLOBAL__N_118Display13FBPowerIOEEEbRT_jj": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN17Display13FBMemory14inspectSurfaceIN12_GLOBAL__N_118Display13SurfaceIOEEENS_14SurfaceReadoutERT_PKvmS7_mmyyRKN10XELPMemory6LayoutEm": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN11Display13TC4Boot7captureIZN12_GLOBAL__N_124display13FBInspectMemoryEP9IOServicebjbE2IOEES0_RT_bjjbj": {
+    "bytes": 216,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN10AlderLakeN11readDisplayIZN12_GLOBAL__N_124display13FBInspectMemoryEP9IOServicebjbE2IOEEvRT_bRNS_14DisplayReadoutE": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN17Display13FBMemory7inspectIZN12_GLOBAL__N_124display13FBInspectMemoryEP9IOServicebjbE2IOEENS_7ReadoutERT_PKvmS9_myRKN10XELPMemory6LayoutEbmjPKN11Display13TC4BootEPKN10AlderLakeN14DisplayReadoutEbPKN4XELP3DSI7ReadoutEj": {
+    "bytes": 232,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN17Display13FBMemory20inspectSurfaceRecordIN12_GLOBAL__N_118Display13SurfaceIOEEENS_14SurfaceReadoutERT_PKvmS7_mmyyRKN10XELPMemory6LayoutES7_S7_m": {
+    "bytes": 248,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_118Display13SurfaceIO11memoryReadyEmmmy": {
+    "bytes": 264,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN12_GLOBAL__N_118Display13SurfaceIO11memoryReadyEmmmyENKUlyE_clEy": {
+    "bytes": 104,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN12_GLOBAL__N_124display13FBInspectMemoryEP9IOServicebjbENK2IO8readableEj": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI15sourceUnchangedIZN12_GLOBAL__N_124display13FBInspectMemoryEP9IOServicebjbE2IOEEbRT_RKNS0_7ReadoutE": {
+    "bytes": 152,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZNK11Display13TC4Boot9unchangedIZN12_GLOBAL__N_124display13FBInspectMemoryEP9IOServicebjbE2IOEEbRT_": {
+    "bytes": 120,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN10AlderLakeN17dpSourceUnchangedIZN12_GLOBAL__N_124display13FBInspectMemoryEP9IOServicebjbE2IOEEbRT_RKNS_14DisplayReadoutEjjjPKN11Display13TC4BootEb": {
+    "bytes": 136,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN17Display13FBMemory7inspectIZN12_GLOBAL__N_124display13FBInspectMemoryEP9IOServicebjbE2IOEENS_7ReadoutERT_PKvmS9_myRKN10XELPMemory6LayoutEbmjPKN11Display13TC4BootEPKN10AlderLakeN14DisplayReadoutEbPKN4XELP3DSI7ReadoutEjENKUlvE_clEv": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN4XELP3DSI15sourceUnchangedIZN12_GLOBAL__N_124display13FBInspectMemoryEP9IOServicebjbE2IOEEbRT_RKNS0_7ReadoutEENKUlvE_clEv": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI13decodeReadoutIZNS0_15sourceUnchangedIZN12_GLOBAL__N_124display13FBInspectMemoryEP9IOServicebjbE2IOEEbRT_RKNS0_7ReadoutEEUljRjE_EES9_S7_j": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN4XELP3DSI13decodeReadoutIZNS0_15sourceUnchangedIZN12_GLOBAL__N_124display13FBInspectMemoryEP9IOServicebjbE2IOEEbRT_RKNS0_7ReadoutEEUljRjE_EES9_S7_jENKUljSC_E_clEjSC_": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI6pllAFEEjjj": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN12_GLOBAL__N_119adlnBeginClockGuardERNS_21Display13FBClockGuardEENK3$_0clEj": {
+    "bytes": 440,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN17Display13FBSysMem7inspectIZN12_GLOBAL__N_117adlnInspectSysMemEP9IOServiceS3_jRKN17Display13FBMemory10PoolLayoutEE2IOEENS_6ResultERT_S7_jPKyj": {
+    "bytes": 104,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN12_GLOBAL__N_117adlnInspectSysMemEP9IOServiceS1_jRKN17Display13FBMemory10PoolLayoutEEN2IO10ownsWindowEjRKNS2_4PoolE": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN17Display13FBMemory10singlePathIPKvEET_S2_": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN11Display13WM11yTiledLevelEjjyjj": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN11Display13WM11linearLevelEjjyjj": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN17Display13FBMemory19scanoutSampleOffsetEbjjjjjjRy": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_121adlnInitialRCSFactoryEPvPKvh": {
+    "bytes": 168,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_119adlnKernelReuseCopyEPvPS0_S1_": {
+    "bytes": 264,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_127adlnQueueTraceProcessRecordEyjjj": {
+    "bytes": 104,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_122adlnCaptureOwnedGoldenEPv": {
+    "bytes": 104,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN12_GLOBAL__N_122adlnCaptureOwnedGoldenEPvENK3$_0clEy": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_113tglFBIRQStateEPyPvym": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_116tglIRQLiveRecordEP6OSDataRKNS_13TGLHostRecordEjbb": {
+    "bytes": 1096,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN12_GLOBAL__N_125adlnRunKernelContextTrialEP9IOServiceENK3$_0clEj": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_127adlnCaptureKernelWaitReturnEPh": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN16TGLSubmitHistory12contextSlotsIZL22tglSubmitHistoryRecordPvS1_jjE3$_0EEvRNS_6RecordET_ENKUlyjRyjE_clEyjS6_j": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN11TGLHangGGTT4pageIZN12_GLOBAL__N_120tglCaptureHangDetailERKN14TGLHangPending7CaptureEPKhRKN13TGLHangSelect9SelectionEE3$_1ZNS1_20tglCaptureHangDetailES5_S7_SB_E3$_2EEvRNS_7CaptureEjjyyybT_T0_": {
+    "bytes": 136,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN12_GLOBAL__N_120tglCaptureHangDetailERKN14TGLHangPending7CaptureEPKhRKN13TGLHangSelect9SelectionEENK3$_1clEyRy": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN13TGLHangDetail9ownershipIZN12_GLOBAL__N_120tglCaptureHangDetailERKN14TGLHangPending7CaptureEPKhRKN13TGLHangSelect9SelectionEE3$_0EEbPyyyRT_": {
+    "bytes": 136,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN13TGLHangDetail8ringRootIZN12_GLOBAL__N_120tglCaptureHangDetailERKN14TGLHangPending7CaptureEPKhRKN13TGLHangSelect9SelectionEE3$_0N12TGLHangGraph6WalkerIZNS_7collectISC_ZNS1_20tglCaptureHangDetailES5_S7_SB_E3$_1EEvRNS_7CaptureES5_S7_yyyT_T0_EUlRNSD_4PageEE_EEEEvSI_RSJ_RSK_": {
+    "bytes": 248,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN13TGLHangDetail12cacheMatchesIZN12_GLOBAL__N_120tglCaptureHangDetailERKN14TGLHangPending7CaptureEPKhRKN13TGLHangSelect9SelectionEE3$_0EEbyRKNS2_5EntryERT_": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12TGLHangGraph6WalkerIZN13TGLHangDetail7collectIZN12_GLOBAL__N_120tglCaptureHangDetailERKN14TGLHangPending7CaptureEPKhRKN13TGLHangSelect9SelectionEE3$_0ZNS3_20tglCaptureHangDetailES7_S9_SD_E3$_1EEvRNS1_7CaptureES7_S9_yyyT_T0_EUlRNS_4PageEE_E4pageEyy": {
+    "bytes": 392,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12TGLHangGraph6WalkerIZN13TGLHangDetail7collectIZN12_GLOBAL__N_120tglCaptureHangDetailERKN14TGLHangPending7CaptureEPKhRKN13TGLHangSelect9SelectionEE3$_0ZNS3_20tglCaptureHangDetailES7_S9_SD_E3$_1EEvRNS1_7CaptureES7_S9_yyyT_T0_EUlRNS_4PageEE_E9candidateEjRKNS4_5EntryE": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12TGLHangGraph6WalkerIZN13TGLHangDetail7collectIZN12_GLOBAL__N_120tglCaptureHangDetailERKN14TGLHangPending7CaptureEPKhRKN13TGLHangSelect9SelectionEE3$_0ZNS3_20tglCaptureHangDetailES7_S9_SD_E3$_1EEvRNS1_7CaptureES7_S9_yyyT_T0_EUlRNS_4PageEE_E15mappedCandidateEjy": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12TGLHangGraph6WalkerIZN13TGLHangDetail7collectIZN12_GLOBAL__N_120tglCaptureHangDetailERKN14TGLHangPending7CaptureEPKhRKN13TGLHangSelect9SelectionEE3$_0ZNS3_20tglCaptureHangDetailES7_S9_SD_E3$_1EEvRNS1_7CaptureES7_S9_yyyT_T0_EUlRNS_4PageEE_E4walkEjyS9_jjRj": {
+    "bytes": 200,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12TGLHangGraph6WalkerIZN13TGLHangDetail7collectIZN12_GLOBAL__N_120tglCaptureHangDetailERKN14TGLHangPending7CaptureEPKhRKN13TGLHangSelect9SelectionEE3$_0ZNS3_20tglCaptureHangDetailES7_S9_SD_E3$_1EEvRNS1_7CaptureES7_S9_yyyT_T0_EUlRNS_4PageEE_E4spanEyyy": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN8TGLPPGTT7inspectIZN13TGLHangDetail10mappedPageIZN12_GLOBAL__N_120tglCaptureHangDetailERKN14TGLHangPending7CaptureEPKhRKN13TGLHangSelect9SelectionEE3$_0ZNS3_20tglCaptureHangDetailES7_S9_SD_E3$_1EEvRN12TGLHangGraph4PageEPKyyyRT_RT0_EUlyRyE_EENS_7MappingEyySL_": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN8TGLPPGTT12inspectChainIZN13TGLHangDetail10mappedPageIZN12_GLOBAL__N_120tglCaptureHangDetailERKN14TGLHangPending7CaptureEPKhRKN13TGLHangSelect9SelectionEE3$_0ZNS3_20tglCaptureHangDetailES7_S9_SD_E3$_1EEvRN12TGLHangGraph4PageEPKyyyRT_RT0_EUlyRyE_SF_EENS_5ChainEyySL_SN_": {
+    "bytes": 232,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN13TGLHangSelect6selectIZN12_GLOBAL__N_120tglCaptureHangDetailERKN14TGLHangPending7CaptureEPKhRKNS_9SelectionEE3$_0EEvRS8_yyS7_T_ENKUlyyE_clEyy": {
+    "bytes": 104,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN13TGLHangDetail9ownershipIZN12_GLOBAL__N_120tglCaptureHangDetailERKN14TGLHangPending7CaptureEPKhRKN13TGLHangSelect9SelectionEE3$_0EEbPyyyRT_ENKUlyyRyjE_clEyySG_j": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN12_GLOBAL__N_121tglCaptureHangAddressEjyPKhS1_ENK3$_4clEyRy": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN8TGLPPGTT7inspectIPFbyRyEEENS_7MappingEyyT_": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN11TGLHangRefs7collectIZN12_GLOBAL__N_121tglCaptureHangAddressEjyPKhS3_E3$_0EEvRNS_7CaptureES3_jyyT_": {
+    "bytes": 1016,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN11TGLHangRefs7collectIZN12_GLOBAL__N_121tglCaptureHangAddressEjyPKhS3_E3$_0EEvRNS_7CaptureES3_jyyT_ENKUlyjyE_clEyjy": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN11TGLHangRefs7collectIZN12_GLOBAL__N_121tglCaptureHangAddressEjyPKhS3_E3$_0EEvRNS_7CaptureES3_jyyT_ENKUlyyE_clEyy": {
+    "bytes": 152,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_120tglFillSubmitCaptureERN16TGLSubmitCapture6RecordEyyjj": {
+    "bytes": 744,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN8TGLPPGTT12inspectChainIPFbyRyEZN12_GLOBAL__N_120tglFillSubmitCaptureERN16TGLSubmitCapture6RecordEyyjjE3$_2EENS_5ChainEyyT_T0_": {
+    "bytes": 232,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN12_GLOBAL__N_122adlnQueueMemoryCaptureEjRKN16TGLSubmitCapture6RecordEENK3$_1clEjjy": {
+    "bytes": 344,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN15XELPQueueMemory8surfacesEPKhjPy": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN8TGLPPGTT12inspectChainIPFbyRyEZN12_GLOBAL__N_122adlnQueueMemoryCaptureEjRKN16TGLSubmitCapture6RecordEE3$_0EENS_5ChainEyyT_T0_": {
+    "bytes": 232,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN9TGLTCCold14beginBootstrapI16TGLTCBootstrapIOEENS_6ResultERT_m": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN8TGLPcode6tcColdI16TGLTCBootstrapIOEENS_6ResultERT_b": {
+    "bytes": 104,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZNK14XELPComboClock13ClockSnapshot5peersINS_4PortEEEjRKT_": {
+    "bytes": 16,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI8linkPlanERKNS0_7ProfileE": {
+    "bytes": 96,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI12AppleAdapter19panelNeedsDisplayIDERKNS0_4ModeE": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI12AppleAdapter28transportConnectionAttributeEj": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN2XE13resumeDSIPathEP9IOServiceS1_P8OSObjectENK3$_0clEv": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZNK12_GLOBAL__N_117Display13FBBootIO8readableEj": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI7Restart8writableEjj": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_119dsiIRQLiveSerializeEPvS0_P11OSSerialize": {
+    "bytes": 296,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN4XELP3DSI13decodeReadoutIZN2XE13adlnBootstrapEP11IOPCIDeviceE3$_0EENS0_7ReadoutET_jENKUljRjE_clEjS8_": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14Display13Clock4readIZN2XE13adlnBootstrapEP11IOPCIDeviceE6ReadIOEENS_7ReadoutERT_NS_7VariantE": {
+    "bytes": 80,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN11Display13WM12queryLatencyIZN2XE13adlnBootstrapEP11IOPCIDeviceE6ReadIOEENS_7LatencyERT_": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN17Display13DSITrial8transferIZN2XE13adlnBootstrapEP11IOPCIDeviceE6ReadIOEENS_6ResultERT_bRKN10AlderLakeN14DisplayReadoutERKN10XELPMemory6LayoutEjN14Display13Clock7VariantEENKUljjE_clEjj": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN17Display13DSITrial8transferIZN2XE13adlnBootstrapEP11IOPCIDeviceE6ReadIOEENS_6ResultERT_bRKN10AlderLakeN14DisplayReadoutERKN10XELPMemory6LayoutEjN14Display13Clock7VariantEENKUljjjjE_clEjjjj": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN17Display13DSITrial8transferIZN2XE13adlnBootstrapEP11IOPCIDeviceE6ReadIOEENS_6ResultERT_bRKN10AlderLakeN14DisplayReadoutERKN10XELPMemory6LayoutEjN14Display13Clock7VariantEENKUlvE_clEv": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN11Display13WM7programIZN2XE13adlnBootstrapEP11IOPCIDeviceE6ReadIOEENS_7ProgramERT_RKNS_4PlanEbbj": {
+    "bytes": 48,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI13decodeReadoutIZN13Display13Boot18normalizeDSIMirrorIZN2XE13adlnBootstrapEP11IOPCIDeviceE6ReadIOEENS2_6ResultERT_RKN10AlderLakeN14DisplayReadoutEbRK21Display13OutputWiringRKN10XELPMemory6LayoutERKNS0_7ProfileERNS2_16NormalizeScratchEEUljRjE_EENS0_7ReadoutES9_j": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI15sourceUnchangedIZN2XE13adlnBootstrapEP11IOPCIDeviceE6ReadIOEEbRT_RKNS0_7ReadoutE": {
+    "bytes": 136,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN10AlderLakeN21bootGeometryUnchangedIZN2XE13adlnBootstrapEP11IOPCIDeviceE6ReadIOEEbRT_RKNS_14DisplayReadoutEj": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN13Display13Boot18normalizeDSIMirrorIZN2XE13adlnBootstrapEP11IOPCIDeviceE6ReadIOEENS_6ResultERT_RKN10AlderLakeN14DisplayReadoutEbRK21Display13OutputWiringRKN10XELPMemory6LayoutERKN4XELP3DSI7ProfileERNS_16NormalizeScratchEENKUlvE0_clEv": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN4XELP3DSI15sourceUnchangedIZN2XE13adlnBootstrapEP11IOPCIDeviceE6ReadIOEEbRT_RKNS0_7ReadoutEENKUlvE_clEv": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI13decodeReadoutIZNS0_15sourceUnchangedIZN2XE13adlnBootstrapEP11IOPCIDeviceE6ReadIOEEbRT_RKNS0_7ReadoutEEUljRjE_EES9_S7_j": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI9bootPeersIZN2XE13adlnBootstrapEP11IOPCIDeviceE6ReadIOEEbRT_j": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI13decodeReadoutIZNS0_11captureBootIZN2XE13adlnBootstrapEP11IOPCIDeviceE6ReadIOEEvRT_RKN10AlderLakeN14DisplayReadoutERKNS0_7ProfileERKN10XELPMemory6LayoutEbRNS0_4BootEbEUljRjE_EENS0_7ReadoutES7_j": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12XELPGeometry12insideCanvasERKNS_6LinearEjjj": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI13bootUnchangedIZN2XE13adlnBootstrapEP11IOPCIDeviceE6ReadIOEEbRT_RKNS0_4BootERKN10XELPMemory6LayoutE": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZNK11Display13TC4Boot9unchangedIZN2XE13adlnBootstrapEP11IOPCIDeviceE6ReadIOEEbRT_": {
+    "bytes": 120,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN7XELPGOP4pollIZN2XE13adlnBootstrapEP11IOPCIDeviceE6ReadIOKZN13Display13Boot9normalizeIS4_EENS5_6ResultERT_RKN10AlderLakeN14DisplayReadoutEbRK21Display13OutputWiringRKN10XELPMemory6LayoutERNS5_16NormalizeScratchEPKN4XELP3DSI7ReadoutEEUlvE_ZNS6_IS4_EES7_S9_SD_bSG_SK_SM_SR_EUljE_NS5_6StatusEEEbS9_RT0_T1_jRjRT2_S10_b": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN13Display13Boot9normalizeIZN2XE13adlnBootstrapEP11IOPCIDeviceE6ReadIOEENS_6ResultERT_RKN10AlderLakeN14DisplayReadoutEbRK21Display13OutputWiringRKN10XELPMemory6LayoutERNS_16NormalizeScratchEPKN4XELP3DSI7ReadoutEENKUljjjE_clEjjj": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN7XELPGOP10stopBufferIKZN13Display13Boot9normalizeIZN2XE13adlnBootstrapEP11IOPCIDeviceE6ReadIOEENS1_6ResultERT_RKN10AlderLakeN14DisplayReadoutEbRK21Display13OutputWiringRKN10XELPMemory6LayoutERNS1_16NormalizeScratchEPKN4XELP3DSI7ReadoutEEUljjE_KZNS2_IS6_EES7_S9_SD_bSG_SK_SM_SR_EUljjjE_EEbS9_RT0_jjjjb": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14Display13FBIRQ16consumersStoppedIZN2XE13adlnBootstrapEP11IOPCIDeviceE6ReadIOEEbRT_jRKN19Display13Transcoder8BindingsE": {
+    "bytes": 48,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN11Display13TC9Ownership7acquireIZN13Display13Boot9normalizeIZN2XE13adlnBootstrapEP11IOPCIDeviceE6ReadIOEENS2_6ResultERT_RKN10AlderLakeN14DisplayReadoutEbRK21Display13OutputWiringRKN10XELPMemory6LayoutERNS2_16NormalizeScratchEPKN4XELP3DSI7ReadoutEE4TCIOEENS_6ResultESA_mmjbj": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN11Display13TC5Clock7disableIZN13Display13Boot9normalizeIZN2XE13adlnBootstrapEP11IOPCIDeviceE6ReadIOEENS2_6ResultERT_RKN10AlderLakeN14DisplayReadoutEbRK21Display13OutputWiringRKN10XELPMemory6LayoutERNS2_16NormalizeScratchEPKN4XELP3DSI7ReadoutEE4TCIOEEbSA_RKNS_4PortE": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN11Display13TC9Ownership7releaseIZN13Display13Boot9normalizeIZN2XE13adlnBootstrapEP11IOPCIDeviceE6ReadIOEENS2_6ResultERT_RKN10AlderLakeN14DisplayReadoutEbRK21Display13OutputWiringRKN10XELPMemory6LayoutERNS2_16NormalizeScratchEPKN4XELP3DSI7ReadoutEE4TCIOEENS_6ResultESA_mmj": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN13Display13Boot9normalizeIZN2XE13adlnBootstrapEP11IOPCIDeviceE6ReadIOEENS_6ResultERT_RKN10AlderLakeN14DisplayReadoutEbRK21Display13OutputWiringRKN10XELPMemory6LayoutERNS_16NormalizeScratchEPKN4XELP3DSI7ReadoutEENKUlvE_clEv": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN13Display13Boot9normalizeIZN2XE13adlnBootstrapEP11IOPCIDeviceE6ReadIOEENS_6ResultERT_RKN10AlderLakeN14DisplayReadoutEbRK21Display13OutputWiringRKN10XELPMemory6LayoutERNS_16NormalizeScratchEPKN4XELP3DSI7ReadoutEEN4TCIO4readEj": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN13Display13Boot9normalizeIZN2XE13adlnBootstrapEP11IOPCIDeviceE6ReadIOEENS_6ResultERT_RKN10AlderLakeN14DisplayReadoutEbRK21Display13OutputWiringRKN10XELPMemory6LayoutERNS_16NormalizeScratchEPKN4XELP3DSI7ReadoutEEN4TCIO17inheritedVerifiedEmmj": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN13Display13Boot9normalizeIZN2XE13adlnBootstrapEP11IOPCIDeviceE6ReadIOEENS_6ResultERT_RKN10AlderLakeN14DisplayReadoutEbRK21Display13OutputWiringRKN10XELPMemory6LayoutERNS_16NormalizeScratchEPKN4XELP3DSI7ReadoutEEN4TCIO5writeEjj": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN13Display13Boot9normalizeIZN2XE13adlnBootstrapEP11IOPCIDeviceE6ReadIOEENS_6ResultERT_RKN10AlderLakeN14DisplayReadoutEbRK21Display13OutputWiringRKN10XELPMemory6LayoutERNS_16NormalizeScratchEPKN4XELP3DSI7ReadoutEEN4TCIO9quiescentEj": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN11Display13TC5Clock3rmwIZN13Display13Boot9normalizeIZN2XE13adlnBootstrapEP11IOPCIDeviceE6ReadIOEENS2_6ResultERT_RKN10AlderLakeN14DisplayReadoutEbRK21Display13OutputWiringRKN10XELPMemory6LayoutERNS2_16NormalizeScratchEPKN4XELP3DSI7ReadoutEE4TCIOEEbSA_jjj": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN13Display13Boot15releaseUnusedTCIZN2XE13adlnBootstrapEP11IOPCIDeviceE6ReadIOEENS_14UnusedTCResultERT_RKN10AlderLakeN14DisplayReadoutEbRK21Display13OutputWiringPKN4XELP3DSI7ReadoutEENKUlvE_clEv": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN10AlderLakeN18reinitializeLinearIZN2XE13adlnBootstrapEP11IOPCIDeviceE6ReadIOEENS_12LinearResultERT_RKNS_14DisplayReadoutEbjNS_11GOPProtocolEPKN11Display13TC4BootEENKUlvE_clEv": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN10AlderLakeN18reinitializeLinearIZN2XE13adlnBootstrapEP11IOPCIDeviceE6ReadIOEENS_12LinearResultERT_RKNS_14DisplayReadoutEbjNS_11GOPProtocolEPKN11Display13TC4BootEENKUljE_clEj": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN10AlderLakeN18reinitializeLinearIZN2XE13adlnBootstrapEP11IOPCIDeviceE6ReadIOEENS_12LinearResultERT_RKNS_14DisplayReadoutEbjNS_11GOPProtocolEPKN11Display13TC4BootEENKUlvE0_clEv": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN10AlderLakeN17dpSourceUnchangedIZN2XE13adlnBootstrapEP11IOPCIDeviceE6ReadIOEEbRT_RKNS_14DisplayReadoutEjjjPKN11Display13TC4BootEb": {
+    "bytes": 120,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN10AlderLakeN11testScanoutIZN2XE13adlnBootstrapEP11IOPCIDeviceE6ReadIOEENS_13ScanoutResultERT_RKNS_14DisplayReadoutEPKybSC_ENKUljE_clEj": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN10AlderLakeN9resourcesEjjjjRN4XELP11GTResourcesE": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN13Display13Boot14reservedPrefixIZN2XE13adlnBootstrapEP11IOPCIDeviceE6ReadIOEEbRT_RKN10AlderLakeN14DisplayReadoutEbjRKN10XELPMemory6LayoutEPKN11Display13TC4BootENS7_11GOPProtocolEENKUlvE_clEv": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14Display13FBIRQ6tcMaskERKNS_5StateEj": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14Display13FBIRQ13nativeHotplugEjjj": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14Display13FBIRQ11nativeDPAltEjj": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN2XE19adlnSysMemOperationEP9IOServicejbEN2IO10ownsWindowEjRKN17Display13FBMemory4PoolE": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN2XE19adlnSysMemOperationEP9IOServicejbEN2IO16consumersStoppedEjRKN17Display13FBMemory4PoolE": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14Display13Power4waitIN12_GLOBAL__N_118Display13FBPowerIOEEENS_6StatusERT_jjj": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14Display13Power15waitTCAuxHealthIN12_GLOBAL__N_118Display13FBPowerIOEEENS_6StatusERT_j": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14Display13Power5clearIN12_GLOBAL__N_118Display13FBPowerIOEEENS_6StatusERT_RNS_5StateEjRNS_6ResultE": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_118Display13FBPowerIO12prepareTCAuxEj": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZNK12_GLOBAL__N_118Display13FBTCAuxIO12lanesPoweredEv": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_118Display13FBPowerIO12tcAuxHealthyEj": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZNK11Display13TC5Lanes9unchangedIZN2XE19wrapDisplay13TCModeEP8OSObjectjE2IOEEbRT_RKNS_4PortE": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN11Display13TC9Ownership7acquireIZN2XE19wrapDisplay13TCModeEP8OSObjectjE2IOEENS_6ResultERT_mmjbj": {
+    "bytes": 104,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN11Display13TC5Lanes7captureIZN2XE19wrapDisplay13TCModeEP8OSObjectjE2IOEES0_RT_RKNS_4PortE": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN2XE19wrapDisplay13TCModeEP8OSObjectjEN2IO13nativeSetModeEj": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN2XE19wrapDisplay13TCModeEP8OSObjectjEN2IO9quiescentEmmj": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN11Display13TC9Ownership7releaseIZN2XE19wrapDisplay13TCModeEP8OSObjectjE2IOEENS_6ResultERT_mmj": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN11Display13TC5Clock9preflightIN12_GLOBAL__N_115Display13FBTCIOEEEbRT_RKNS_4PortE": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_115Display13FBTCIO9linkPowerEb": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN11Display13TC5Clock5lanesIN12_GLOBAL__N_115Display13FBTCIOEEEbRT_RKNS_4PortEj": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN11Display13TC5Clock6enableIN12_GLOBAL__N_115Display13FBTCIOEEEbRT_RKNS_4PortERKNS_9TMDSClockE": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN11Display13TC8DPSignal4modeIN12_GLOBAL__N_115Display13FBTCIOEEEbRT_RKNS_4PortEjj": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN11Display13TC5Clock10accessibleIN12_GLOBAL__N_115Display13FBTCIOEEEbRT_RKNS_4PortE": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN11Display13TC5Clock16disableRegistersIN12_GLOBAL__N_115Display13FBTCIOEEEbRT_RKNS_4PortE": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN11Display13TC5Clock3rmwIN12_GLOBAL__N_115Display13FBTCIOEEEbRT_jjj": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN11Display13TC5Clock4waitIN12_GLOBAL__N_115Display13FBTCIOEEEbRT_jjj": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN11Display13TC10TMDSSignal7programIN12_GLOBAL__N_115Display13FBTCIOEEEbRT_RKNS_4PortEj": {
+    "bytes": 152,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN2XE22wrapDisplay13TCLightUpEPvS0_S0_PKvEN2IO5readyEb": {
+    "bytes": 136,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN2XE22wrapDisplay13TCLightUpEPvS0_S0_PKvEN2IO10transClockEjj": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN2XE22wrapDisplay13TCLightUpEPvS0_S0_PKvEN2IO5planeEv": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN2XE22wrapDisplay13TCLightUpEPvS0_S0_PKvEN2IO6scalerEv": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN2XE22wrapDisplay13TCLightUpEPvS0_S0_PKvEN2IO4portEv": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI13bootUnchangedIZN2XE27prepareDisplay13BootScanoutEP11IOPCIDeviceE2IOEEbRT_RKNS0_4BootERKN10XELPMemory6LayoutE": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI15sourceUnchangedIZN2XE27prepareDisplay13BootScanoutEP11IOPCIDeviceE2IOEEbRT_RKNS0_7ReadoutE": {
+    "bytes": 136,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN4XELP3DSI15sourceUnchangedIZN2XE27prepareDisplay13BootScanoutEP11IOPCIDeviceE2IOEEbRT_RKNS0_7ReadoutEENKUlvE_clEv": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI13decodeReadoutIZNS0_15sourceUnchangedIZN2XE27prepareDisplay13BootScanoutEP11IOPCIDeviceE2IOEEbRT_RKNS0_7ReadoutEEUljRjE_EES9_S7_j": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN13Display13Boot14reservedPrefixIZN2XE27prepareDisplay13BootScanoutEP11IOPCIDeviceE2IOEEbRT_RKN10AlderLakeN14DisplayReadoutEbjRKN10XELPMemory6LayoutEPKN11Display13TC4BootENS7_11GOPProtocolEENKUlvE_clEv": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZNK11Display13TC4Boot9unchangedIZN2XE27prepareDisplay13BootScanoutEP11IOPCIDeviceE2IOEEbRT_": {
+    "bytes": 120,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN10AlderLakeN17dpSourceUnchangedIZN2XE27prepareDisplay13BootScanoutEP11IOPCIDeviceE2IOEEbRT_RKNS_14DisplayReadoutEjjjPKN11Display13TC4BootEb": {
+    "bytes": 120,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN10AlderLakeN18reinitializeLinearIZN2XE27prepareDisplay13BootScanoutEP11IOPCIDeviceE2IOEENS_12LinearResultERT_RKNS_14DisplayReadoutEbjNS_11GOPProtocolEPKN11Display13TC4BootEENKUlvE_clEv": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN10AlderLakeN18reinitializeLinearIZN2XE27prepareDisplay13BootScanoutEP11IOPCIDeviceE2IOEENS_12LinearResultERT_RKNS_14DisplayReadoutEbjNS_11GOPProtocolEPKN11Display13TC4BootEENKUljE_clEj": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN10AlderLakeN18reinitializeLinearIZN2XE27prepareDisplay13BootScanoutEP11IOPCIDeviceE2IOEENS_12LinearResultERT_RKNS_14DisplayReadoutEbjNS_11GOPProtocolEPKN11Display13TC4BootEENKUlvE0_clEv": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14Display13Power4heldIN12_GLOBAL__N_117Display13FBBootIOEEEbRT_RKNS_5StateEj": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14Display13FBIRQ16consumersStoppedIN12_GLOBAL__N_117Display13FBDBUFIOEEEbRT_jRKN19Display13Transcoder8BindingsE": {
+    "bytes": 104,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN13Display13DBUF9syncMasksERNS_5StateE": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN13Display13DBUF5powerIN12_GLOBAL__N_117Display13FBDBUFIOEEENS_6StatusERT_RNS_5StateEjj": {
+    "bytes": 104,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN13Display13DBUF7trackedERKNS_5StateE": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_117Display13FBDBUFIO5writeEjj": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14Display13Clock7mailboxIN12_GLOBAL__N_118Display13FBClockIOEEEbRT_RNS_6ChangeEjj": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14Display13Clock4waitIN12_GLOBAL__N_118Display13FBClockIOEEEbRT_RNS_6ChangeEjjjj": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN11Display13WM11readMailboxIN12_GLOBAL__N_118Display13FBClockIOEEEbRT_RNS_7LatencyEjjRj": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN2XE17adlnVerifyWMLatchEP9IOServiceyyENK2IO8readableEj": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN2XE17adlnVerifyWMLatchEP9IOServiceyyEN2IO5nowUsEv": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN19Display13Transcoder7controlIZN2XE17adlnVerifyWMLatchEP9IOServiceyyE2IOEEjRT_jRKNS_8BindingsE": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN2XE17adlnVerifyWMLatchEP9IOServiceyyEN2IO13nativeClockHzEv": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN11Display13WM7compareIZN2XE17adlnVerifyWMLatchEP9IOServiceyyE2IOEEbRT_RNS_5LatchEjj": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN11Display13WM8verifyWMIZN2XE17adlnVerifyWMLatchEP9IOServiceyyE2IOEEbRT_RNS_5LatchERKNS_4PlanEbbj": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZNK12_GLOBAL__N_117Display13FBDBUFIO8readableEj": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN13Display13DBUF17restoreAllocationIN12_GLOBAL__N_117Display13FBDBUFIOEEENS_6StatusERT_RNS_5StateEj": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN13Display13DBUF13overlapsOtherERKNS_5StateEjNS_5RangeE": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN13Display13DBUF15hardwareMatchesIN12_GLOBAL__N_117Display13FBDBUFIOEEEbRT_RKNS_5StateEjNS_5RangeES8_": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14Display13Power4waitIN12_GLOBAL__N_117Display13FBBootIOEEENS_6StatusERT_jjj": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14Display13Power15waitTCAuxHealthIN12_GLOBAL__N_117Display13FBBootIOEEENS_6StatusERT_j": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN13Display13DBUF13plannedLayoutEjj": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14Display13Power7acquireIN12_GLOBAL__N_117Display13FBBootIOEEENS_6ResultERT_RNS_5StateERNS_5LeaseEjb": {
+    "bytes": 104,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14Display13Power7acquireIN12_GLOBAL__N_118Display13FBPanelIOEEENS_6ResultERT_RNS_5StateERNS_5LeaseEjb": {
+    "bytes": 104,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14Display13Power5validIN12_GLOBAL__N_118Display13FBPanelIOEEEbRT_jRj": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14Display13Power4waitIN12_GLOBAL__N_118Display13FBPanelIOEEENS_6StatusERT_jjj": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14Display13Power15waitTCAuxHealthIN12_GLOBAL__N_118Display13FBPanelIOEEENS_6StatusERT_j": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14Display13Power5clearIN12_GLOBAL__N_118Display13FBPanelIOEEENS_6StatusERT_RNS_5StateEjRNS_6ResultE": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14Display13Power7releaseIN12_GLOBAL__N_118Display13FBPanelIOEEENS_6ResultERT_RNS_5StateERNS_5LeaseE": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN15EDPAuxBacklight6enableIZN2XE17display13PanelAUXEPvjjE3AUXEEbRT_b": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN10AlderLakeS4Boot7prepareIZN2XE15adlsPrepareBootEP9IOServiceE2IOEENS0_6ResultERT_bRKNS_6WiringEENKUlvE_clEv": {
+    "bytes": 64,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN10AlderLakeS4Boot7prepareIZN2XE15adlsPrepareBootEP9IOServiceE2IOEENS0_6ResultERT_bRKNS_6WiringEENKUljjE_clEjj": {
+    "bytes": 80,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN7XELPGOP4pollIZN2XE15adlsPrepareBootEP9IOServiceE2IOKZN10AlderLakeS4Boot7prepareIS4_EENS6_6ResultERT_bRKNS5_6WiringEEUlvE_ZNS7_IS4_EES8_SA_bSD_EUljE1_NS6_6StatusEEEbSA_RT0_T1_jRjRT2_SM_b": {
+    "bytes": 152,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN10AlderLakeS4Boot7prepareIZN2XE15adlsPrepareBootEP9IOServiceE2IOEENS0_6ResultERT_bRKNS_6WiringEENKUljjjE_clEjjj": {
+    "bytes": 136,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN7XELPGOP10stopBufferIKZN10AlderLakeS4Boot7prepareIZN2XE15adlsPrepareBootEP9IOServiceE2IOEENS2_6ResultERT_bRKNS1_6WiringEEUljjE_KZNS3_IS7_EES8_SA_bSD_EUljjjE_EEbSA_RT0_jjjjb": {
+    "bytes": 152,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN13TGLHangSelect6selectIZN2XE19wrapTGLHangRingDumpEPvS2_E3$_1EEvRNS_9SelectionEyyPKhT_ENKUlyyE_clEyy": {
+    "bytes": 104,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI7Restart6AccessIZN2XE15comboBeginClockEPvS4_bRbS4_E2IOE4bitsEjjj": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI7Restart6AccessIZN2XE15comboBeginClockEPvS4_bRbS4_E2IOE3rawEjRj": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN4XELP3DSI15sourceUnchangedIZN2XE15comboBeginClockEPvS3_bRbS3_E2IOEEbRT_RKNS0_7ReadoutEENKUlvE_clEv": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI13decodeReadoutIZNS0_15sourceUnchangedIZN2XE15comboBeginClockEPvS4_bRbS4_E2IOEEbRT_RKNS0_7ReadoutEEUljRjE_EES9_S7_j": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN4XELP3DSI13decodeReadoutIZNS0_15sourceUnchangedIZN2XE15comboBeginClockEPvS4_bRbS4_E2IOEEbRT_RKNS0_7ReadoutEEUljRjE_EES9_S7_jENKUljSC_E_clEjSC_": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN9TGLTCCold7acquireI16TGLTCBootstrapIOEENS_6ResultERT_mjNS_3UseE": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN9TGLTCCold7releaseI16TGLTCBootstrapIOEENS_6ResultERT_mjNS_3UseE": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI9bootPeersIZNS0_9auditBootIZN2XE12auditDSIBootEP11IOPCIDevicePVKhyRKN10AlderLakeN14DisplayReadoutEbE6ReadIOEEvRT_SB_RKNS0_7ProfileERKN10XELPMemory6LayoutEbRNS0_4BootERNS0_9BootAuditEE8ReadOnlyEEbSE_j": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI13decodeReadoutIZNS0_11captureBootIZNS0_9auditBootIZN2XE12auditDSIBootEP11IOPCIDevicePVKhyRKN10AlderLakeN14DisplayReadoutEbE6ReadIOEEvRT_SC_RKNS0_7ProfileERKN10XELPMemory6LayoutEbRNS0_4BootERNS0_9BootAuditEE8ReadOnlyEEvSF_SC_SI_SM_bSO_bEUljRjE_EENS0_7ReadoutESE_j": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI13bootUnchangedIZNS0_9auditBootIZN2XE12auditDSIBootEP11IOPCIDevicePVKhyRKN10AlderLakeN14DisplayReadoutEbE6ReadIOEEvRT_SB_RKNS0_7ProfileERKN10XELPMemory6LayoutEbRNS0_4BootERNS0_9BootAuditEE8ReadOnlyEEbSE_RKSM_SL_": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN4XELP3DSI13decodeReadoutIZNS0_11captureBootIZNS0_9auditBootIZN2XE12auditDSIBootEP11IOPCIDevicePVKhyRKN10AlderLakeN14DisplayReadoutEbE6ReadIOEEvRT_SC_RKNS0_7ProfileERKN10XELPMemory6LayoutEbRNS0_4BootERNS0_9BootAuditEE8ReadOnlyEEvSF_SC_SI_SM_bSO_bEUljRjE_EENS0_7ReadoutESE_jENKUljSS_E_clEjSS_": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI15sourceUnchangedIZNS0_9auditBootIZN2XE12auditDSIBootEP11IOPCIDevicePVKhyRKN10AlderLakeN14DisplayReadoutEbE6ReadIOEEvRT_SB_RKNS0_7ProfileERKN10XELPMemory6LayoutEbRNS0_4BootERNS0_9BootAuditEE8ReadOnlyEEbSE_RKNS0_7ReadoutE": {
+    "bytes": 136,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN4XELP3DSI15sourceUnchangedIZNS0_9auditBootIZN2XE12auditDSIBootEP11IOPCIDevicePVKhyRKN10AlderLakeN14DisplayReadoutEbE6ReadIOEEvRT_SB_RKNS0_7ProfileERKN10XELPMemory6LayoutEbRNS0_4BootERNS0_9BootAuditEE8ReadOnlyEEbSE_RKNS0_7ReadoutEENKUlvE_clEv": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI13decodeReadoutIZNS0_15sourceUnchangedIZNS0_9auditBootIZN2XE12auditDSIBootEP11IOPCIDevicePVKhyRKN10AlderLakeN14DisplayReadoutEbE6ReadIOEEvRT_SC_RKNS0_7ProfileERKN10XELPMemory6LayoutEbRNS0_4BootERNS0_9BootAuditEE8ReadOnlyEEbSF_RKNS0_7ReadoutEEUljRjE_EESS_SE_j": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN4XELP3DSI13decodeReadoutIZNS0_15sourceUnchangedIZNS0_9auditBootIZN2XE12auditDSIBootEP11IOPCIDevicePVKhyRKN10AlderLakeN14DisplayReadoutEbE6ReadIOEEvRT_SC_RKNS0_7ProfileERKN10XELPMemory6LayoutEbRNS0_4BootERNS0_9BootAuditEE8ReadOnlyEEbSF_RKNS0_7ReadoutEEUljRjE_EESS_SE_jENKUljSV_E_clEjSV_": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN4XELP3DSI11NativeCache10readActiveIN12_GLOBAL__N_117Display13FBBootIOEEEbRT_RKNS0_4BootEjRNS1_4ViewEENKUlSB_E_clESB_": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZZN4XELP3DSI11NativeCache10readActiveIN12_GLOBAL__N_117Display13FBBootIOEEEbRT_RKNS0_4BootEjRNS1_4ViewEENKUlSB_E_clESB_ENKUljRjE_clEjSD_": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN4XELP3DSI11NativeCache4readIN12_GLOBAL__N_117Display13FBBootIOEEEbRT_RKNS0_4BootERKN10XELPMemory6LayoutEjRNS1_4ViewEENKUlSF_E_clESF_": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZZN4XELP3DSI11NativeCache4readIN12_GLOBAL__N_117Display13FBBootIOEEEbRT_RKNS0_4BootERKN10XELPMemory6LayoutEjRNS1_4ViewEENKUlSF_E_clESF_ENKUljRjE_clEjSH_": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN4XELP3DSI15sourceUnchangedIN12_GLOBAL__N_117Display13FBBootIOEEEbRT_RKNS0_7ReadoutEENKUlvE_clEv": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI13decodeReadoutIZNS0_15sourceUnchangedIN12_GLOBAL__N_117Display13FBBootIOEEEbRT_RKNS0_7ReadoutEEUljRjE_EES7_S5_j": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN4XELP3DSI13decodeReadoutIZNS0_15sourceUnchangedIN12_GLOBAL__N_117Display13FBBootIOEEEbRT_RKNS0_7ReadoutEEUljRjE_EES7_S5_jENKUljSA_E_clEjSA_": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14Display13Power4heldIZN2XE16bindDSIResourcesEP9IOServiceE2IOEEbRT_RKNS_5StateEj": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI15sourceUnchangedIZN2XE16bindDSIResourcesEP9IOServiceE2IOEEbRT_RKNS0_7ReadoutE": {
+    "bytes": 152,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN4XELP3DSI15sourceUnchangedIZN2XE16bindDSIResourcesEP9IOServiceE2IOEEbRT_RKNS0_7ReadoutEENKUlvE_clEv": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI13decodeReadoutIZNS0_15sourceUnchangedIZN2XE16bindDSIResourcesEP9IOServiceE2IOEEbRT_RKNS0_7ReadoutEEUljRjE_EES9_S7_j": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN4XELP3DSI13decodeReadoutIZNS0_15sourceUnchangedIZN2XE16bindDSIResourcesEP9IOServiceE2IOEEbRT_RKNS0_7ReadoutEEUljRjE_EES9_S7_jENKUljSC_E_clEjSC_": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14Display13Power4heldIZN2XE22switchDSINativeSurfaceEvE2IOEEbRT_RKNS_5StateEj": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI7Surface6sourceIZN2XE22switchDSINativeSurfaceEvE2IOEEbRT_RKNS0_7ReadoutEb": {
+    "bytes": 152,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI7Surface7matchesIZN2XE22switchDSINativeSurfaceEvE2IOEEbRT_RKNS1_5PlaneEb": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI7Surface4wordIZN2XE22switchDSINativeSurfaceEvE2IOEEbRT_jjj": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI7Session12beginSurfaceEy": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN11Display13WM7programIZN2XE22switchDSINativeSurfaceEvE2IOEENS_7ProgramERT_RKNS_4PlanEbbj": {
+    "bytes": 136,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN4XELP3DSI7Surface6changeIZN2XE22switchDSINativeSurfaceEvE2IOEENS1_6ResultERT_RNS0_7SessionERKNS0_7ReadoutERKNS0_7ProfileERKNS1_5PlaneESI_RKNS1_7BackingERKN11Display13WM8SnapshotEbENKUlvE_clEv": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN2XE22switchDSINativeSurfaceEvEN2IO5writeEjj": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN11Display13WM5latchIZN2XE22switchDSINativeSurfaceEvE2IOEENS_5LatchERT_RKNS_8SnapshotE": {
+    "bytes": 248,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI7Session15completeSurfaceERKNS0_12SurfaceProofE": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN4XELP3DSI15sourceUnchangedIZN2XE22switchDSINativeSurfaceEvE2IOEEbRT_RKNS0_7ReadoutEENKUlvE_clEv": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI13decodeReadoutIZNS0_15sourceUnchangedIZN2XE22switchDSINativeSurfaceEvE2IOEEbRT_RKNS0_7ReadoutEEUljRjE_EES7_S5_j": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN4XELP3DSI13decodeReadoutIZNS0_15sourceUnchangedIZN2XE22switchDSINativeSurfaceEvE2IOEEbRT_RKNS0_7ReadoutEEUljRjE_EES7_S5_jENKUljSA_E_clEjSA_": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN2XE22switchDSINativeSurfaceEvEN2IO5nowUsEv": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN19Display13Transcoder7controlIZN2XE22switchDSINativeSurfaceEvE2IOEEjRT_jRKNS_8BindingsE": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN11Display13WM7compareIZN2XE22switchDSINativeSurfaceEvE2IOEEbRT_RNS_5LatchEjj": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN11Display13WM8verifyWMIZN2XE22switchDSINativeSurfaceEvE2IOEEbRT_RNS_5LatchERKNS_4PlanEbbj": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14Display13Power4heldIZN2XE16setDSIBrightnessEP9IOServicemE2IOEEbRT_RKNS_5StateEj": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN2XE16setDSIBrightnessEP9IOServicemEN2IO5writeEjj": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI7Surface4wordIZN2XE14quiesceDSIPathEP9IOServiceS5_P8OSObjectbE2IOEEbRT_jjj": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN4XELP3DSI7Quiesce3runIZN2XE14quiesceDSIPathEP9IOServiceS5_P8OSObjectbE2IONS0_5Panel8ShutdownEEENS1_6ResultERT_RKNS0_7ReadoutERKNS0_7ProfileERT0_ENKUlvE_clEv": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI7Surface6sourceIZN2XE14quiesceDSIPathEP9IOServiceS5_P8OSObjectbE2IOEEbRT_RKNS0_7ReadoutEb": {
+    "bytes": 152,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN4XELP3DSI7Quiesce3runIZN2XE14quiesceDSIPathEP9IOServiceS5_P8OSObjectbE2IONS0_5Panel8ShutdownEEENS1_6ResultERT_RKNS0_7ReadoutERKNS0_7ProfileERT0_ENKUlvE0_clEv": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI5Panel8Shutdown4stepIZN2XE14quiesceDSIPathEP9IOServiceS6_P8OSObjectbE2IOEEbRT_RKNS0_7ProfileEj": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN15Display13Cursor4stopIZN2XE14quiesceDSIPathEP9IOServiceS3_P8OSObjectbE2IOEENS_6ResultERT_jRKN19Display13Transcoder8BindingsE": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN4XELP3DSI7Quiesce3runIZN2XE14quiesceDSIPathEP9IOServiceS5_P8OSObjectbE2IONS0_5Panel8ShutdownEEENS1_6ResultERT_RKNS0_7ReadoutERKNS0_7ProfileERT0_ENKUljRjE_clEjSM_": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN4XELP3DSI7Quiesce3runIZN2XE14quiesceDSIPathEP9IOServiceS5_P8OSObjectbE2IONS0_5Panel8ShutdownEEENS1_6ResultERT_RKNS0_7ReadoutERKNS0_7ProfileERT0_ENKUljjE_clEjj": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN4XELP3DSI7Quiesce3runIZN2XE14quiesceDSIPathEP9IOServiceS5_P8OSObjectbE2IONS0_5Panel8ShutdownEEENS1_6ResultERT_RKNS0_7ReadoutERKNS0_7ProfileERT0_ENKUljjjjjE_clEjjjjj": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN4XELP3DSI15sourceUnchangedIZN2XE14quiesceDSIPathEP9IOServiceS4_P8OSObjectbE2IOEEbRT_RKNS0_7ReadoutEENKUlvE_clEv": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI13decodeReadoutIZNS0_15sourceUnchangedIZN2XE14quiesceDSIPathEP9IOServiceS5_P8OSObjectbE2IOEEbRT_RKNS0_7ReadoutEEUljRjE_EESB_S9_j": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN4XELP3DSI13decodeReadoutIZNS0_15sourceUnchangedIZN2XE14quiesceDSIPathEP9IOServiceS5_P8OSObjectbE2IOEEbRT_RKNS0_7ReadoutEEUljRjE_EESB_S9_jENKUljSE_E_clEjSE_": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI4Host3runIZNS0_5Panel8Shutdown4stepIZN2XE14quiesceDSIPathEP9IOServiceS8_P8OSObjectbE2IOEEbRT_RKNS0_7ProfileEjE4PortEEbSD_RKNS0_9SequencesEjj": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI4Host5delayIZNS0_5Panel8Shutdown4stepIZN2XE14quiesceDSIPathEP9IOServiceS8_P8OSObjectbE2IOEEbRT_RKNS0_7ProfileEjE4PortEEbSD_j": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI4Host5drainIZNS0_5Panel8Shutdown4stepIZN2XE14quiesceDSIPathEP9IOServiceS8_P8OSObjectbE2IOEEbRT_RKNS0_7ProfileEjE4PortEEbSD_j": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI4Host4sendIZNS0_5Panel8Shutdown4stepIZN2XE14quiesceDSIPathEP9IOServiceS8_P8OSObjectbE2IOEEbRT_RKNS0_7ProfileEjE4PortEEbSD_hNS0_4SpanEj": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN4XELP3DSI5Panel8Shutdown4stepIZN2XE14quiesceDSIPathEP9IOServiceS6_P8OSObjectbE2IOEEbRT_RKNS0_7ProfileEjEN4Port4gpioEjj": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI4Host7creditsIZNS0_5Panel8Shutdown4stepIZN2XE14quiesceDSIPathEP9IOServiceS8_P8OSObjectbE2IOEEbRT_RKNS0_7ProfileEjE4PortEEbSD_jjj": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN2XE14quiesceDSIPathEP9IOServiceS1_P8OSObjectbEN2IO5writeEjj": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN4XELP3DSI7Quiesce3runIZN2XE14quiesceDSIPathEP9IOServiceS5_P8OSObjectbE2IONS1_13RetainedPanelEEENS1_6ResultERT_RKNS0_7ReadoutERKNS0_7ProfileERT0_ENKUlvE_clEv": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN4XELP3DSI7Quiesce3runIZN2XE14quiesceDSIPathEP9IOServiceS5_P8OSObjectbE2IONS1_13RetainedPanelEEENS1_6ResultERT_RKNS0_7ReadoutERKNS0_7ProfileERT0_ENKUlvE0_clEv": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN4XELP3DSI7Quiesce3runIZN2XE14quiesceDSIPathEP9IOServiceS5_P8OSObjectbE2IONS1_13RetainedPanelEEENS1_6ResultERT_RKNS0_7ReadoutERKNS0_7ProfileERT0_ENKUljRjE_clEjSL_": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN4XELP3DSI7Quiesce3runIZN2XE14quiesceDSIPathEP9IOServiceS5_P8OSObjectbE2IONS1_13RetainedPanelEEENS1_6ResultERT_RKNS0_7ReadoutERKNS0_7ProfileERT0_ENKUljjE_clEjj": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN4XELP3DSI7Quiesce3runIZN2XE14quiesceDSIPathEP9IOServiceS5_P8OSObjectbE2IONS1_13RetainedPanelEEENS1_6ResultERT_RKNS0_7ReadoutERKNS0_7ProfileERT0_ENKUljjjjjE_clEjjjjj": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI7Restart6AccessIZN2XE14quiesceDSIPathEP9IOServiceS5_P8OSObjectbE2IOE4heldEv": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI7Restart6AccessIZN2XE14quiesceDSIPathEP9IOServiceS5_P8OSObjectbE2IOE4waitEjjjjj": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI7Restart8powerOffIZN2XE14quiesceDSIPathEP9IOServiceS5_P8OSObjectbE2IOEEbRNS1_6AccessIT_EERKN14XELPComboClock3PLLE": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI7Restart6AccessIZN2XE14quiesceDSIPathEP9IOServiceS5_P8OSObjectbE2IOE4bitsEjjj": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI7Restart6AccessIZN2XE14quiesceDSIPathEP9IOServiceS5_P8OSObjectbE2IOE3rawEjRj": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI7Restart6AccessIZN2XE14quiesceDSIPathEP9IOServiceS5_P8OSObjectbE2IOE3rmwEjjj": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN4XELP3DSI5Clock6retireIZN2XE14quiesceDSIPathEP9IOServiceS5_P8OSObjectbE2IOEENS1_6ResultERT_RKNS0_7ReadoutERKNS0_7Quiesce6ResultEbRN14XELPComboClock15ClockAllocationEmENKUlvE3_clEv": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN4XELP3DSI5Clock6retireIZN2XE14quiesceDSIPathEP9IOServiceS5_P8OSObjectbE2IOEENS1_6ResultERT_RKNS0_7ReadoutERKNS0_7Quiesce6ResultEbRN14XELPComboClock15ClockAllocationEmENKUljRjE_clEjSM_": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN4XELP3DSI5Clock6retireIZN2XE14quiesceDSIPathEP9IOServiceS5_P8OSObjectbE2IOEENS1_6ResultERT_RKNS0_7ReadoutERKNS0_7Quiesce6ResultEbRN14XELPComboClock15ClockAllocationEmENKUljE_clEj": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN4XELP3DSI5Panel5cycleIZN2XE13resumeDSIPathEP9IOServiceS5_P8OSObjectE2IOZNS3_13resumeDSIPathES5_S5_S7_E9LifecycleEEvRT_RKNS0_7ReadoutERKNS0_7ProfileEjjRNS1_6ResultERT0_PKNS1_8ShutdownEPNS0_9BacklightEbENKUlvE_clEv": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN4XELP3DSI5Panel5cycleIZN2XE13resumeDSIPathEP9IOServiceS5_P8OSObjectE2IOZNS3_13resumeDSIPathES5_S5_S7_E9LifecycleEEvRT_RKNS0_7ReadoutERKNS0_7ProfileEjjRNS1_6ResultERT0_PKNS1_8ShutdownEPNS0_9BacklightEbENKUljjjjE_clEjjjj": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI7Surface6sourceIZN2XE13resumeDSIPathEP9IOServiceS5_P8OSObjectE2IOEEbRT_RKNS0_7ReadoutEb": {
+    "bytes": 152,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN4XELP3DSI5Panel5cycleIZN2XE13resumeDSIPathEP9IOServiceS5_P8OSObjectE2IOZNS3_13resumeDSIPathES5_S5_S7_E9LifecycleEEvRT_RKNS0_7ReadoutERKNS0_7ProfileEjjRNS1_6ResultERT0_PKNS1_8ShutdownEPNS0_9BacklightEbENKUljRjE_clEjSR_": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN4XELP3DSI5Panel5cycleIZN2XE13resumeDSIPathEP9IOServiceS5_P8OSObjectE2IOZNS3_13resumeDSIPathES5_S5_S7_E9LifecycleEEvRT_RKNS0_7ReadoutERKNS0_7ProfileEjjRNS1_6ResultERT0_PKNS1_8ShutdownEPNS0_9BacklightEbENKUljE_clEj": {
+    "bytes": 104,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN4XELP3DSI5Panel5cycleIZN2XE13resumeDSIPathEP9IOServiceS5_P8OSObjectE2IOZNS3_13resumeDSIPathES5_S5_S7_E9LifecycleEEvRT_RKNS0_7ReadoutERKNS0_7ProfileEjjRNS1_6ResultERT0_PKNS1_8ShutdownEPNS0_9BacklightEbENKUljjE_clEjj": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN4XELP3DSI5Panel5cycleIZN2XE13resumeDSIPathEP9IOServiceS5_P8OSObjectE2IOZNS3_13resumeDSIPathES5_S5_S7_E9LifecycleEEvRT_RKNS0_7ReadoutERKNS0_7ProfileEjjRNS1_6ResultERT0_PKNS1_8ShutdownEPNS0_9BacklightEbENKUlvE0_clEv": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN2XE13resumeDSIPathEP9IOServiceS1_P8OSObjectEN9Lifecycle5startERZNS_13resumeDSIPathES1_S1_S3_E2IORN4XELP3DSI7ReadoutE": {
+    "bytes": 152,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI9Backlight5applyIZN2XE13resumeDSIPathEP9IOServiceS5_P8OSObjectE2IOEEbRT_": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN2XE13resumeDSIPathEP9IOServiceS1_P8OSObjectEN2IO5readyEv": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN4XELP3DSI15sourceUnchangedIZN2XE13resumeDSIPathEP9IOServiceS4_P8OSObjectE2IOEEbRT_RKNS0_7ReadoutEENKUlvE_clEv": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI13decodeReadoutIZNS0_15sourceUnchangedIZN2XE13resumeDSIPathEP9IOServiceS5_P8OSObjectE2IOEEbRT_RKNS0_7ReadoutEEUljRjE_EESB_S9_j": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN4XELP3DSI13decodeReadoutIZNS0_15sourceUnchangedIZN2XE13resumeDSIPathEP9IOServiceS5_P8OSObjectE2IOEEbRT_RKNS0_7ReadoutEEUljRjE_EESB_S9_jENKUljSE_E_clEjSE_": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI4Host5drainIZNS0_5Panel5cycleIZN2XE13resumeDSIPathEP9IOServiceS7_P8OSObjectE2IOZNS5_13resumeDSIPathES7_S7_S9_E9LifecycleEEvRT_RKNS0_7ReadoutERKNS0_7ProfileEjjRNS3_6ResultERT0_PKNS3_8ShutdownEPNS0_9BacklightEbE4PortEEbSD_j": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI4Host4sendIZNS0_5Panel5cycleIZN2XE13resumeDSIPathEP9IOServiceS7_P8OSObjectE2IOZNS5_13resumeDSIPathES7_S7_S9_E9LifecycleEEvRT_RKNS0_7ReadoutERKNS0_7ProfileEjjRNS3_6ResultERT0_PKNS3_8ShutdownEPNS0_9BacklightEbE4PortEEbSD_hNS0_4SpanEj": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI4Host5delayIZNS0_5Panel5cycleIZN2XE13resumeDSIPathEP9IOServiceS7_P8OSObjectE2IOZNS5_13resumeDSIPathES7_S7_S9_E9LifecycleEEvRT_RKNS0_7ReadoutERKNS0_7ProfileEjjRNS3_6ResultERT0_PKNS3_8ShutdownEPNS0_9BacklightEbE4PortEEbSD_j": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN4XELP3DSI5Panel5cycleIZN2XE13resumeDSIPathEP9IOServiceS5_P8OSObjectE2IOZNS3_13resumeDSIPathES5_S5_S7_E9LifecycleEEvRT_RKNS0_7ReadoutERKNS0_7ProfileEjjRNS1_6ResultERT0_PKNS1_8ShutdownEPNS0_9BacklightEbEN4Port4gpioEjj": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI4Host7creditsIZNS0_5Panel5cycleIZN2XE13resumeDSIPathEP9IOServiceS7_P8OSObjectE2IOZNS5_13resumeDSIPathES7_S7_S9_E9LifecycleEEvRT_RKNS0_7ReadoutERKNS0_7ProfileEjjRNS3_6ResultERT0_PKNS3_8ShutdownEPNS0_9BacklightEbE4PortEEbSD_jjj": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI11CommandPortIZN2XE13resumeDSIPathEP9IOServiceS4_P8OSObjectE2IOE5writeEjj": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI7Restart8expectedERKNS0_7ReadoutERKNS1_5StateE": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI7Restart6AccessIZN2XE13resumeDSIPathEP9IOServiceS5_P8OSObjectE2IOE4heldEv": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI7Restart6AccessIZN2XE13resumeDSIPathEP9IOServiceS5_P8OSObjectE2IOE4waitEjjjjj": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI7Restart6AccessIZN2XE13resumeDSIPathEP9IOServiceS5_P8OSObjectE2IOE3rmwEjjj": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI7Restart6AccessIZN2XE13resumeDSIPathEP9IOServiceS5_P8OSObjectE2IOE3setEjjj": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI7Restart6AccessIZN2XE13resumeDSIPathEP9IOServiceS5_P8OSObjectE2IOE5groupEjjjj": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI7Restart6AccessIZN2XE13resumeDSIPathEP9IOServiceS5_P8OSObjectE2IOE4bitsEjjj": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI7Restart6AccessIZN2XE13resumeDSIPathEP9IOServiceS5_P8OSObjectE2IOE3rawEjRj": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14Display13Power4heldIZN2XE16probeDSICommandsEP9IOServiceE2IOEEbRT_RKNS_5StateEj": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI15sourceUnchangedIZN2XE16probeDSICommandsEP9IOServiceE2IOEEbRT_RKNS0_7ReadoutE": {
+    "bytes": 152,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN4XELP3DSI15sourceUnchangedIZN2XE16probeDSICommandsEP9IOServiceE2IOEEbRT_RKNS0_7ReadoutEENKUlvE_clEv": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI13decodeReadoutIZNS0_15sourceUnchangedIZN2XE16probeDSICommandsEP9IOServiceE2IOEEbRT_RKNS0_7ReadoutEEUljRjE_EES9_S7_j": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN4XELP3DSI13decodeReadoutIZNS0_15sourceUnchangedIZN2XE16probeDSICommandsEP9IOServiceE2IOEEbRT_RKNS0_7ReadoutEEUljRjE_EES9_S7_jENKUljSC_E_clEjSC_": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI4Host7creditsINS0_11CommandPortIZN2XE16probeDSICommandsEP9IOServiceE2IOEEEEbRT_jjj": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN14Display13Power4heldIZN2XE13probeDSIPanelEP9IOServicebE2IOEEbRT_RKNS_5StateEj": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN4XELP3DSI5Panel5cycleIZN2XE13probeDSIPanelEP9IOServicebE2IOZNS3_13probeDSIPanelES5_bE9LifecycleEEvRT_RKNS0_7ReadoutERKNS0_7ProfileEjjRNS1_6ResultERT0_PKNS1_8ShutdownEPNS0_9BacklightEbENKUljjjjE_clEjjjj": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI7Surface6sourceIZN2XE13probeDSIPanelEP9IOServicebE2IOEEbRT_RKNS0_7ReadoutEb": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI7Surface4wordIZN2XE13probeDSIPanelEP9IOServicebE2IOEEbRT_jjj": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN4XELP3DSI5Panel5cycleIZN2XE13probeDSIPanelEP9IOServicebE2IOZNS3_13probeDSIPanelES5_bE9LifecycleEEvRT_RKNS0_7ReadoutERKNS0_7ProfileEjjRNS1_6ResultERT0_PKNS1_8ShutdownEPNS0_9BacklightEbENKUljRjE_clEjSP_": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN4XELP3DSI5Panel5cycleIZN2XE13probeDSIPanelEP9IOServicebE2IOZNS3_13probeDSIPanelES5_bE9LifecycleEEvRT_RKNS0_7ReadoutERKNS0_7ProfileEjjRNS1_6ResultERT0_PKNS1_8ShutdownEPNS0_9BacklightEbENKUljE_clEj": {
+    "bytes": 104,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN4XELP3DSI5Panel5cycleIZN2XE13probeDSIPanelEP9IOServicebE2IOZNS3_13probeDSIPanelES5_bE9LifecycleEEvRT_RKNS0_7ReadoutERKNS0_7ProfileEjjRNS1_6ResultERT0_PKNS1_8ShutdownEPNS0_9BacklightEbENKUljjE_clEjj": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN4XELP3DSI5Panel5cycleIZN2XE13probeDSIPanelEP9IOServicebE2IOZNS3_13probeDSIPanelES5_bE9LifecycleEEvRT_RKNS0_7ReadoutERKNS0_7ProfileEjjRNS1_6ResultERT0_PKNS1_8ShutdownEPNS0_9BacklightEbENKUlvE0_clEv": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN2XE13probeDSIPanelEP9IOServicebEN9Lifecycle4stopERZNS_13probeDSIPanelES1_bE2IORKN4XELP3DSI7ReadoutERKNS6_7ProfileE": {
+    "bytes": 184,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN2XE13probeDSIPanelEP9IOServicebEN9Lifecycle5startERZNS_13probeDSIPanelES1_bE2IORN4XELP3DSI7ReadoutE": {
+    "bytes": 296,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI4Host5drainIZNS0_5Panel5cycleIZN2XE13probeDSIPanelEP9IOServicebE2IOZNS5_13probeDSIPanelES7_bE9LifecycleEEvRT_RKNS0_7ReadoutERKNS0_7ProfileEjjRNS3_6ResultERT0_PKNS3_8ShutdownEPNS0_9BacklightEbE4PortEEbSB_j": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI4Host4sendIZNS0_5Panel5cycleIZN2XE13probeDSIPanelEP9IOServicebE2IOZNS5_13probeDSIPanelES7_bE9LifecycleEEvRT_RKNS0_7ReadoutERKNS0_7ProfileEjjRNS3_6ResultERT0_PKNS3_8ShutdownEPNS0_9BacklightEbE4PortEEbSB_hNS0_4SpanEj": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI4Host5delayIZNS0_5Panel5cycleIZN2XE13probeDSIPanelEP9IOServicebE2IOZNS5_13probeDSIPanelES7_bE9LifecycleEEvRT_RKNS0_7ReadoutERKNS0_7ProfileEjjRNS3_6ResultERT0_PKNS3_8ShutdownEPNS0_9BacklightEbE4PortEEbSB_j": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN4XELP3DSI5Panel5cycleIZN2XE13probeDSIPanelEP9IOServicebE2IOZNS3_13probeDSIPanelES5_bE9LifecycleEEvRT_RKNS0_7ReadoutERKNS0_7ProfileEjjRNS1_6ResultERT0_PKNS1_8ShutdownEPNS0_9BacklightEbEN4Port4gpioEjj": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI4Host7creditsIZNS0_5Panel5cycleIZN2XE13probeDSIPanelEP9IOServicebE2IOZNS5_13probeDSIPanelES7_bE9LifecycleEEvRT_RKNS0_7ReadoutERKNS0_7ProfileEjjRNS3_6ResultERT0_PKNS3_8ShutdownEPNS0_9BacklightEbE4PortEEbSB_jjj": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI11CommandPortIZN2XE13probeDSIPanelEP9IOServicebE2IOE5writeEjj": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI7Restart6AccessIZN2XE13probeDSIPanelEP9IOServicebE2IOE4heldEv": {
+    "bytes": 88,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI7Restart6AccessIZN2XE13probeDSIPanelEP9IOServicebE2IOE4waitEjjjjj": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI7Restart6AccessIZN2XE13probeDSIPanelEP9IOServicebE2IOE4readEjRj": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI7Restart6AccessIZN2XE13probeDSIPanelEP9IOServicebE2IOE5writeEjj": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI7Restart6AccessIZN2XE13probeDSIPanelEP9IOServicebE2IOE3rmwEjjj": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI7Restart8powerOffIZN2XE13probeDSIPanelEP9IOServicebE2IOEEbRNS1_6AccessIT_EERKN14XELPComboClock3PLLE": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI7Restart6AccessIZN2XE13probeDSIPanelEP9IOServicebE2IOE4bitsEjjj": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI7Restart6AccessIZN2XE13probeDSIPanelEP9IOServicebE2IOE3rawEjRj": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI7Restart6AccessIZN2XE13probeDSIPanelEP9IOServicebE2IOE3setEjjj": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI7Restart6AccessIZN2XE13probeDSIPanelEP9IOServicebE2IOE5groupEjjjj": {
+    "bytes": 56,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN4XELP3DSI15sourceUnchangedIZN2XE13probeDSIPanelEP9IOServicebE2IOEEbRT_RKNS0_7ReadoutEENKUlvE_clEv": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN4XELP3DSI13decodeReadoutIZNS0_15sourceUnchangedIZN2XE13probeDSIPanelEP9IOServicebE2IOEEbRT_RKNS0_7ReadoutEEUljRjE_EES9_S7_j": {
+    "bytes": 72,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZZN4XELP3DSI13decodeReadoutIZNS0_15sourceUnchangedIZN2XE13probeDSIPanelEP9IOServicebE2IOEEbRT_RKNS0_7ReadoutEEUljRjE_EES9_S7_jENKUljSC_E_clEjSC_": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_GLOBAL__sub_I_kern_xe.cpp": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE21wrapTGLGuCHeaderPanicEPv.cold.1": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE21wrapTGLGuCHeaderPanicEPv.cold.2": {
+    "bytes": 152,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE17wrapTGLHostSubmitEPvj.cold.1": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE17wrapTGLHostSubmitEPvj.cold.2": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN2XE23wrapTGLBlitDeferredInitEPvS0_PKv.cold.1": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_18TGLCSBIOC1EPvj.cold.1": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_121adlnInitialRCSFactoryEPvPKvh.cold.1": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_121adlnInitialRCSFactoryEPvPKvh.cold.2": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_121adlnInitialRCSFactoryEPvPKvh.cold.3": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_121adlnInitialRCSFactoryEPvPKvh.cold.4": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_119adlnKernelReuseCopyEPvPS0_S1_.cold.1": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_119adlnKernelReuseCopyEPvPS0_S1_.cold.2": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_119adlnKernelReuseCopyEPvPS0_S1_.cold.3": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_119adlnKernelReuseCopyEPvPS0_S1_.cold.4": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_119adlnKernelReuseCopyEPvPS0_S1_.cold.5": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12XeDataAccess4initEv": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12XeDataAccess10dependencyEv": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12XeDataAccess13processKernelER13KernelPatcher": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12XeDataAccess11processKextER13KernelPatchermym": {
+    "bytes": 184,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_19checkOpenEPvS0_S0_i": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_18checkMapEPvS0_S0_iiyPi": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN12_GLOBAL__N_17allowedEPvb": {
+    "bytes": 1272,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_Z11xePmInstallR13KernelPatcher": {
+    "bytes": 104,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZL9xpSetMultyyyy": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZL7xpApplyPvS_": {
+    "bytes": 120,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZL8xpEetOnePv": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN10WhateverXe9MetaClassC1Ev": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN10WhateverXe9MetaClassD1Ev": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN10WhateverXeC2EPK11OSMetaClass": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN10WhateverXeC1EPK11OSMetaClass": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN10WhateverXeD2Ev": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN10WhateverXeD1Ev": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN10WhateverXeD0Ev": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZNK10WhateverXe12getMetaClassEv": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN10WhateverXe9MetaClassC2Ev": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZNK10WhateverXe9MetaClass5allocEv": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN10WhateverXeC1Ev": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN10WhateverXeC2Ev": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN10WhateverXe5probeEP9IOServicePi": {
+    "bytes": 40,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN10WhateverXe5startEP9IOService": {
+    "bytes": 24,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN10WhateverXe4stopEP9IOService": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "WhateverXe_kern_start": {
+    "bytes": 104,
+    "kind": "static",
+    "limit": 2048
+  },
+  "WhateverXe_kern_stop": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_ZN10WhateverXe9MetaClassD0Ev": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_GLOBAL__sub_I_plugin_start.cpp": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  },
+  "_GLOBAL__D_a": {
+    "bytes": 8,
+    "kind": "static",
+    "limit": 2048
+  }
+}

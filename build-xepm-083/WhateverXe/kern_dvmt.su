@@ -1,0 +1,2 @@
+/WhateverXe/WhateverXe/kern_dvmt.cpp:24:_ZN11DVMTCalcFix13processKernelER13KernelPatcherP10DeviceInfo	88	static
+/WhateverXe/WhateverXe/kern_dvmt.cpp:73:_ZN11DVMTCalcFix22processFramebufferKextER13KernelPatchermym	136	static

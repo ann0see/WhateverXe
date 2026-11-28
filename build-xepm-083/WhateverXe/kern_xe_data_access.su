@@ -1,0 +1,7 @@
+/WhateverXe/WhateverXe/kern_xe_data_access.cpp:75:_ZN12XeDataAccess4initEv	8	static
+/WhateverXe/WhateverXe/kern_xe_data_access.cpp:78:_ZN12XeDataAccess10dependencyEv	8	static
+/WhateverXe/WhateverXe/kern_xe_data_access.cpp:79:_ZN12XeDataAccess13processKernelER13KernelPatcher	24	static
+/WhateverXe/WhateverXe/kern_xe_data_access.cpp:102:_ZN12XeDataAccess11processKextER13KernelPatchermym	184	static
+/WhateverXe/WhateverXe/kern_xe_data_access.cpp:57:_ZN12_GLOBAL__N_19checkOpenEPvS0_S0_i	24	static
+/WhateverXe/WhateverXe/kern_xe_data_access.cpp:65:_ZN12_GLOBAL__N_18checkMapEPvS0_S0_iiyPi	40	static
+/WhateverXe/WhateverXe/kern_xe_data_access.cpp:31:_ZN12_GLOBAL__N_17allowedEPvb	1272	static

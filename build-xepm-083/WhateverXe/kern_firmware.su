@@ -1,0 +1,11 @@
+/WhateverXe/WhateverXe/kern_firmware.cpp:13:_ZN2XE16xelpReadFirmwareEP11IOPCIDevice	8	static
+/WhateverXe/WhateverXe/kern_firmware.cpp:17:_ZN2XE15captureFirmwareEP11IOPCIDeviceRKN4XELP7ProfileE	968	static
+/WhateverXe/WhateverXe/kern_firmware.cpp:6:_ZL12publishBytesP11IOPCIDevicePKcPKvj	24	static
+/WhateverXe/WhateverXe/kern_vbt.hpp:91:_ZN4XELP3VBT9panelEDIDEPKvm	40	static
+/WhateverXe/WhateverXe/kern_vbt.hpp:217:_ZN4XELP3VBT5parseEPKvmNS_6FamilyEPKh	200	static
+/WhateverXe/WhateverXe/kern_vbt.hpp:206:_ZN4XELP3VBT3ddiENS_6FamilyEj	8	static
+/WhateverXe/WhateverXe/kern_vbt.hpp:146:_ZN4XELP3VBT10panelFactsEPKhmmRNS0_5PortsES2_t	184	static
+/WhateverXe/WhateverXe/kern_vbt.hpp:107:_ZN4XELP3VBT12panelMatchesEPKhS2_mS2_mS2_	104	static
+/WhateverXe/WhateverXe/kern_dsi_profile.hpp:18:_ZNK4XELP3DSI4Mode5validEv	8	static
+/WhateverXe/WhateverXe/kern_dsi_sequence.hpp:61:_ZN4XELP3DSI14parseSequencesENS0_4SpanEh	296	static
+/WhateverXe/WhateverXe/kern_dsi_sequence.hpp:28:_ZN4XELP3DSI16validateSequenceENS0_4SpanERNS0_9SequencesE	40	static
