@@ -150,5 +150,11 @@
   "-wex-display13-offline": [],
   "-wex-dsi-hdmi-test": [],
   "-wex-dsi-power-test": [],
+<<<<<<< HEAD
   "-wex-no-edp": []
+=======
+  "-wex-no-edp": [],
+  "-wex-s0-csb-resync": [],
+  "-wex-d13-sleep-wells": []
+>>>>>>> a1046bc (Display13: add opt-in sleep power-well release, DC9 restore, and 2-slice Planar DBUF wake fix)
 }

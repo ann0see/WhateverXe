@@ -45,6 +45,7 @@
 #include "kern_tgl_gmbus.hpp"
 #include "kern_alderlake_n_gpu.hpp"
 #include "kern_display13_fb_memory.hpp"
+#include "kern_display13_sleep_wells.hpp"
 #include "kern_display13_handoff.hpp"
 #include "kern_tgl_edp_handoff.hpp"
 
@@ -4856,6 +4857,8 @@ struct Display13FBPowerContext {
     Display13WM::Latency latency;
     bool watermarkFaulted {};
     bool engineEnabled {};
+    bool sleepWells {};
+    Display13SleepWells::State sleepWellsState;
     // Shared reset generation; output callbacks consume it independently.
     uint32_t restoreEpoch {};
     bool restorePending {};
@@ -5152,6 +5155,20 @@ static bool display13TCHealthyAUX(IOMemoryMap *map,unsigned tc) {
     Display13FBTCAuxIO io{map,tc};bool healthy=false;
     return Display13TC::Aux::health(io,tc,healthy).status==Display13TC::Status::Complete && healthy;
 }
+// Sleep-well adapter may write only DC_STATE_EN and the captured AON/Combo PHY A/PW1
+// recovery fields. Do not broaden Display13FBPowerIO's three power-well writes.
+struct Display13FBSleepWellsIO {
+ IOMemoryMap *map;
+ uint32_t read(uint32_t r) const {
+  if(!map || !map->getVirtualAddress() || map->getLength()!=0x1000000 || (r&3) || r>=0x1000000)return UINT32_MAX;
+  return *reinterpret_cast<volatile uint32_t *>(map->getVirtualAddress()+r);
+ }
+ void write(uint32_t r,uint32_t v) {
+  if(!map || !map->getVirtualAddress() || map->getLength()!=0x1000000 || !Display13SleepWells::writableRegister(r))return;
+  *reinterpret_cast<volatile uint32_t *>(map->getVirtualAddress()+r)=v;
+ }
+ void delayUs(unsigned us) { IODelay(us); }
+};
 struct Display13FBPowerIO {
     bool tcAuxSupported(){return display13TCAuxSupported();}
     bool prepareTCAux(unsigned tc){return display13TCPrepareAUX(map,tc);}
@@ -6912,6 +6929,10 @@ bool XE::wrapAlderLakeNGetOSInformation(IOService *controller) {
 	s->adlnTopologyController=controller;
  s->tglObservationController=controller;
  display13FBPower.panel={};display13FBPower.panelFaulted=false;resetPanelDepth();
+ display13FBPower.sleepWells=checkKernelArgument("-wex-d13-sleep-wells");
+ display13FBPower.sleepWellsState={};
+ if(display13FBPower.sleepWells)
+  IORegistryEntry::getRegistryRoot()->setProperty("WEXDisplay13SleepWellsReady",true);
 	controller->setProperty("N97FBConnectorPolicy",copy+0x20,24*Display13FBTopology::Ports);
 	controller->setProperty("N97FBDMCPolicy",dcPolicy,sizeof(dcPolicy));
 	return true;
@@ -10590,6 +10611,7 @@ bool XE::enableDisplay13EngineLocked(void *power) {
 	if(callbackXE->display13FBEngineEnableHookReady && c.bridge.begun && !c.bridge.state.faulted &&
 		!c.bridge.state.suspended && acquired.status==Display13Power::Status::Complete && clockReady && !c.clockFaulted && clock.status==Display13Clock::Status::Complete &&
 		Display13Power::objectAssociations(power,0x80,c.controller,0x1C20)) {
+		if(c.sleepWells) {Display13FBSleepWellsIO swIO {c.map};Display13SleepWells::postRestore(swIO,c.sleepWellsState);}
 		Display13FBDBUFIO io {c.map};
 		status=Display13DBUF::begin(io,c.dbuf,__builtin_popcount(callbackXE->adlnOutputWiring.selected())>=3 ? 7U : 0U,c.transcoders);
 		if(status==Display13DBUF::Status::Complete) {
@@ -10676,11 +10698,15 @@ void XE::stopDisplay13Engine(void *power,bool systemSuspend) {
 	else if(callbackXE->display13FBLifecycleHooksReady && c.bridge.begun && !c.bridge.state.faulted &&
 		!c.bridge.state.suspended && !c.bridge.auxBusy() && !c.clockFaulted && !Display13WM::busyPipes(c.pipe) && !c.dbuf.updating &&
 		Display13Power::objectAssociations(power,0x80,c.controller,0x1C20)) {
-		if(!c.engineEnabled && c.clockStopped && !c.engine.domains)status=Display13DBUF::Status::Complete;
-		else {
+		if(!c.engineEnabled && c.clockStopped && !c.engine.domains) {
+			if(systemSuspend && c.sleepWells && c.dbuf.begun && (c.dbuf.initialRequests || c.dbuf.requested)) {
+				if(ensureGate()) {Display13FBDBUFIO io {c.map};status=Display13DBUF::stop(io,c.dbuf,true);}
+				else status=Display13DBUF::Status::Conflict;
+			} else status=Display13DBUF::Status::Complete;
+		} else {
 			Display13FBClockGuard guard;
 			if(ensureGate() && adlnBeginClockGuard(guard)) {
-				Display13FBDBUFIO io {c.map};status=Display13DBUF::stop(io,c.dbuf);
+				Display13FBDBUFIO io {c.map};status=Display13DBUF::stop(io,c.dbuf,c.sleepWells);
 				if(status==Display13DBUF::Status::Complete) {
 					Display13FBClockIO clockIO {c.map};clock=Display13Clock::stop(clockIO,{true,false,0},display13ClockVariant());
 					if(clock.status!=Display13Clock::ChangeStatus::Complete) {status=Display13DBUF::Status::Power;adlnFault(c.clockFaulted,__LINE__);}
@@ -10716,7 +10742,7 @@ void XE::stopDisplay13Engine(void *power,bool systemSuspend) {
 					}
 				}
                 if(status==Display13DBUF::Status::Complete)c.engineEnabled=false;
-                if(!systemSuspend && status==Display13DBUF::Status::Complete && c.bridge.bootAdopted && (c.bridge.state.borrowed&1) &&
+                if(!systemSuspend && status==Display13DBUF::Status::Complete && c.bridge.bootAdopted && ((c.bridge.state.borrowed|c.bridge.state.owned)&1) &&
                     (dual || (c.pipe[0].memoryFramebuffer && !Display13FBMemory::field<uint8_t>(c.pipe[0].memoryFramebuffer,0x1E0))))restoreHPD();
 
 				adlnEndClockGuard(guard,status!=Display13DBUF::Status::Complete && !clock.writes && !c.clockStopped);
@@ -10726,7 +10752,7 @@ void XE::stopDisplay13Engine(void *power,bool systemSuspend) {
     // A repeated native IRQ disable can precede an idempotent engine stop.
     // Revalidate/re-arm HPD even when no shared resource mutation was needed.
     if(!systemSuspend && dual && status==Display13DBUF::Status::Complete && !hotplug[0] && !c.bridge.state.suspended &&
-       c.bridge.bootAdopted && (c.bridge.state.borrowed&1) && c.clockStopped && !c.engine.domains)restoreHPD();
+       c.bridge.bootAdopted && ((c.bridge.state.borrowed|c.bridge.state.owned)&1) && c.clockStopped && !c.engine.domains)restoreHPD();
 
 	if(status==Display13DBUF::Status::Complete)c.engineEnabled=false;
 	else if(c.dbuf.faulted || c.clockFaulted || released.writes || clock.writes)adlnFault(c.bridge.state.faulted,__LINE__);
@@ -10752,6 +10778,13 @@ void XE::wrapAlderLakeNPowerOverride(void *power,bool enable) {
 		finishDisplay13TCShutdown(c.controller);
 	// override(true) is only reached by the donor's simulator backend; our
 	// physical object has simulator=0. Do not force unrelated DDI/AUX domains.
+	if(!enable && c.sleepWells) {
+		IOLockLock(c.lock);
+		if(!c.sleepWellsState.saved) {
+			Display13FBSleepWellsIO swIO {c.map};Display13SleepWells::capture(swIO,c.sleepWellsState);
+		}
+		IOLockUnlock(c.lock);
+	}
 	if(!enable)stopDisplay13Engine(power,true);
 	uint64_t record[32] {},suspendIRQ[24] {};Display13Power::Result result;
 	IOWorkLoop *acquiredGate=nullptr;IOLockLock(c.lock);
@@ -10792,7 +10825,13 @@ void XE::wrapAlderLakeNPowerOverride(void *power,bool enable) {
 				IOSimpleLockUnlockEnableInterrupt(irq.lock,saved);
 			}
 			suspendIRQ[17]=quiet;suspendIRQ[18]=c.bridge.auxBusy();
-			if(quiet) {Display13FBPowerIO io {c.map};result=c.bridge.suspend(io);}
+			if(quiet) {
+				Display13FBPowerIO io {c.map};
+				result=c.sleepWells ? c.bridge.suspend(io,true) : c.bridge.suspend(io);
+				if(c.sleepWells && result.status==Display13Power::Status::Complete) {
+					Display13FBSleepWellsIO swIO {c.map};Display13SleepWells::noteSuspend(swIO,c.sleepWellsState);
+				}
+			}
 			if(quiet || scope.held) {
 				const auto done=IOSimpleLockLockDisableInterrupt(irq.lock);
 				suspendIRQ[19]=scope.parked;
@@ -10977,7 +11016,16 @@ bool XE::prepareDisplay13Wake(IOService *fb) {
     auto controller=Display13FBMemory::field<IOService *>(fb,0x1D0);
     IOLockLock(c.lock);
     if(controller!=c.controller || !c.bridge.begun){IOLockUnlock(c.lock);return true;}
-    Display13FBBootIO io{c.map};const auto driver=io.read(Display13Power::Driver);
+    Display13FBBootIO io{c.map};
+    if(c.sleepWells) {
+        Display13FBSleepWellsIO swIO{c.map};
+        const auto preDrv=io.read(Display13Power::Driver),preDc=swIO.read(Display13SleepWells::RegDCStateEn);
+        if(c.restorePending || c.bridge.state.suspended || !(preDrv&3) ||
+           (preDc!=UINT32_MAX && (preDc&Display13SleepWells::BitDC9))) {
+            Display13SleepWells::preRestore(swIO,c.sleepWellsState);
+        }
+    }
+    const auto driver=io.read(Display13Power::Driver);
     const bool needed=c.restorePending || c.bridge.state.suspended || !(driver&3) ||
         (c.engineEnabled && !c.clockStopped && !display13RetainedEngine(false));
     const bool ready=driver!=UINT32_MAX && (!needed || restoreDisplay13ResourcesLocked(c.power,true));
@@ -10999,7 +11047,16 @@ bool XE::prepareDisplay13Wake(IOService *fb) {
 
 void XE::wrapAlderLakeNPowerRestore(void *power,bool waking) {
     auto &c=display13FBPower;if(!c.lock || power!=c.power || !c.controller)return;
-    IOLockLock(c.lock);const bool ready=restoreDisplay13ResourcesLocked(power,waking);
+    IOLockLock(c.lock);
+    if(c.sleepWells) {
+        Display13FBBootIO preIO{c.map};Display13FBSleepWellsIO swIO{c.map};
+        const auto preDrv=preIO.read(Display13Power::Driver),preDc=swIO.read(Display13SleepWells::RegDCStateEn);
+        if(c.restorePending || c.bridge.state.suspended || !(preDrv&3) ||
+           (preDc!=UINT32_MAX && (preDc&Display13SleepWells::BitDC9))) {
+            Display13SleepWells::preRestore(swIO,c.sleepWellsState);
+        }
+    }
+    const bool ready=restoreDisplay13ResourcesLocked(power,waking);
     auto controller=static_cast<IOService *>(c.controller);IOLockUnlock(c.lock);
     if(ready)restoreDisplay13Ports(controller);
 }
@@ -11072,19 +11129,27 @@ void XE::wrapAlderLakeNPlanarDBUFWrite(void *access,uint64_t reg,uint32_t value)
 		Display13FBMemory::boundPipe(c.pipe,fb)==pipe && Display13FBMemory::field<void *>(plane,0x90)==access && access==c.access &&
 		Display13FBMemory::field<uint32_t>(plane,0xA0)==reg && Display13FBMemory::field<uint32_t>(plane,0x10C)==value &&
 		Display13WM::supportedRGBControl(Display13FBMemory::field<uint32_t>(plane,0x100)) && adlnWriterMappingBound();
+	uint32_t writeValue=value;
 	if(callbackXE->display13FBDBUFHooksReady && associated && c.engineEnabled && !c.memoryFaulted && !c.clockFaulted &&
 		!c.bridge.state.faulted && !c.watermarkFaulted && !c.pipe[pipe].destroyingPath && !c.pipe[pipe].wmProgramming && !c.pipe[pipe].wmCommitting) {
-		Display13FBDBUFIO io {c.map};const auto range=Display13DBUF::hardwareRange(c.dbuf,pipe,value);
+		Display13FBDBUFIO io {c.map};
 		status=Display13DBUF::bindOffPipe(io,c.dbuf,pipe);
-		if(status==Display13DBUF::Status::Complete)status=Display13DBUF::valid(range) ? Display13DBUF::preparePrimary(io,c.dbuf,range.start,range.end-1,pipe) : Display13DBUF::Status::Range;
 		if(status==Display13DBUF::Status::Complete) {
-			reinterpret_cast<void (*)(void *,uint64_t,uint32_t)>(callbackXE->adlnWMWrite32)(access,reg,value);
+			writeValue=Display13DBUF::upgradePlanarPrimaryRaw(c.dbuf,pipe,value,Display13FBMemory::field<uint32_t>(plane,0x148));
+			const auto range=Display13DBUF::hardwareRange(c.dbuf,pipe,writeValue);
+			status=Display13DBUF::valid(range) ? Display13DBUF::preparePrimary(io,c.dbuf,range.start,range.end-1,pipe) : Display13DBUF::Status::Range;
+		}
+		if(status==Display13DBUF::Status::Complete) {
+			if(writeValue!=value)
+				*reinterpret_cast<uint32_t *>(reinterpret_cast<uint8_t *>(plane)+0x10C)=writeValue;
+			reinterpret_cast<void (*)(void *,uint64_t,uint32_t)>(callbackXE->adlnWMWrite32)(access,reg,writeValue);
 			status=Display13DBUF::finishPrimary(io,c.dbuf,pipe);
 			if(status==Display13DBUF::Status::Complete) {
 				c.pipe[pipe].watermarkClockHz=0;c.pipe[pipe].wmPending|=1;c.pipe[pipe].wmProgram[0].status=Display13WM::Status::Unavailable;
 			}
 		}
 	}
+	record[2]=writeValue;
 	if(status!=Display13DBUF::Status::Complete)adlnFault(c.dbuf.faulted,__LINE__,static_cast<uint32_t>(status));
 	record[3]=static_cast<uint32_t>(status);record[4]=associated;record[5]=c.dbuf.pipe[pipe].primary.start;record[6]=c.dbuf.pipe[pipe].primary.end;
 	record[7]=c.dbuf.consumers;record[8]=c.dbuf.unretired;record[9]=c.dbuf.updating;record[10]=c.dbuf.pipe[pipe].cursor.start;record[11]=c.dbuf.pipe[pipe].cursor.end;record[12]=pipe;record[13]=binding.ddi;

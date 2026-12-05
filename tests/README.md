@@ -442,3 +442,16 @@ boundary. The existing Display13 PWM branch also makes no AUX calls and preserve
 the modeled sink. `profile_admission` and `framebuffer_common[_native]` separately
 protect Display12 backend selection and installation dispatch; their combination
 is not a full kernel startup replay.
+
+`display13_sleep_wells` and `display13_sleep_wells_adapter` protect the opt-in
+`-wex-d13-sleep-wells` Display 13 sleep power-well release and DC9 exit/restore
+path (alongside opt-in `releaseBorrowed` in `display13_power` and `releaseInitial`
+plus `upgradePlanarPrimaryRaw` in `display13_dbuf`). The allowlist adapter test
+verifies `Display13FBSleepWellsIO` writes only `DC_STATE_EN` and the captured
+AON/Combo PHY A/PW1 recovery registers while dropping unrelated display MMIO
+writes. `upgradePlanarPrimaryRaw` tests verify that Pipe A pure RGB primary
+writes from donor `setupPlanarSurfaceDBUF()` upgrade to Display 13's planned
+2-slice allocation (`0x07FF0028`) so `retire()` keeps `DBUF_CTL_S1` powered after
+DC9 wake, while planar YUV (`plane+0x148 != 0`), joined MBUS, Pipe B/C, non-40
+starts and overlapping cursor/peer ranges remain untouched. Physical DC9 entry,
+package C10/S0ix residency and live scanout require hardware verification.
