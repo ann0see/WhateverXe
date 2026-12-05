@@ -59,6 +59,18 @@ inline uint32_t allowed(const State &s,unsigned p) {
     if(p>=3)return 0;
     return s.joined ? (p==0 ? 15U : 0U) : p==0 ? 3U : 12U;
 }
+// Display 13 MBUS_CTL (0x4438C) hashing modes (Bspec 49255 / Linux i915
+// adlp_allowed_dbufs): in unjoined MBUS_HASHING_MODE_2x2 (bit 30 == 0), MBUS0
+// stripes across S0+S1 (0x3) and MBUS1 stripes across S2+S3 (0xC) regardless
+// of whether a pipe's DDB range fits within 1024 blocks; joined
+// MBUS_HASHING_MODE_1x4 stripes across all four slices (0xF). Powering only
+// half of an active MBUS bank corrupts scanout into 64-pixel vertical stripes.
+inline uint32_t requiredSlices(const State &s,uint32_t mask) {
+    if(!mask)return 0;
+    if(s.joined)return 15U;
+    if(s.mbus && !(s.mbus&On))return ((mask&3U)?3U:0U)|((mask&12U)?12U:0U);
+    return mask;
+}
 // State ranges and pendingRaw use absolute DBUF blocks. Plane registers and
 // the native plane ABI use MBUS-relative blocks. In unjoined ADL-P/N, B/C's
 // MBUS bank starts at S3 (2048); A and joined A start at zero.
@@ -268,7 +280,7 @@ template<class IO> Status power(IO &io,State &s,uint32_t wanted,uint32_t consume
     if(wells==UINT32_MAX || (wells&3)!=3 || io.read(0x4438C)!=s.mbus)return fail(s,Status::Power);
     // Predecessor requests are retained until explicit resource ownership
     // transfer. A power enable does not itself authorize their teardown.
-    wanted|=s.initialRequests;
+    wanted=requiredSlices(s,wanted)|s.initialRequests;
     // Preflight all requests before changing any of them. An unexpected owner
     // change in a later slice must not first power off an earlier slice.
     uint32_t before[4] {};
