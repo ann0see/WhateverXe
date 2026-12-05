@@ -16289,7 +16289,7 @@ struct TGLCSBIO {
  void writeTail(uint32_t n) { *reinterpret_cast<volatile uint32_t *>(hwsp+0xBC)=n; }
  void resetPointers(uint32_t n) {
   acquire();auto reg=reinterpret_cast<volatile uint32_t *>(bar+pointerReg);
-  *reg=TGLCSB::pointerResetWrite(n);
+  *reg=TGLCSB::pointerResetWriteAll(n);
   (void)*reg; // posting read, including the second reset after CPU flush
  }
  void flushEntriesAndTail() {
@@ -16307,7 +16307,7 @@ void tglCSBInitialize(void *streamer,uint32_t flags=0) {
  engine.streamer=streamer;TGLCSB::initialize(engine.state,io);
  engine.modeAtInit=*reinterpret_cast<volatile uint32_t *>(io.bar+io.modeReg);
  *reinterpret_cast<uint32_t *>(io.streamer+0x1C04)=engine.state.head;
- engine.hardwareReady=true;++engine.resets;
+ __atomic_store_n(&engine.hardwareReady,true,__ATOMIC_RELEASE);++engine.resets;
 }
 
 bool tglCSBModeSerialize(void *,void *,OSSerialize *serializer) {
@@ -16422,21 +16422,27 @@ bool XE::wrapTGLCSBInit(void *streamer,void *owner,void *loop,void *scheduler,un
   // storage here, but defer forcewake/MMIO until the first submission or the
   // native wake-reset entry point, where that hardware access is established.
   TGLCSBIO io(streamer,0);auto &e=tglCSBEngines[io.engine];
-  e.streamer=streamer;e.hardwareReady=false;
-  io.writeTail(TGLCSB::ResetIndex);
-  for (unsigned i=0;i<TGLCSB::Capacity;++i) io.writeEntry(i,TGLCSB::Sentinel);
-  io.flushEntriesAndTail();e.state.head=TGLCSB::ResetIndex;e.state.error=TGLCSB::Error::None;
-  *reinterpret_cast<uint32_t *>(io.streamer+0x1C04)=e.state.head;
+  e.streamer=streamer;
+  TGLCSB::prepareDeferredWake(e.state,io,*reinterpret_cast<uint32_t *>(io.streamer+0x1C04),e.hardwareReady);
  }
  return ok;
 }
-void XE::wrapTGLCSBWake(void *streamer) { tglCSBInitialize(streamer); }
+void XE::wrapTGLCSBWake(void *streamer) {
+ // IntelAccelerator::setPowerState(2) invokes resetCommandStreamersOnWake()
+ // BEFORE startGraphicsEngine() programs GFX_MODE bit 3 (12-entry CSB) and
+ // HWS_PGA. Defer MMIO CSB_PTR initialization until the first post-wake
+ // submission (after startGraphicsEngine()), mirroring wrapTGLCSBInit().
+ TGLCSBIO io(streamer,0);auto &e=tglCSBEngines[io.engine];
+ e.streamer=streamer;
+ TGLCSB::prepareDeferredWake(e.state,io,*reinterpret_cast<uint32_t *>(io.streamer+0x1C04),e.hardwareReady);
+}
 void XE::wrapTGLCSBReset(void *streamer) {
  tglCSBInitialize(streamer);
  FunctionCast(wrapTGLCSBReset,callbackXE->orgTGLCSBReset)(streamer);
 }
 void XE::wrapTGLCSBProcess(void *streamer,uint32_t flags) {
  TGLCSBIO io(streamer,flags);auto &engine=tglCSBEngines[io.engine];
+ if (!TGLCSB::shouldProcessCSB(engine.hardwareReady)) return;
  if (engine.streamer!=streamer ||
   *reinterpret_cast<uint32_t *>(io.streamer+0x1C04)!=engine.state.head)
   PANIC("igfx","CSB12 native/software head mismatch e=%u",io.engine);
@@ -17225,7 +17231,7 @@ void XE::wrapTGLHostSubmit(void *streamer,uint32_t flags) {
  if (tglCSB12Enabled) {
   TGLCSBIO io(streamer,flags);auto &e=tglCSBEngines[io.engine];
   if (e.streamer!=streamer) PANIC("igfx","CSB12 submission before native init");
-  if (!e.hardwareReady) tglCSBInitialize(streamer,flags);
+  if (!__atomic_load_n(&e.hardwareReady,__ATOMIC_ACQUIRE)) tglCSBInitialize(streamer,flags);
   uint64_t nativeFlags;memcpy(&nativeFlags,io.owner+0x1190,sizeof(nativeFlags));
   // Gen12 RCS SQ/LOAD require render forcewake. Use the same refcounted API
   // as native submitExecList (3A878/3AA50), independently of flags40. The

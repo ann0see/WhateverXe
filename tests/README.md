@@ -455,3 +455,11 @@ writes from donor `setupPlanarSurfaceDBUF()` upgrade to Display 13's planned
 DC9 wake, while planar YUV (`plane+0x148 != 0`), joined MBUS, Pipe B/C, non-40
 starts and overlapping cursor/peer ranges remain untouched. Physical DC9 entry,
 package C10/S0ix residency and live scanout require hardware verification.
+`tgl_csb_wake` checks `TGLCSB::pointerResetWriteAll(11) == 0xFF0FBB0B`,
+`prepareDeferredWake`, and `shouldProcessCSB`: resetting bits 15:12 (HWSP write
+pointer), 11:8 (read pointer) and 3:0 (MMIO write pointer) together aligns both
+write pointers to slot 0 after S0ix wake without mutating reserved bits 7:4
+(mask bits 23:20), while `prepareDeferredWake` clears CPU HWSP storage and marks
+`hardwareReady = false` without touching ForceWake or MMIO before
+`startGraphicsEngine()` programs `GFX_MODE` bit 3 and `HWS_PGA`. Live S0ix
+sleep/wake, ForceWake ordering and GPU execution require hardware verification.
