@@ -309,9 +309,7 @@ private:
     uint32_t display13WakeTimingSize {},display13WakeRelightCount {},display13WakeRelightStatus {};
     bool display13WakeRelightPending {};
     static void display13WakeRelightThread(void *,void *);
-    mach_vm_address_t orgDisplay13SetStream {};
     static void captureDisplay13WakeTiming(const void *);
-    static uint32_t wrapDisplay13SetStreamCapture(void *,void *,void *,const void *);
     static void scheduleDisplay13WakeRelight(IOService *);
     static uint32_t wrapDSISetStream(IOService *,IOService *,OSObject *,const void *);
     static uint32_t wrapDSISetAttribute(IOService *,uint32_t,uintptr_t);

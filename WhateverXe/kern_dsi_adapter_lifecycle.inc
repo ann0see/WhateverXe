@@ -254,6 +254,10 @@ bool XE::failedDSIWakeFor(IOService *fb) const {
 
 
 uint32_t XE::wrapDSISetStream(IOService *controller,IOService *fb,OSObject *path,const void *timing) {
+    // hwSetStream carries the exact timing of every display modeset; reuse the
+    // existing route to capture it for the opt-in wake relight.
+    if(callbackXE->display13FramebufferRequested && timing)
+        callbackXE->captureDisplay13WakeTiming(timing);
     if(callbackXE->adlnOutputWiring.dsi) {
         if(!fb || fb->getMetaClass()->getClassSize()<0x4B90)return kIOReturnNotReady;
         DSIModeScope scope(fb);if(!scope.lock)return kIOReturnNotReady;

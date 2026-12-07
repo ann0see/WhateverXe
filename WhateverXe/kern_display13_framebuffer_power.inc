@@ -240,11 +240,6 @@ bool XE::processDisplay13NativeAttributes(KernelPatcher &patcher,size_t index,ma
         if(fn!=address+offsets[i] || memcmp(reinterpret_cast<void *>(fn),entries[i],20))return false;
         if(i==3)display13WakeSetStream=fn;
     }
-    // Capture-only route for the wake relight: transparent, forwards unchanged.
-    KernelPatcher::RouteRequest captureRoute(symbols[3],wrapDisplay13SetStreamCapture,orgDisplay13SetStream);
-    const bool captureHooked=display13WakeSetStream && patcher.routeMultiple(index,&captureRoute,1,address,size);
-    patcher.clearError();
-    IORegistryEntry::getRegistryRoot()->setProperty("WEXDisplay13WakeRelightCapture",captureHooked);
     // Native prepareToExitSleep / prepareToEnterWake call the same imported
     // IOFramebuffer::handleEvent with DidWake(true) and DidPowerOn(nullptr).
     // Compare the donor import with the host symbol validated in its Lilu callback.
