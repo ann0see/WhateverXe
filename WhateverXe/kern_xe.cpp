@@ -7976,6 +7976,7 @@ bool XE::display13BootPanelDSCOff(void *port,unsigned ddi) {
  uint32_t record[]={1,ddi,pipe,ready,complete};
  IORegistryEntry::getRegistryRoot()->setProperty("WEXDisplay13BootPanelDSCOff",record,sizeof(record));
  return complete;
+}
 uint32_t XE::wrapDisplay13GetDPCDInfo(void *port) {
  auto s=callbackXE;
  const auto r=FunctionCast(wrapDisplay13GetDPCDInfo,s->orgDisplay13GetDPCDInfo)(port);
