@@ -15052,6 +15052,14 @@ void XE::captureDisplay13WakeTiming(const void *timing) {
  memcpy(s->display13WakeTiming,timing,stored);
  s->display13WakeTimingSize=static_cast<uint32_t>(stored);
 }
+// Transparent pass-through: hwSetStream receives the exact timing of every
+// display modeset, so it is the reliable capture point even when the panel PWM
+// route is not installed. It forwards unchanged and never alters the result.
+uint32_t XE::wrapDisplay13SetStreamCapture(void *controller,void *fb,void *path,const void *timing) {
+ auto s=callbackXE;
+ if(s && s->display13FramebufferRequested && timing)captureDisplay13WakeTiming(timing);
+ return FunctionCast(wrapDisplay13SetStreamCapture,s->orgDisplay13SetStream)(controller,fb,path,timing);
+}
 // Opt-in (-wex-d13-wake-relight): queue one deferred hardware modeset replay for
 // the internal panel after a completed system wake.
 void XE::scheduleDisplay13WakeRelight(IOService *controller) {
