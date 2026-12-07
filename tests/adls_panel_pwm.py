@@ -39,6 +39,7 @@ struct KernelPatcher {
  Error getError(){return Error::NoError;}void clearError(){}
 };
 struct XE {
+ static void captureDisplay13WakeTiming(const void*){}
  static XE*callbackXE;
  bool display13FramebufferRequested=false,display13PanelPWMReady=false;
  struct {unsigned panel=0;}adlnOutputWiring;

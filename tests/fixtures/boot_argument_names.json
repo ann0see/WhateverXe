@@ -152,5 +152,6 @@
   "-wex-dsi-hdmi-test": [],
   "-wex-dsi-power-test": [],
     "-wex-no-edp": [],
-    "-wex-d13-sleep-wells": []
+    "-wex-d13-sleep-wells": [],
+    "-wex-d13-wake-relight": []
 }

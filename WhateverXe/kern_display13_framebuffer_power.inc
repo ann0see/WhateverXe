@@ -215,6 +215,10 @@ bool XE::finishDisplay13SystemWake(IOService *caller,bool nativePowerOn) {
     complete=complete && sameEpoch && !displayWakeEventErrors;
     events[10]=displayWakeEventEpoch;events[11]=displayWakeEventErrors;events[12]=portsReady;events[13]=complete;
     IORegistryEntry::getRegistryRoot()->setProperty("WEXDisplay13SystemWakeEvents",events,sizeof(events));
+    // The power path restores wells/DC9 but does not re-arm the internal stream.
+    // The opt-in replay of the captured modeset lives in its own helper so this
+    // contract keeps its original shape.
+    if(complete)scheduleDisplay13WakeRelight(controller);
     return complete;
 }
 
@@ -234,6 +238,7 @@ bool XE::processDisplay13NativeAttributes(KernelPatcher &patcher,size_t index,ma
     for(unsigned i=0;i<4;++i) {
         const auto fn=patcher.solveSymbol<mach_vm_address_t>(index,symbols[i],address,size);patcher.clearError();
         if(fn!=address+offsets[i] || memcmp(reinterpret_cast<void *>(fn),entries[i],20))return false;
+        if(i==3)display13WakeSetStream=fn;
     }
     // Native prepareToExitSleep / prepareToEnterWake call the same imported
     // IOFramebuffer::handleEvent with DidWake(true) and DidPowerOn(nullptr).

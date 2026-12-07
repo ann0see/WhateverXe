@@ -301,6 +301,16 @@ private:
     bool finishDisplay13SystemWake(IOService *,bool nativePowerOn=false);
     uint32_t displayWakeEventEpoch {},displayWakeEventBusy {},displayWakeEventErrors {};
     uint8_t displayWakeEventPhase[3] {};
+    // Opt-in (-wex-d13-wake-relight): Display13 restores the power wells and DC9
+    // on wake but never re-arms the internal stream, so the panel stays black
+    // until something forces a modeset. Replay the captured hardware modeset.
+    mach_vm_address_t display13WakeSetStream {},display13WakeRelightCall {};
+    uint8_t display13WakeTiming[256] {};
+    uint32_t display13WakeTimingSize {},display13WakeRelightCount {},display13WakeRelightStatus {};
+    bool display13WakeRelightPending {};
+    static void display13WakeRelightThread(void *,void *);
+    static void captureDisplay13WakeTiming(const void *);
+    static void scheduleDisplay13WakeRelight(IOService *);
     static uint32_t wrapDSISetStream(IOService *,IOService *,OSObject *,const void *);
     static uint32_t wrapDSISetAttribute(IOService *,uint32_t,uintptr_t);
     static uint32_t wrapDSISetConnectionAttribute(IOService *,int32_t,uint32_t,uintptr_t);

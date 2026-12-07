@@ -79,6 +79,7 @@ uint32_t nativePower(IOService*,uint32_t);
 unsigned streamCalls=0;OSObject *expectedPath=nullptr;
 uint32_t nativeStream(IOService*,IOService*,OSObject*,const void*);
 struct XE {
+ template<class T>static void scheduleDisplay13WakeRelight(T*){}
  static bool prepareDisplay13Wake(IOService*){return true;}
  // Native common completion is covered by display13_power_dispatch.py.
  bool ownedDisplay13Framebuffer(IOService*)const{return false;}

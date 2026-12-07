@@ -45,6 +45,7 @@ bool dsiNativeUpdateAllowed(IOService*){assert(false);return false;}
 bool hardwareReady=true,portsReady=true;unsigned nativeCalls=0;uint32_t nativeResult=0;
 uint32_t nativePower(IOService*,uint32_t);
 struct XE {
+ template<class T>static void scheduleDisplay13WakeRelight(T*){}
  uintptr_t orgDSIAttributes[4]{},display13FramebufferEvent=0;IOService *adlnTopologyController=nullptr;
  bool display13FBLifecycleHooksReady=true,display13FBABIReady=true,display13PagingLayoutKnown=true;
  struct {bool dsi=false;}adlnOutputWiring;

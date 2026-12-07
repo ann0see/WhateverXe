@@ -56,6 +56,7 @@ struct KernelPatcher {
  }
 };
 struct XE {
+ static void captureDisplay13WakeTiming(const void*){}
  static XE *callbackXE;
  void *tglAUXLock=reinterpret_cast<void*>(1);
  bool tglEDPTranscoderReady=true,tglPanelDepthReady=true,tglPanelTimingReady=true,display13PanelPWMReady=true,tglSinkFramingReady=true;

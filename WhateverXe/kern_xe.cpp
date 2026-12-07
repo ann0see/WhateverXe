@@ -15042,6 +15042,43 @@ bool XE::adlsCapturePanelPWM(void *controller) {
  }
  f.putPG(power,1);return s->adlsPanelPWM.valid();
 }
+// Keep the exact timing of the last successful internal light-up so the wake
+// path can replay the hardware modeset without going through IOGraphics.
+void XE::captureDisplay13WakeTiming(const void *timing) {
+ auto s=callbackXE;
+ if(!s || !timing)return;
+ const auto bytes=sizeof(IODetailedTimingInformationV2);
+ const auto stored=bytes<sizeof(s->display13WakeTiming)?bytes:sizeof(s->display13WakeTiming);
+ memcpy(s->display13WakeTiming,timing,stored);
+ s->display13WakeTimingSize=static_cast<uint32_t>(stored);
+}
+// Opt-in (-wex-d13-wake-relight): queue one deferred hardware modeset replay for
+// the internal panel after a completed system wake.
+void XE::scheduleDisplay13WakeRelight(IOService *controller) {
+ auto s=callbackXE;
+ if(!s || !controller)return;
+ if(!checkKernelArgument("-wex-d13-wake-relight"))return;
+ if(!s->display13WakeTimingSize)return;
+ if(__atomic_exchange_n(&s->display13WakeRelightPending,1U,__ATOMIC_ACQ_REL))return;
+ auto panelFB=Display13FBMemory::field<IOService *>(controller,0xD60);
+ if(panelFB)panelFB->retain();
+ if(!panelFB) {
+  __atomic_store_n(&s->display13WakeRelightPending,0U,__ATOMIC_RELEASE);
+  return;
+ }
+ if(!s->display13WakeRelightCall)
+  s->display13WakeRelightCall=reinterpret_cast<mach_vm_address_t>(thread_call_allocate_with_options(
+   reinterpret_cast<thread_call_func_t>(display13WakeRelightThread),nullptr,
+   THREAD_CALL_PRIORITY_KERNEL,THREAD_CALL_OPTIONS_ONCE));
+ if(!s->display13WakeRelightCall) {
+  panelFB->release();
+  __atomic_store_n(&s->display13WakeRelightPending,0U,__ATOMIC_RELEASE);
+  return;
+ }
+ uint64_t deadline {};
+ clock_interval_to_deadline(2000,kMillisecondScale,&deadline);
+ thread_call_enter_delayed(reinterpret_cast<thread_call_t>(s->display13WakeRelightCall),deadline);
+}
 uint32_t XE::wrapADLSLightUpEDP(void *controller,void *fb,void *path,const void *timing) {
  auto s=callbackXE;
  if(s->display13FramebufferRequested && s->adlnOutputWiring.panel && !display13PanelCapture(controller))return kIOReturnNotReady;
@@ -15050,8 +15087,36 @@ uint32_t XE::wrapADLSLightUpEDP(void *controller,void *fb,void *path,const void 
   *reinterpret_cast<uint32_t *>(static_cast<uint8_t *>(controller)+0xE60)=s->adlsPanelPWM.period;
  }
  const auto result=FunctionCast(wrapADLSLightUpEDP,s->orgADLSLightUpEDP)(controller,fb,path,timing);
+ if(s->display13FramebufferRequested && timing)captureDisplay13WakeTiming(timing);
  if(s->display13FramebufferRequested && !display13PanelHealthy())return kIOReturnNotReady;
  return result;
+}
+// Opt-in deferred replay of the internal hardware modeset after a system wake.
+// Runs outside the framebuffer power lock and off the wake notification thread.
+void XE::display13WakeRelightThread(void *fbArg,void *) {
+ auto s=callbackXE;
+ auto fb=static_cast<IOService *>(fbArg);
+ if(!s || !fb)return;
+ uint32_t status=0;
+ auto controller=Display13FBMemory::field<IOService *>(fb,0x1D0);
+ auto path=Display13FBMemory::singlePath<OSObject *>(fb);
+ if(controller && path && s->display13WakeTimingSize && s->display13WakeTimingSize<=sizeof(s->display13WakeTiming)) {
+  if(s->display13WakeSetStream) {
+   using SetStream=uint32_t (*)(void *,void *,void *,const void *);
+   reinterpret_cast<SetStream>(s->display13WakeSetStream)(controller,fb,path,s->display13WakeTiming);
+   status|=1U;
+  }
+  if(s->orgADLSLightUpEDP) {
+   const auto r=FunctionCast(wrapADLSLightUpEDP,s->orgADLSLightUpEDP)(controller,fb,path,s->display13WakeTiming);
+   status|=r==0?2U:4U;
+  }
+ }
+ ++s->display13WakeRelightCount;
+ s->display13WakeRelightStatus=status;
+ uint32_t record[]={s->display13WakeRelightCount,status,s->display13WakeTimingSize};
+ IORegistryEntry::getRegistryRoot()->setProperty("WEXDisplay13WakeRelight",record,sizeof(record));
+ __atomic_store_n(&s->display13WakeRelightPending,0U,__ATOMIC_RELEASE);
+ fb->release();
 }
 uint32_t XE::wrapADLSPanelBacklight(void *controller,uint32_t brightness) {
  auto s=callbackXE;

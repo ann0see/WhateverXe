@@ -30,6 +30,7 @@ struct IORegistryEntry {
 };
 constexpr uint32_t kIOReturnSuccess=0;
 struct XE {
+ template<class T>static void scheduleDisplay13WakeRelight(T*){}
  uintptr_t display13FramebufferEvent=0; IOService *adlnTopologyController=nullptr;
  bool display13PagingLayoutKnown=true,dsiPowerOffNotified=true;
  uint32_t dsiPowerOffEvents=1,dsiPowerOnEvents=0;
