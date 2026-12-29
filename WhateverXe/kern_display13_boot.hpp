@@ -108,8 +108,14 @@ template<TCPhase phase,class IO> UnusedTCResult unusedTC(IO &io,const AlderLakeN
         if(!(r.buffer&64))continue;
         r.ready=io.read(port.ready);r.clock=io.read(port.clock);r.pll=io.read(port.pll);
         r.gate=io.read(Display13TC::Clock::Gate);
-        if((r.buffer&0x800000C0U)!=0xC0 || !(r.ready&4) ||
-           !Display13TC::Port::modeMatches(r.ready,(w.typeC&(1U<<d))?3:4) ||
+        const bool typeC=(w.typeC&(1U<<d))!=0;
+        // Firmware can leave a Type-C port owned in fixed-DP mode (mode 4)
+        // with no route, clock or PLL (observed with a Lenovo USB-C dock on
+        // DisplayPort attached at boot). Treat that quiescent state as an
+        // unused firmware-owned port; a running clock/PLL still rejects below.
+        const bool modeOk=Display13TC::Port::modeMatches(r.ready,typeC?3:4) ||
+            (typeC && Display13TC::Port::modeMatches(r.ready,4));
+        if((r.buffer&0x800000C0U)!=0xC0 || !(r.ready&4) || !modeOk ||
            r.clock==UINT32_MAX || (r.clock&0xF0000000U) || r.pll==UINT32_MAX || (r.pll&0xCC000000U) ||
            r.gate==UINT32_MAX)return r;
         if(!stable() || io.read(port.buffer)!=r.buffer || io.read(port.ready)!=r.ready ||

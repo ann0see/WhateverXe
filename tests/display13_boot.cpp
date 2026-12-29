@@ -412,6 +412,18 @@ static void unusedTCBoot() {
      for(auto x:before)if(x.first!=0x64300)assert(t.regs[x.first]==x.second);
      t.regs[0x64300]=0xc0;t.regs[0x161500]=6;t.writes.clear();
      assert(Display13Boot::releaseUnusedTC(t,AlderLakeN::readDisplay(t,true),true,wiring).status!=Display13Boot::Status::Complete && t.writes.empty());}
+    // A Type-C port left owned by firmware in quiescent fixed-DP mode
+    // (ready bits 0-1 clear, clock/PLL stopped, no route) is releasable;
+    // a running clock still rejects it.
+    {IO t;auto wiring=setup(t);wiring.hdmi&=~8U;wiring.ddc[3]=0;wiring.dp=wiring.typeC=8;
+     t.regs[0x161500]=0xc;const auto before=t.regs;
+     const auto released=Display13Boot::releaseUnusedTC(t,AlderLakeN::readDisplay(t,true),true,wiring);
+     assert(released.status==Display13Boot::Status::Complete && released.cleared==8 && t.regs[0x64300]==0x80);
+     for(auto x:before)if(x.first!=0x64300)assert(t.regs[x.first]==x.second);
+     IO active;auto w2=setup(active);w2.hdmi&=~8U;w2.ddc[3]=0;w2.dp=w2.typeC=8;
+     active.regs[0x161500]=0xc;active.regs[0x4610C]=0x80000000;active.writes.clear();
+     const auto rejected=Display13Boot::releaseUnusedTC(active,AlderLakeN::readDisplay(active,true),true,w2);
+     assert(rejected.status!=Display13Boot::Status::Complete && active.writes.empty());}
     // Firmware may leave the idle port mux ungated after the last OS used it.
     for(unsigned alt=0;alt<2;++alt) {
         IO t;auto wiring=setup(t);
