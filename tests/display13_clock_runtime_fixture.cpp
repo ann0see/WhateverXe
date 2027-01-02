@@ -29,7 +29,7 @@ struct IORegistryEntry {
 };
 struct Pipe {
  IOService *memoryFramebuffer=nullptr;TGLFBBinding::PublishedPath powerPath;
- bool wmProgramming=false,wmCommitting=false,destroyingPath=false;
+ bool wmProgramming=false,wmCommitting=false,destroyingPath=false,nativeWM=false;
  uint32_t wmPending=0;uint64_t watermarkClockHz=0;Display13WM::Latch wmLatch;
 };
 struct Context {

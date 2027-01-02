@@ -52,8 +52,14 @@ static bool dsiModeTarget(IOService *fb) {
 }
 static uintptr_t dsiLogicalSurface(const void *fb) {
     const auto &o=dsiFixedMode;
-    return fb && __atomic_load_n(&o.framebuffer,__ATOMIC_ACQUIRE)==fb ?
-        __atomic_load_n(&o.logical,__ATOMIC_ACQUIRE) : 0;
+    if(fb && __atomic_load_n(&o.framebuffer,__ATOMIC_ACQUIRE)==fb)
+        return __atomic_load_n(&o.logical,__ATOMIC_ACQUIRE);
+    const auto &c=display13FBPower;
+    for(unsigned p=0;p<3;++p)if(c.pipe[p].memoryFramebuffer==fb) {
+        if(!Display13FBMemory::field<uintptr_t>(fb,0x4340))return 0;
+        return __atomic_load_n(&c.pipe[p].logicalSurface,__ATOMIC_ACQUIRE);
+    }
+    return 0;
 }
 static const XELP::DSI::AppleAdapter::Timing *dsiPresentation(uint32_t mode) {
     auto &o=dsiFixedMode;

@@ -4835,12 +4835,17 @@ struct Display13FBPipeContext {
     Display13FBMemory::Readout memory;
     Display13FBMemory::SurfaceReadout scanout;
     volatile uintptr_t publishedScanout {},setupThread {};
+    // Native logical-buffer record for rotated/scaled output, published by
+    // display13FinishLogical and cleared by the donor's release path.
+    uintptr_t logicalSurface {};
     Display13WM::Plan wm[2];
     bool wmProgramming {},wmCommitting {},destroyingPath {};
     Display13WM::Program wmProgram[2];
     Display13WM::Latch wmLatch;
     uint32_t wmPending {},wmSurface[2] {};
     bool wm0Only[2] {};
+    // Rotated/unsupported planes use the native donor watermark path.
+    bool nativeWM {};
     // Zero until a real surface/WM retirement at the current display clock.
     uint64_t watermarkClockHz {};
 };
@@ -4886,6 +4891,7 @@ struct Display13FBPowerContext {
     // Shared reset generation; output callbacks consume it independently.
     uint32_t restoreEpoch {};
     bool restorePending {};
+    bool sleepStopped {}; // Engine stopped for system sleep; wake must restore.
     volatile uintptr_t arbitrationWriterBase {}; // Qualified in sleepable engine context.
     IOLock *lock {};
     // Borrow only while lock is held, and finish consuming the snapshot
@@ -5624,6 +5630,8 @@ static uint32_t display13FinishLogical(uint8_t *fb,uint8_t *record,uint32_t stat
 	// Preserve the donor's size calculation and publication for backed records.
 	const uint32_t bytes=height*field<uint32_t>(record,0x2C);
 	memcpy(record+0x28,&bytes,sizeof(bytes));
+	const auto pipe=Display13FBMemory::boundPipe(display13FBPower.pipe,fb);
+	if(pipe<3)__atomic_store_n(&display13FBPower.pipe[pipe].logicalSurface,reinterpret_cast<uintptr_t>(record),__ATOMIC_RELEASE);
 	memcpy(fb+0x4340,&record,sizeof(record));
 	return status;
 }
@@ -6565,7 +6573,7 @@ void XE::wrapDisplay13FBConfigureVBL(IOService *controller,IOService *fb,OSObjec
 		}
 		if(!c.state.faulted)c.status=Display13FBIRQ::vblank(io,c.state,pipe,enabled);
 	}
-	else c.status=Display13FBIRQ::fail(io,c.state,Display13FBIRQ::Status::Topology);
+	else c.status=Display13FBIRQ::Status::Topology;
 	adlnIRQCache(controller,io);
 	if(getLock)IOSimpleLockUnlockEnableInterrupt(c.lock,saved);
 }
@@ -8412,9 +8420,12 @@ bool XE::display13DeferClock(void *access,uint64_t reg,uint32_t value,uintptr_t 
  const bool selected=port && access==c.access;
  if(selected) {
   auto &deferred=display13DeferredClocks[pipe];
-  if(display13SSTPort(port) && c.bridge.pipeHeld(power,pipe) && !(value&0xf0000000U) &&
+  auto p=display13SSTPort(port);
+  const bool held=p && c.bridge.pipeHeld(power,pipe);
+  if(held && !(value&0xf0000000U) &&
      (!deferred.pending || (deferred.port==port && deferred.value==value)))deferred={port,value,true};
-  else adlnFault(c.clockFaulted,__LINE__);
+  else if(!c.clockStopped && !c.clockFaulted && !c.memoryFaulted && !c.panelFaulted &&
+      !c.bridge.state.suspended && !c.bridge.state.faulted)adlnFault(c.clockFaulted,__LINE__);
  }
  IOLockUnlock(c.lock);return selected;
 }
@@ -10342,7 +10353,9 @@ void XE::wrapAlderLakeNClockSet(IOService *controller,uint64_t nativeHz) {
 			const bool cold=idle && !active && adlnBeginClockGuard(guard);
 			const auto current=Display13Clock::read(io,display13ClockVariant());
 			const bool changing=current.nativeHz()!=nativeHz;
-			if(changing && idle && active==1 && mutex && !c.pipe[0].wmPending && !c.dbuf.unretired && !c.dbuf.faulted &&
+			const bool native=active==1 && c.pipe[0].nativeWM;
+			if(native) beforeWM.status=Display13WM::Status::Complete;
+			else if(changing && idle && active==1 && mutex && !c.pipe[0].wmPending && !c.dbuf.unretired && !c.dbuf.faulted &&
 				current.status==Display13Clock::Status::Complete && c.pipe[0].wmLatch.status==Display13WM::Status::Complete &&
 				c.pipe[0].watermarkClockHz==current.nativeHz())
 				beforeWM=adlnVerifyWMLatch(fb,current.nativeHz(),nativeHz);
@@ -10351,11 +10364,13 @@ void XE::wrapAlderLakeNClockSet(IOService *controller,uint64_t nativeHz) {
 			// The existing plan is pixel-rate based. Hardware verification at
 			// the current Hz plus target bandwidth qualifies it BEFORE crawl;
 			// a second latch at the actual new Hz qualifies the new certificate.
-			if(changing && activeReady)c.pipe[0].watermarkClockHz=0;
+			// Native-WM pipes have no WEX certificate; the donor handles them.
+			if(changing && activeReady && !native)c.pipe[0].watermarkClockHz=0;
 			result=Display13Clock::set(io,nativeHz,{c.bridge.bootAdopted && (active || cold),wmReady,active},display13ClockVariant());
 			if(cold && result.status==Display13Clock::ChangeStatus::Complete)adlnInvalidateWM();
 			if(changing && activeReady && result.status==Display13Clock::ChangeStatus::Complete) {
-				afterWM=adlnVerifyWMLatch(fb,result.after.nativeHz(),nativeHz);c.pipe[0].wmLatch=afterWM;
+				if(native) afterWM.status=Display13WM::Status::Complete;
+				else {afterWM=adlnVerifyWMLatch(fb,result.after.nativeHz(),nativeHz);c.pipe[0].wmLatch=afterWM;}
 				if(afterWM.status==Display13WM::Status::Complete)c.pipe[0].watermarkClockHz=result.after.nativeHz();
 				else {adlnFault(c.watermarkFaulted,__LINE__);result.status=Display13Clock::ChangeStatus::ReadbackMismatch;}
 			}
@@ -10487,19 +10502,33 @@ void XE::adlnSetDualClock(IOService *controller,uint64_t nativeHz) {
                 const bool idle=!Display13WM::busyPipes(c.pipe) && !c.dbuf.updating;
                 evidence[14]=idle;
                 const bool cold=idle && !active && adlnBeginClockGuard(guard);evidence[15]=cold;
-                const bool certified=idle && !c.dbuf.unretired && !c.dbuf.faulted &&
-                    current.status==Display13Clock::Status::Complete && Display13WM::clockConsumersReady(c.pipe,active,current.nativeHz());
+                uint32_t nativeActive=0,sharedUnretired=0;
+                for(unsigned p=0;p<3;++p) {
+                    if(c.pipe[p].nativeWM) {
+                        if(active&(1U<<p))nativeActive|=1U<<p;
+                    } else sharedUnretired|=c.dbuf.pipe[p].unretired;
+                }
+                bool consumersReady=true;
+                for(unsigned p=0;p<3;++p)if((active&(1U<<p)) && !(nativeActive&(1U<<p))) {
+                    if(!c.pipe[p].memoryFramebuffer || c.pipe[p].destroyingPath || c.pipe[p].wmPending ||
+                       c.pipe[p].wmLatch.status!=Display13WM::Status::Complete ||
+                       c.pipe[p].watermarkClockHz!=current.nativeHz()) {consumersReady=false;break;}
+                }
+                const bool certified=idle && !sharedUnretired && !c.dbuf.faulted &&
+                    current.status==Display13Clock::Status::Complete && consumersReady;
                 evidence[11]=certified;
                 if(certified)for(unsigned p=0;p<3;++p)if(active&(1U<<p)) {
+                    if(nativeActive&(1U<<p)) {before[p].status=Display13WM::Status::Complete;evidence[12]|=1U<<p;continue;}
                     before[p]=adlnVerifyWMLatch(frames[p],current.nativeHz(),nativeHz);
                     if(before[p].status==Display13WM::Status::Complete)evidence[12]|=1U<<p;
                 }
                 const bool activeReady=active && evidence[12]==active;
-                if(activeReady)for(unsigned p=0;p<3;++p)if(active&(1U<<p))c.pipe[p].watermarkClockHz=0;
+                if(activeReady)for(unsigned p=0;p<3;++p)if((active&(1U<<p)) && !(nativeActive&(1U<<p)))c.pipe[p].watermarkClockHz=0;
                 result=Display13Clock::set(clockIO,nativeHz,{c.bridge.bootAdopted && (active || cold),idle && (cold || activeReady),active},display13ClockVariant());
                 if(cold && result.status==Display13Clock::ChangeStatus::Complete)adlnInvalidateWM();
                 if(activeReady && result.status==Display13Clock::ChangeStatus::Complete) {
                     for(unsigned p=0;p<3;++p)if(active&(1U<<p)) {
+                        if(nativeActive&(1U<<p)) {after[p].status=Display13WM::Status::Complete;c.pipe[p].watermarkClockHz=result.after.nativeHz();evidence[13]|=1U<<p;continue;}
                         after[p]=adlnVerifyWMLatch(frames[p],result.after.nativeHz(),nativeHz);c.pipe[p].wmLatch=after[p];
                         if(after[p].status==Display13WM::Status::Complete) {c.pipe[p].watermarkClockHz=result.after.nativeHz();evidence[13]|=1U<<p;}
                     }
@@ -10612,6 +10641,27 @@ void XE::wrapAlderLakeNLatencyInit(IOService *controller) {
 	IORegistryEntry::getRegistryRoot()->setProperty("N97FBLatency",record,sizeof(record));
 }
 
+static bool display13NeedsNativeWM(OSObject *plane) {
+    if(!plane || plane->getMetaClass()->getClassSize()<0x1C8)return false;
+    const auto fb=Display13FBMemory::field<IOService *>(plane,0x68);
+    if(fb && fb->getMetaClass()->getClassSize()>=0x4B90 &&
+       (Display13FBMemory::field<uint32_t>(fb,0x4338)&0x30))return true;
+    const auto ctl=Display13FBMemory::field<uint32_t>(plane,0x100);
+    // Rotation/gpu transform, gamma/CSC and non-RGB/tiled layouts are outside
+    // the WEX Display13 watermarks. Let the native donor set up and arm the plane.
+    return ctl!=UINT32_MAX && !Display13WM::supportedRGBControl(ctl);
+}
+// The native donor owns watermarks for this pipe, so no WEX latch certificate
+// will ever be produced. Clear WEX-only pending/program state while keeping the
+// DBUF allocation tracking (native DBUF writes still use our slice upgrade).
+static void display13UseNativeWM(Display13FBPipeContext &pipe) {
+    pipe.nativeWM=true;
+    pipe.watermarkClockHz=0;
+    pipe.wmPending=0;
+    for(auto &program:pipe.wmProgram)program.status=Display13WM::Status::Unavailable;
+    pipe.wmLatch.status=Display13WM::Status::Unavailable;
+}
+
 void XE::adlnWMSetup(OSObject *plane,OSObject *path,bool cursor) {
 	auto &c=display13FBPower;if(!c.lock)return;
 	uint64_t record[32] {},inputs[24] {};IOLockLock(c.lock);
@@ -10641,9 +10691,11 @@ void XE::adlnWMSetup(OSObject *plane,OSObject *path,bool cursor) {
 	inputs[6]=c.bridge.state.faulted;inputs[7]=c.clockFaulted;inputs[8]=c.memoryFaulted;
 	inputs[9]=c.watermarkFaulted;inputs[10]=static_cast<uint32_t>(c.latency.status);
 	inputs[11]=c.dbuf.joined;inputs[12]=pipe<3 ? c.dbuf.pipe[pipe].cursor.start : 0;inputs[13]=pipe<3 ? c.dbuf.pipe[pipe].cursor.end : 0;
+	bool hook=false;
 	if(callbackXE->display13FBWatermarkHooksReady && associated && c.engineEnabled && c.dbuf.begun &&
 		!c.bridge.state.faulted && !c.clockFaulted && !c.memoryFaulted && !c.watermarkFaulted &&
 		c.latency.status==Display13WM::Status::Complete) {
+		hook=true;
 		Display13FBDBUFIO io {c.map};
 		const auto wells=io.read(0x45404);
 		const bool powered=Display13FBIRQ::powered(wells,pipe);
@@ -10692,7 +10744,7 @@ void XE::adlnWMSetup(OSObject *plane,OSObject *path,bool cursor) {
 		}
 	}
 	if(pipe<3) {c.pipe[pipe].watermarkClockHz=0;c.pipe[pipe].wm[cursor ? 1 : 0]=p;}
-	if(p.status!=Display13WM::Status::Complete)adlnFault(c.watermarkFaulted,__LINE__);
+	if(hook && p.status!=Display13WM::Status::Complete)adlnFault(c.watermarkFaulted,__LINE__);
 	record[0]=1;record[1]=cursor;record[2]=static_cast<uint32_t>(p.status);record[3]=p.width;record[4]=p.htotal;
 	record[5]=p.pixelHz;record[6]=p.allocation;record[7]=associated;
 	for(unsigned i=0;i<6;++i) {record[8+i]=p.normal[i].encoded();record[14+i]=p.normal[i].minimum;}
@@ -10720,8 +10772,34 @@ void XE::adlnWMSetup(OSObject *plane,OSObject *path,bool cursor) {
 		}
 	}
 }
-void XE::wrapAlderLakeNPlaneWMSetup(OSObject *plane,OSObject *path) {adlnWMSetup(plane,path,false);}
-void XE::wrapDisplay13CursorWMSetup(OSObject *plane,OSObject *path) {adlnWMSetup(plane,path,true);}
+void XE::wrapAlderLakeNPlaneWMSetup(OSObject *plane,OSObject *path) {
+    if(display13NeedsNativeWM(plane) && callbackXE->orgAlderLakeNPlaneWMSetup) {
+        if(display13FBPower.lock) {
+            auto fb=Display13FBMemory::field<IOService *>(plane,0x68);
+            IOLockLock(display13FBPower.lock);
+            const auto pipe=Display13FBMemory::boundPipe(display13FBPower.pipe,fb);
+            if(pipe<3)display13UseNativeWM(display13FBPower.pipe[pipe]);
+            IOLockUnlock(display13FBPower.lock);
+        }
+        FunctionCast(wrapAlderLakeNPlaneWMSetup,callbackXE->orgAlderLakeNPlaneWMSetup)(plane,path);
+        return;
+    }
+    adlnWMSetup(plane,path,false);
+}
+void XE::wrapDisplay13CursorWMSetup(OSObject *plane,OSObject *path) {
+    if(display13NeedsNativeWM(plane) && callbackXE->orgDisplay13CursorWMSetup) {
+        if(display13FBPower.lock) {
+            auto fb=Display13FBMemory::field<IOService *>(plane,0x68);
+            IOLockLock(display13FBPower.lock);
+            const auto pipe=Display13FBMemory::boundPipe(display13FBPower.pipe,fb);
+            if(pipe<3)display13UseNativeWM(display13FBPower.pipe[pipe]);
+            IOLockUnlock(display13FBPower.lock);
+        }
+        FunctionCast(wrapDisplay13CursorWMSetup,callbackXE->orgDisplay13CursorWMSetup)(plane,path);
+        return;
+    }
+    adlnWMSetup(plane,path,true);
+}
 
 void XE::wrapAlderLakeNPipeWMSetup(IOService *controller,IOService *fb,OSObject *path,void *params) {
 	auto &c=display13FBPower;if(!c.lock)return;
@@ -10825,6 +10903,22 @@ void XE::adlnWMEnable(OSObject *plane,bool arm,bool cursor) {
 	// Match the donor's recursive framebuffer mutex. Never hold the owner
 	// lock while waiting to acquire it, or across native trigger/armUpdate.
 	IORecursiveLockLock(mutex);
+	if(display13NeedsNativeWM(plane)) {
+		auto fn=cursor ? callbackXE->orgDisplay13CursorWMEnable : callbackXE->orgAlderLakeNPlaneWMEnable;
+		if(fn) {
+			if(c.lock) {
+				IOLockLock(c.lock);
+				const auto pipe=Display13FBMemory::boundPipe(c.pipe,fb);
+				if(pipe<3)display13UseNativeWM(c.pipe[pipe]);
+				IOLockUnlock(c.lock);
+			}
+			auto setup=cursor ? callbackXE->orgDisplay13CursorWMSetup : callbackXE->orgAlderLakeNPlaneWMSetup;
+			if(setup)FunctionCast(wrapAlderLakeNPlaneWMSetup,setup)(plane,path);
+			FunctionCast(wrapDisplay13CursorWMEnable,fn)(plane,arm);
+			IORecursiveLockUnlock(mutex);
+			return;
+		}
+	}
 	adlnWMSetup(plane,path,cursor);
 	uint64_t record[16] {},inputs[24] {};Display13WM::Program r;uint32_t surface=0,queueIndex=0;bool queued=false;
 	IOLockLock(c.lock);
@@ -10844,6 +10938,7 @@ void XE::adlnWMEnable(OSObject *plane,bool arm,bool cursor) {
 		inputs[16]=Display13FBMemory::field<uintptr_t>(Display13FBMemory::field<void *>(c.access,0),0x130)==callbackXE->adlnWMWrite32;
 		inputs[22]=adlnWriterMappingBound();
 	}
+	bool hook=false;
 	if(callbackXE->display13FBWatermarkHooksReady && p.status==Display13WM::Status::Complete &&
 		!c.watermarkFaulted && !c.memoryFaulted && !c.clockFaulted && !c.bridge.state.faulted &&
 		c.engineEnabled && Display13DBUF::stableForWatermarks(c.dbuf,pipe) && !c.pipe[pipe].wmProgramming && !c.pipe[pipe].wmCommitting && c.map && c.access &&
@@ -10852,6 +10947,7 @@ void XE::adlnWMEnable(OSObject *plane,bool arm,bool cursor) {
 		adlnWriterMappingBound() &&
 		Display13FBMemory::field<uint32_t>(c.access,0x60)==0x1000000 &&
 		Display13FBMemory::field<uintptr_t>(Display13FBMemory::field<void *>(c.access,0),0x130)==callbackXE->adlnWMWrite32) {
+		hook=true;
 		struct IO {
 			IOMemoryMap *map;void *access;mach_vm_address_t writer;
 			bool readable(uint32_t reg) const {return map && map->getLength()==0x1000000 && map->getVirtualAddress() && !(reg&3) && reg<=0xFFFFFC;}
@@ -10885,7 +10981,7 @@ void XE::adlnWMEnable(OSObject *plane,bool arm,bool cursor) {
 		c.pipe[pipe].wmPending|=1U<<(cursor ? 1 : 0);c.pipe[pipe].wmSurface[cursor ? 1 : 0]=surface;
 		c.pipe[pipe].wm0Only[cursor ? 1 : 0]=Display13FBMemory::field<uint8_t>(c.controller,0x1B0B);
 	}
-	else adlnFault(c.watermarkFaulted,__LINE__,static_cast<uint32_t>(r.status));
+	else if(hook)adlnFault(c.watermarkFaulted,__LINE__,static_cast<uint32_t>(r.status));
 	c.pipe[pipe].wmProgram[cursor ? 1 : 0]=r;
 	record[0]=1;record[1]=cursor;record[2]=static_cast<uint32_t>(r.status);record[3]=r.writes;record[4]=r.readbacks;
 	record[5]=r.lastReg;record[6]=r.expected;record[7]=r.observed;record[8]=p.pixelHz;record[9]=c.clock.nativeHz();
@@ -10904,7 +11000,7 @@ void XE::adlnWMEnable(OSObject *plane,bool arm,bool cursor) {
 	IORecursiveLockUnlock(mutex);
 	if(queued && arm)reinterpret_cast<void (*)(void *)>(callbackXE->adlnWMArmUpdate)(fb);
 	IOLockLock(c.lock);c.pipe[pipe].wmProgramming=false;c.pipe[pipe].wmProgram[cursor ? 1 : 0]=r;
-	if(r.status!=Display13WM::Status::Complete)adlnFault(c.watermarkFaulted,__LINE__);
+	if(hook && r.status!=Display13WM::Status::Complete)adlnFault(c.watermarkFaulted,__LINE__);
 	IOLockUnlock(c.lock);record[2]=static_cast<uint32_t>(r.status);
 	// Trigger queued is not a VBlank/flip/DSB ACK. No DBUF retirement or
 	// watermarkClockHz qualification occurs here.
@@ -11038,7 +11134,17 @@ void XE::wrapDisplay13WMArmUpdate(IOService *fb) {
 void XE::display13WMArmUpdate(IOService *fb) {
 	auto &c=display13FBPower;bool owner=false;
 	const auto pipe=Display13FBMemory::boundPipe(c.pipe,fb);
-	Display13WM::TriggerSurfaces intent;OSObject *path=nullptr;uint32_t packetCount=0;
+	if(c.lock && pipe<3) {
+		IOLockLock(c.lock);
+		const bool nativeWM=c.pipe[pipe].nativeWM;
+		if(nativeWM)display13UseNativeWM(c.pipe[pipe]);
+		IOLockUnlock(c.lock);
+		if(nativeWM) {
+			FunctionCast(wrapDisplay13WMArmUpdate,callbackXE->orgDisplay13WMArmUpdate)(fb);
+			return;
+		}
+	}
+	Display13WM::TriggerSurfaces intent;OSObject *path=nullptr;uint32_t packetCount=0;bool armAssociated=false;
 	uint64_t trigger[12] {1};
 	uint64_t directCursor[14] {1};
 	auto mutex=fb && pipe<3 && fb->getMetaClass()->getClassSize()>=0x4B90 ?
@@ -11061,6 +11167,7 @@ void XE::display13WMArmUpdate(IOService *fb) {
 			const bool associated=binding.status==TGLFBBinding::Status::Complete && binding.pipe==pipe &&
 				display13FBAssociations(c.controller,0x1C20,fb,fb->getMetaClass()->getClassSize(),display13FBExpectedOwner(c.controller)) &&
 				!Display13FBMemory::field<uint8_t>(fb,0x4A48) && adlnWriterMappingBound();
+			armAssociated=associated;
 			if(associated) {
 				packetCount=Display13FBMemory::field<uint32_t>(path,0x35F0);
 				// A direct native cursor swap may already have superseded the last
@@ -11172,7 +11279,8 @@ void XE::display13WMArmUpdate(IOService *fb) {
         } else if(result.status==Display13WM::Status::Complete)callbackXE->dsiFirstWakeLatch=false;
     }
 	c.pipe[pipe].wmLatch=result;c.pipe[pipe].wmCommitting=false;
-	if(result.status!=Display13WM::Status::Complete && result.status!=Display13WM::Status::Unavailable)adlnFault(c.watermarkFaulted,__LINE__);
+	if(result.status!=Display13WM::Status::Complete && result.status!=Display13WM::Status::Unavailable && armAssociated)
+		adlnFault(c.watermarkFaulted,__LINE__);
 	record[0]=1;record[1]=static_cast<uint32_t>(result.status);record[2]=pending;record[3]=c.pipe[pipe].wmPending;
 	record[4]=result.frameBefore;record[5]=result.frameAfter;record[6]=result.waitUs;record[7]=result.budgetUs;
 	record[8]=result.lastReg;record[9]=result.expected;record[10]=result.observed;
@@ -11422,6 +11530,7 @@ void XE::stopDisplay13Engine(void *power,bool systemSuspend) {
 
 	if(status==Display13DBUF::Status::Complete)c.engineEnabled=false;
 	else if(c.dbuf.faulted || c.clockFaulted || released.writes || clock.writes)adlnFault(c.bridge.state.faulted,__LINE__);
+	if(systemSuspend && status==Display13DBUF::Status::Complete && c.clockStopped && !c.bridge.state.faulted)c.sleepStopped=true;
 	c.writes+=released.writes;
 	record[0]=1;record[1]=static_cast<uint32_t>(status);record[2]=c.engineEnabled;record[3]=c.engine.domains;
 	record[4]=static_cast<uint32_t>(clock.status);record[5]=c.clockStopped;record[6]=c.resumeClockHz;
@@ -11642,7 +11751,7 @@ bool XE::restoreDisplay13ResourcesLocked(void *power,bool waking) {
     cold[6]=static_cast<uint32_t>(result.status);cold[7]=c.bridge.state.deferredTC;
     const bool ready=result.status==Display13Power::Status::Complete &&
         ((c.engineEnabled && !c.restorePending && !c.clockStopped) || enableDisplay13EngineLocked(power));
-    if(ready)c.restorePending=false;
+    if(ready) {c.restorePending=false;c.sleepStopped=false;}
     else if(result.status==Display13Power::Status::Complete)result.status=Display13Power::Status::NotReady;
     // A read/preflight rejection retains the pending generation. Partial
     // hardware failures are already latched by the resource that owns them.
@@ -11693,7 +11802,7 @@ bool XE::prepareDisplay13Wake(IOService *fb) {
         }
     }
     const auto driver=io.read(Display13Power::Driver);
-    const bool needed=c.restorePending || c.bridge.state.suspended || !(driver&3) ||
+    const bool needed=c.restorePending || c.bridge.state.suspended || c.sleepStopped || !(driver&3) ||
         (c.engineEnabled && !c.clockStopped && !display13RetainedEngine(false));
     const bool ready=driver!=UINT32_MAX && (!needed || restoreDisplay13ResourcesLocked(c.power,true));
     unsigned ddi=UINT32_MAX;bool connected=false;
@@ -11796,9 +11905,12 @@ void XE::wrapAlderLakeNPlanarDBUFWrite(void *access,uint64_t reg,uint32_t value)
 		Display13FBMemory::boundPipe(c.pipe,fb)==pipe && Display13FBMemory::field<void *>(plane,0x90)==access && access==c.access &&
 		Display13FBMemory::field<uint32_t>(plane,0xA0)==reg && Display13FBMemory::field<uint32_t>(plane,0x10C)==value &&
 		Display13WM::supportedRGBControl(Display13FBMemory::field<uint32_t>(plane,0x100)) && adlnWriterMappingBound();
-	uint32_t writeValue=value;
+	uint32_t writeValue=value;bool hook=false;
+	const bool nativeWM=associated && display13NeedsNativeWM(plane);
+	if(nativeWM)display13UseNativeWM(c.pipe[pipe]);
 	if(callbackXE->display13FBDBUFHooksReady && associated && c.engineEnabled && !c.memoryFaulted && !c.clockFaulted &&
 		!c.bridge.state.faulted && !c.watermarkFaulted && !c.pipe[pipe].destroyingPath && !c.pipe[pipe].wmProgramming && !c.pipe[pipe].wmCommitting) {
+		hook=true;
 		Display13FBDBUFIO io {c.map};
 		status=Display13DBUF::bindOffPipe(io,c.dbuf,pipe);
 		if(status==Display13DBUF::Status::Complete) {
@@ -11812,12 +11924,21 @@ void XE::wrapAlderLakeNPlanarDBUFWrite(void *access,uint64_t reg,uint32_t value)
 			reinterpret_cast<void (*)(void *,uint64_t,uint32_t)>(callbackXE->adlnWMWrite32)(access,reg,writeValue);
 			status=Display13DBUF::finishPrimary(io,c.dbuf,pipe);
 			if(status==Display13DBUF::Status::Complete) {
-				c.pipe[pipe].watermarkClockHz=0;c.pipe[pipe].wmPending|=1;c.pipe[pipe].wmProgram[0].status=Display13WM::Status::Unavailable;
+				c.pipe[pipe].watermarkClockHz=0;
+				if(!nativeWM) {c.pipe[pipe].wmPending|=1;c.pipe[pipe].wmProgram[0].status=Display13WM::Status::Unavailable;}
 			}
 		}
 	}
+	if(!hook && plane && callbackXE->adlnWMWrite32) {
+		// Rotation can invoke setupPlanarSurfaceDBUF while the plane is between
+		// associations. Keep hardware and the native plane shadow consistent.
+		writeValue=Display13DBUF::upgradePlanarPrimaryRaw(c.dbuf,pipe,value,Display13FBMemory::field<uint32_t>(plane,0x148));
+		if(writeValue!=value)
+			*reinterpret_cast<uint32_t *>(reinterpret_cast<uint8_t *>(plane)+0x10C)=writeValue;
+		reinterpret_cast<void (*)(void *,uint64_t,uint32_t)>(callbackXE->adlnWMWrite32)(access,reg,writeValue);
+	}
 	record[2]=writeValue;
-	if(status!=Display13DBUF::Status::Complete)adlnFault(c.dbuf.faulted,__LINE__,static_cast<uint32_t>(status));
+	if(hook && status!=Display13DBUF::Status::Complete)adlnFault(c.dbuf.faulted,__LINE__,static_cast<uint32_t>(status));
 	record[3]=static_cast<uint32_t>(status);record[4]=associated;record[5]=c.dbuf.pipe[pipe].primary.start;record[6]=c.dbuf.pipe[pipe].primary.end;
 	record[7]=c.dbuf.consumers;record[8]=c.dbuf.unretired;record[9]=c.dbuf.updating;record[10]=c.dbuf.pipe[pipe].cursor.start;record[11]=c.dbuf.pipe[pipe].cursor.end;record[12]=pipe;record[13]=binding.ddi;
 	IOLockUnlock(c.lock);IORecursiveLockUnlock(mutex);fb->release();
@@ -11839,6 +11960,7 @@ void XE::wrapDisplay13CursorDBUF(OSObject *plane) {
 	const auto binding=adlnInspectPathBinding(fb,path,callbackXE->adlnPlatform,callbackXE->adlnOutputWiring);
 	const bool associated=binding.status==TGLFBBinding::Status::Complete && binding.pipe==pipe &&
 		Display13FBMemory::field<OSObject *>(path,0x32C8)==plane;
+	bool hook=false;
 	if(callbackXE->display13FBDBUFHooksReady && callbackXE->display13FBWatermarkHooksReady && associated &&
 		c.map && c.access && c.engineEnabled && !c.bridge.state.faulted && !c.clockFaulted && !c.memoryFaulted &&
 		!c.watermarkFaulted && !c.pipe[pipe].destroyingPath && !c.pipe[pipe].wmProgramming && !c.pipe[pipe].wmCommitting && !Display13FBMemory::field<uint8_t>(fb,0x4A48) &&
@@ -11846,6 +11968,7 @@ void XE::wrapDisplay13CursorDBUF(OSObject *plane) {
 		adlnWriterMappingBound() &&
 		Display13FBMemory::field<uint32_t>(c.access,0x60)==0x1000000 &&
 		Display13FBMemory::field<uintptr_t>(Display13FBMemory::field<void *>(c.access,0),0x130)==callbackXE->adlnWMWrite32) {
+		hook=true;
 		Display13FBDBUFIO io {c.map};status=Display13DBUF::bindOffPipe(io,c.dbuf,pipe);
 		if(status==Display13DBUF::Status::Complete)status=Display13DBUF::prepareCursor(io,c.dbuf,pipe);
 		if(status==Display13DBUF::Status::Complete) {
@@ -11855,7 +11978,7 @@ void XE::wrapDisplay13CursorDBUF(OSObject *plane) {
 			status=Display13DBUF::finishCursor(io,c.dbuf,pipe);
 		}
 	}
-	if(status!=Display13DBUF::Status::Complete)adlnFault(c.dbuf.faulted,__LINE__,static_cast<uint32_t>(status));
+	if(hook && status!=Display13DBUF::Status::Complete)adlnFault(c.dbuf.faulted,__LINE__,static_cast<uint32_t>(status));
 	record[0]=3;record[1]=static_cast<uint32_t>(status);record[2]=associated;record[3]=c.dbuf.pipe[pipe].pendingRaw;
 	record[4]=c.dbuf.pipe[pipe].primary.start;record[5]=c.dbuf.pipe[pipe].primary.end;record[6]=c.dbuf.pipe[pipe].cursor.start;record[7]=c.dbuf.pipe[pipe].cursor.end;
 	record[8]=c.dbuf.consumers;record[9]=c.dbuf.unretired;record[10]=c.dbuf.owned;record[11]=c.dbuf.updating;record[12]=pipe;record[13]=binding.ddi;
@@ -11906,17 +12029,21 @@ void XE::adlnSetupDBUFPipe(IOService *controller,IOService *fb,unsigned pipe,boo
 	if(associated && c.bridge.bootAdopted && c.bridge.begun && !c.bridge.state.suspended &&
 		!c.engineEnabled && c.clockStopped && !c.engine.domains && !c.dbuf.consumers && !c.dbuf.unretired &&
 		!c.dbuf.updating && !c.dbuf.faulted && !c.bridge.state.faulted && !c.memoryFaulted && !c.clockFaulted &&
-		!c.watermarkFaulted && !c.pipe[pipe].wmProgramming && !c.pipe[pipe].wmCommitting && !c.pipe[pipe].wmPending) {
+		!c.watermarkFaulted && !c.pipe[pipe].wmProgramming && !c.pipe[pipe].wmCommitting &&
+		!(c.pipe[pipe].wmPending && !c.pipe[pipe].nativeWM)) {
 		resume[0]=1;resume[1]=optimized;resume[2]=c.clockStopped;
 		IOLockUnlock(c.lock);wrapAlderLakeNEngineEnable(c.power);IOLockLock(c.lock);
 		resume[3]=c.engineEnabled;resume[4]=c.clockStopped;resume[5]=c.bridge.state.faulted;
 	}
+	bool hook=false;
 	if(callbackXE->display13FBDBUFHooksReady && callbackXE->display13FBWatermarkHooksReady && associated &&
 		c.engineEnabled && c.map && !c.bridge.state.faulted && !c.memoryFaulted && !c.clockFaulted &&
 		!c.watermarkFaulted && !c.pipe[pipe].destroyingPath && !c.pipe[pipe].wmProgramming && !c.pipe[pipe].wmCommitting) {
+		hook=true;
 		plane=Display13FBMemory::field<OSObject *>(path,0x32C8);
 		if(plane && plane->getMetaClass()->getClassSize()>=0x1C8 &&
 			Display13FBMemory::field<void *>(plane,0x68)==fb && Display13FBMemory::field<void *>(plane,0x70)==path) {
+			c.pipe[pipe].nativeWM=display13NeedsNativeWM(plane);
 			Display13FBDBUFIO io {c.map};const auto bound=Display13DBUF::bindOffPipe(io,c.dbuf,pipe);
 			if(bound==Display13DBUF::Status::Complete)layout=Display13FBTopology::multiOutputWiring(callbackXE->adlnOutputWiring) ?
 				Display13DBUF::pipeLayout(io,c.dbuf,pipe) : Display13DBUF::singlePipeLayout(io,c.dbuf);
@@ -11931,7 +12058,12 @@ void XE::adlnSetupDBUFPipe(IOService *controller,IOService *fb,unsigned pipe,boo
 		// Cover the gap between DDB transactions, WM setup, and armUpdate.
 		// The framebuffer mutex excludes native writers; pending blocks final
 		// owned pipe-well release and an unprepared frequency change.
-		c.pipe[pipe].watermarkClockHz=0;c.pipe[pipe].wmPending|=1U;c.pipe[pipe].wmProgram[0].status=Display13WM::Status::Unavailable;
+		const bool nativeWM=c.pipe[pipe].nativeWM;
+		if(nativeWM) {
+			display13UseNativeWM(c.pipe[pipe]);
+		} else {
+			c.pipe[pipe].watermarkClockHz=0;c.pipe[pipe].wmPending|=1U;c.pipe[pipe].wmProgram[0].status=Display13WM::Status::Unavailable;
+		}
 		IOLockUnlock(c.lock);
 		wrapAlderLakeNPrimaryDBUF(plane,relativePrimary.start,relativePrimary.end-1,false);
 		IOLockLock(c.lock);const bool primary=!c.dbuf.faulted;IOLockUnlock(c.lock);
@@ -11944,14 +12076,17 @@ void XE::adlnSetupDBUFPipe(IOService *controller,IOService *fb,unsigned pipe,boo
 		if(allocated && layout.active) {
 			adlnWMEnable(plane,false,false);
 			if(cursor)adlnWMEnable(plane,false,true);
-			wrapDisplay13WMArmUpdate(fb);
+			if(nativeWM) {
+				if(callbackXE->orgDisplay13WMArmUpdate)
+					FunctionCast(wrapDisplay13WMArmUpdate,callbackXE->orgDisplay13WMArmUpdate)(fb);
+			} else wrapDisplay13WMArmUpdate(fb);
 		}
 		// A stopped pipe can have old/uninitialized CRTC parameters and no
 		// frame ACK. Native mode setup will calculate/program the new WM and
 		// arm it after this allocation; keep its old slices pending until then.
 		IOLockLock(c.lock);
 		if(!allocated || c.watermarkFaulted)layout.status=Display13DBUF::Status::Faulted;
-		else if(layout.active && (c.pipe[pipe].wmPending || c.pipe[pipe].wmLatch.status!=Display13WM::Status::Complete)) {
+		else if(!c.pipe[pipe].nativeWM && layout.active && (c.pipe[pipe].wmPending || c.pipe[pipe].wmLatch.status!=Display13WM::Status::Complete)) {
 			// An enabled timing pipe can still be preparing its primary, or
 			// waiting for the live surface to catch up. The WM proof explicitly
 			// leaves those cases pending. Allocation success is not retirement:
@@ -11966,7 +12101,7 @@ void XE::adlnSetupDBUFPipe(IOService *controller,IOService *fb,unsigned pipe,boo
 		if(layout.status==Display13DBUF::Status::Complete && !optimized)
 			reinterpret_cast<uint8_t *>(controller)[0x1AFA]=0;
 	}
-	if(layout.status!=Display13DBUF::Status::Complete)adlnFault(c.dbuf.faulted,__LINE__,static_cast<uint32_t>(layout.status));
+	if(hook && layout.status!=Display13DBUF::Status::Complete)adlnFault(c.dbuf.faulted,__LINE__,static_cast<uint32_t>(layout.status));
 	record[0]=2;record[1]=optimized;record[2]=static_cast<uint32_t>(layout.status);record[3]=associated;record[4]=layout.active;
 	record[5]=c.dbuf.pipe[pipe].primary.start;record[6]=c.dbuf.pipe[pipe].primary.end;record[7]=c.dbuf.pipe[pipe].cursor.start;record[8]=c.dbuf.pipe[pipe].cursor.end;
 	record[9]=c.dbuf.consumers;record[10]=c.dbuf.unretired;record[11]=c.dbuf.requested;record[12]=c.dbuf.powered;
@@ -12271,7 +12406,9 @@ bool XE::adlnPowerReference(void *power,uint32_t operation,uint32_t domain) {
 		if(result.status!=Display13Power::Status::Complete && (releaseAllowed || display13FBIRQ.state.faulted))adlnFault(c.bridge.state.faulted,__LINE__);
 		disableEngine=operation==2 && result.status==Display13Power::Status::Complete &&
 			!c.bridge.nativeRefs(1) && c.engineEnabled;
-	} else if(power==c.power && c.controller)adlnFault(c.bridge.state.faulted,__LINE__);
+	} else if(power==c.power && c.controller && c.bridge.begun && !c.bridge.state.suspended &&
+		!c.bridge.state.faulted && !Display13Power::objectAssociations(power,0x80,c.controller,0xC60))
+		adlnFault(c.bridge.state.faulted,__LINE__);
 	display13FBPowerRecord(record,operation,domain,result);
 	if(display13TraceEnabled) {c.powerContext[23]=static_cast<uint32_t>(result.status);memcpy(context,c.powerContext,sizeof(context));}
     auxRecord[0]=1;auxRecord[1]=operation;auxRecord[2]=domain;

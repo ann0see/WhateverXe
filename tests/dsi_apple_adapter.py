@@ -79,14 +79,15 @@ void IOLockLock(IOLock *l){++l->depth;}void IOLockUnlock(IOLock *l){assert(l->de
 #define FunctionCast(f,p) reinterpret_cast<decltype(&f)>(p)
 OSObject *testPath=nullptr;
 namespace Display13FBMemory {
- template<class T>T &field(void *p,unsigned o){return *reinterpret_cast<T*>(static_cast<uint8_t*>(p)+o);}
+ template<class T>T &field(const void *p,unsigned o){return *reinterpret_cast<T*>(static_cast<uint8_t*>(const_cast<void*>(p))+o);}
  template<class T>T singlePath(void *){return static_cast<T>(testPath);}
 }
 namespace TGLFBBinding {enum class Status {Bad,Complete};}
 struct Binding {TGLFBBinding::Status status=TGLFBBinding::Status::Complete;uint32_t ddi=0,pipe=0;} binding;
 Binding adlnInspectPathBinding(IOService *,OSObject *path,void *,const Display13OutputWiring &){assert(path);return binding;}
 struct {IOLock *lock;void *controller;Display13Transcoder::Bindings transcoders;XELP::DSI::Readout bootDSI;
- bool memoryFaulted=false;struct {struct {bool faulted=false;} state;} bridge;} display13FBPower;
+ bool memoryFaulted=false;struct {struct {bool faulted=false;} state;} bridge;
+ struct {void *memoryFramebuffer=nullptr;uintptr_t logicalSurface=0;} pipe[3];} display13FBPower;
 struct XE {
  bool dsiPanelOnly=false;bool display13DSIModeHooksReady=true;Display13OutputWiring adlnOutputWiring;void *adlnTopologyController=nullptr;
  uint8_t adlnPlatform[0x1c0]{};uintptr_t orgDSIMode[9]{};
@@ -136,6 +137,19 @@ int main(){
  xe.orgDSIMode[4]=reinterpret_cast<uintptr_t>(information);xe.orgDSIMode[8]=reinterpret_cast<uintptr_t>(nativeDDC);
  xe.orgDSIMode[6]=reinterpret_cast<uintptr_t>(nativeCurrent);xe.orgDSIMode[7]=reinterpret_cast<uintptr_t>(nativeOnline);
  Display13FBMemory::field<uint32_t>(peer,0x1DC)=1;
+ // Native non-DSI framebuffers resolve the logical record published for
+ // their pipe only while the framebuffer publishes that logical pointer.
+ auto *nativeFb=new IOService;
+ display13FBPower.pipe[1].memoryFramebuffer=nativeFb;
+ display13FBPower.pipe[1].logicalSurface=0x12345678;
+ Display13FBMemory::field<uintptr_t>(nativeFb,0x4340)=0;
+ assert(!dsiLogicalSurface(nativeFb));
+ Display13FBMemory::field<uintptr_t>(nativeFb,0x4340)=0x87654321;
+ assert(dsiLogicalSurface(nativeFb)==0x12345678);
+ Display13FBMemory::field<uintptr_t>(nativeFb,0x4340)=0;
+ assert(!dsiLogicalSurface(nativeFb));
+ display13FBPower.pipe[1].memoryFramebuffer=nullptr;
+ nativeFb->release();
  Profile p;p.status=ProfileStatus::Valid;p.lanes=4;p.mode={135255,1080,46,22,2,1920,82,40,2,86,154};
  auto plan=linkPlan(p);auto &r=display13FBPower.bootDSI;r.status=ReadoutStatus::Complete;r.identity={0,0,0,1};
  r.afeKHz=811500;r.htotal=plan.htotal;r.hsync=plan.hsync;r.vtotal=plan.vtotal;r.vsync=plan.vsync;

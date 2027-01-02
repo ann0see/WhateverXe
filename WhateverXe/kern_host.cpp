@@ -378,6 +378,30 @@ bool XeHost::wrapPanelSetDisplay(IOService *panel,IOService *display) {
  return result;
 }
 void XeHost::wrapFramebufferInit(IOFramebuffer *fb) {
+	// Opt-in: advertise framebuffer rotation capability on the internal eDP so
+	// WindowServer exposes the Rotation control and accepts SLSSetDisplayRotation.
+	// Happens inside the existing initFB hook (no new Lilu trampoline).
+	if (fb && checkKernelArgument("-wex-fb-transform") &&
+		fb->getProperty("AAPL,boot-display")) {
+		if (auto opts = OSDynamicCast(OSNumber, fb->getProperty("IOFBProbeOptions"))) {
+			uint32_t v = opts->unsigned32BitValue();
+			if (!(v & 0x400)) {
+				fb->setProperty("IOFBProbeOptions", v | 0x400, 32);
+				SYSLOG("wex", "transform capability IOFBProbeOptions 0x%x", v | 0x400);
+			}
+		}
+		if (auto si = OSDynamicCast(OSData, fb->getProperty("IOFBScalerInfo"))) {
+			if (si->getLength() >= sizeof(IODisplayScalerInformation)) {
+				IODisplayScalerInformation info;
+				memcpy(&info, si->getBytesNoCopy(), sizeof(info));
+				if (!(info.scalerFeatures & kIOScaleCanRotate)) {
+					info.scalerFeatures |= kIOScaleCanRotate;
+					fb->setProperty("IOFBScalerInfo", &info, sizeof(info));
+				}
+			}
+		}
+		fb->setProperty("WEXTransformCapability", 1);
+	}
 	bool backCopy = callbackHost->gotConsoleVinfo && callbackHost->resetFramebuffer == FB_COPY;
 	bool zeroFill  = callbackHost->gotConsoleVinfo && callbackHost->resetFramebuffer == FB_ZEROFILL;
 	auto &info = callbackHost->consoleVinfo;

@@ -47,8 +47,21 @@ struct Pipe {IOService *memoryFramebuffer{};uint64_t watermarkClockHz{};Display1
  struct {TGLFBBinding::Result binding;}powerPath;
  Display13WM::Latch wmLatch;bool destroyingPath{};
  bool wmProgramming{},wmCommitting{},wm0Only[2]{};unsigned wmPending{};
- uint32_t wmSurface[2]{};Display13WM::Program wmProgram[2];
+ uint32_t wmSurface[2]{};Display13WM::Program wmProgram[2];bool nativeWM{};
 };
+static bool display13NeedsNativeWM(OSObject *plane) {
+ if(!plane || plane->getMetaClass()->getClassSize()<0x1C8)return false;
+ const auto fb=Display13FBMemory::field<IOService *>(plane,0x68);
+ if(fb && fb->getMetaClass()->getClassSize()>=0x4B90 &&
+    (Display13FBMemory::field<uint32_t>(fb,0x4338)&0x30))return true;
+ const auto ctl=Display13FBMemory::field<uint32_t>(plane,0x100);
+ return ctl!=UINT32_MAX && !Display13WM::supportedRGBControl(ctl);
+}
+static void display13UseNativeWM(Pipe &pipe) {
+ pipe.nativeWM=true;pipe.watermarkClockHz=0;pipe.wmPending=0;
+ for(auto &program:pipe.wmProgram)program.status=Display13WM::Status::Unavailable;
+ pipe.wmLatch.status=Display13WM::Status::Unavailable;
+}
 struct Power {
  Display13Transcoder::Bindings transcoders;uint64_t wmGeometryScratch[64]{};
  void *access{};struct {uint64_t nativeHz(){return 800000000;}} clock;
@@ -71,6 +84,10 @@ struct XE {
  uintptr_t adlnAdjustPixelClock{},adlnWMWrite32{},adlnWMPrepareTrigger{},adlnWMArmUpdate{};
  bool dsiFirstWakeLatch{};
  uintptr_t orgDisplay13WMArmUpdate{};
+ uintptr_t orgAlderLakeNPlaneWMSetup{},orgDisplay13CursorWMSetup{};
+ uintptr_t orgAlderLakeNPlaneWMEnable{},orgDisplay13CursorWMEnable{};
+ static void wrapAlderLakeNPlaneWMSetup(OSObject*,OSObject*){assert(false);}
+ static void wrapDisplay13CursorWMEnable(OSObject*,bool){assert(false);}
  static void wrapDisplay13WMArmUpdate(IOService*);
  static void display13WMArmUpdate(IOService*);
  static Display13WM::Latch adlnVerifyWMLatch(IOService*,uint64_t,uint64_t);
@@ -175,7 +192,9 @@ static void concurrentCursor(){
   writes=0;
   XE::adlnWMEnable((OSObject*)plane,false,true);
   const bool own=mask&(1U<<p);
-  assert(!guard && !locks && c.dbuf.updating==mask && c.watermarkFaulted==own);
+  // A busy own DBUF update rejects programming without latching a fault;
+  // other pipes can still prepare and arm their cursor watermark.
+  assert(!guard && !locks && c.dbuf.updating==mask && !c.watermarkFaulted);
   assert(writes==(own?0:9) && c.pipe[p].wmPending==(own?0:2));
   assert(Display13FBMemory::field<unsigned>(path,0x35f0)==unsigned(!own));
  }

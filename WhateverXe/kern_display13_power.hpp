@@ -325,7 +325,7 @@ template<class IO,class PrepareDDIA> Result restore(IO &io,State &s,bool deferTC
     for(auto reg : registers)if(!valid(io,reg,value)) {
         r.status=Status::Unavailable;return r;
     }
-    for(unsigned d=0;d<Count;++d)if(s.refs[d] && !deferTC && tcAux(d) && !tcAuxSupported(io,0)) {
+    for(unsigned d=0;d<Count;++d)if(s.refs[d] && s.suspended && !deferTC && tcAux(d) && !tcAuxSupported(io,0)) {
         r.status=Status::UnqualifiedTCAUX;r.domain=d;return r;
     }
     r.status=Status::Complete;
@@ -344,7 +344,7 @@ template<class IO,class PrepareDDIA> Result restore(IO &io,State &s,bool deferTC
         if(r.status!=Status::Complete)break;
         if(!valid(io,control(d),value)) {r.status=Status::Unavailable;break;}
         if(d==unsigned(Domain::DDIA) && !prepareDDIA(value)) {r.status=Status::Unavailable;break;}
-        if(tcAux(d)) {r.status=enableTCAux(io,d);if(r.status!=Status::Complete)break;}
+        if(tcAux(d) && s.suspended) {r.status=enableTCAux(io,d);if(r.status!=Status::Complete)break;}
         if(!(value&request(d))) {
             if(!s.suspended) {r.status=Status::RequestLost;break;}
             io.write(control(d),value|request(d));++r.writes;s.owned|=1U<<d;
@@ -352,7 +352,7 @@ template<class IO,class PrepareDDIA> Result restore(IO &io,State &s,bool deferTC
         if(!valid(io,control(d),value)) {r.status=Status::Unavailable;break;}
         if(!(value&request(d))) {r.status=Status::RequestLost;break;}
         r.status=wait(io,control(d),enabled(d),tcAux(d)?500000:1000);
-        if(r.status==Status::Complete && tcAux(d))r.status=waitTCAuxHealth(io,d);
+        if(r.status==Status::Complete && tcAux(d) && s.suspended)r.status=waitTCAuxHealth(io,d);
         if(r.status!=Status::Complete)break;
         if(d<5)r.status=wait(io,Fuses,fuse(d),FuseTimeoutUs);
         if(r.status!=Status::Complete)break;

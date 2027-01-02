@@ -45,7 +45,7 @@ struct Display13FBDBUFIO:Display13FBBootIO {
 struct Context {
  void *power=nullptr,*controller=nullptr;IOWorkLoop *workLoop=nullptr;Map *map=nullptr;
  Display13Power::NativeBridge bridge;Display13Transcoder::Bindings transcoders;
- bool clockFaulted=false,restorePending=false,engineEnabled=false,clockStopped=true;
+ bool clockFaulted=false,restorePending=false,engineEnabled=false,clockStopped=true,sleepStopped=false;
  void *firmwareLink=nullptr;Display13FBMemory::Readout firmwarePlane;
  uint32_t restoreEpoch=0,resumeClockHz=0;
  Display13DBUF::State dbuf;unsigned pipe[3]{};

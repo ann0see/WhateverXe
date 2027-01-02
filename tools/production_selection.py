@@ -1,4 +1,6 @@
 """Compare selected function definitions using the release and observed Clang commands."""
+from __future__ import annotations
+
 import argparse
 from dataclasses import dataclass
 import difflib

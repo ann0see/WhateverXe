@@ -106,6 +106,19 @@ int main(){
   if(bad==0)io.wells=~0U;if(bad==1)io.wells=0;if(bad==2)io.r[0x70008]=~0U;if(bad==3)io.r[0x70008]=0x40000000;
   assert(!deferRearm(io,s,1));
  }
+ // An invalid association during native power-down must not latch a
+ // permanent Topology fault or clear the DE master. The caller still receives
+ // the non-faulting Topology status; normal owners and IRQ state remain intact.
+ {IO io;IOService ctl,fb,other;OSObject path;XE xe;callbackXE=&xe;owner=&ctl;framebuffer=&fb;
+  xe.adlnOutputWiring.valid=true;xe.adlnOutputWiring.dp=2;
+  display13FBIRQ={};auto &c=display13FBIRQ;c.base=&io;c.admittedPipes=1;
+  io.r[0x70008]=0xc0000000;
+  assert(enable(io,c.state,0,NativeGT,1,xe.adlnOutputWiring.hotplug())==Status::Complete);
+  assert(XE::wrapDisplay13FBEnableIRQ(&ctl)==kIOReturnSuccess);
+  XE::wrapDisplay13FBConfigureVBL(&ctl,&other,&path,true,true);
+  assert(!c.state.faulted && c.status==Status::Topology && (io.r[Master]&Enable));
+  assert(c.state.enabled && c.state.firstFailure==Status::Unavailable);
+ }
  puts("PASS production IRQ deferred enable -> VBL -> active bank, single/multi pipe and quiesce/owner/power boundaries");
 }
 '''

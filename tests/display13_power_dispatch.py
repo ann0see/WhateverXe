@@ -38,7 +38,7 @@ struct IORegistryEntry {static IORegistryEntry *getRegistryRoot(){static IORegis
  template<class...T>void setProperty(T...){};};
 constexpr uint32_t kIOReturnSuccess=0,kIOReturnNotReady=1,kIOReturnUnsupported=2;
 #define FunctionCast(f,p) reinterpret_cast<decltype(&f)>(p)
-struct {IOLock *lock=nullptr;uint32_t restoreEpoch=0;}display13FBPower;
+struct {IOLock *lock=nullptr;uint32_t restoreEpoch=0;bool engineEnabled=false,restorePending=false,sleepStopped=false;struct {struct {bool suspended=false;} state;} bridge;}display13FBPower;
 bool dsiModeTarget(IOService*){assert(false);return false;}
 bool dsiLifecycleTarget(IOService*,OSObject*){assert(false);return false;}
 bool dsiNativeUpdateAllowed(IOService*){assert(false);return false;}
@@ -128,7 +128,10 @@ int main(){
   assert(XE::wrapDisplay13SetPowerState(&f.fb[0],2)==0);
   assert(!wakes[0] && !wakes[1] && !wakes[2]); // initial start is not a wake
  }
- {Fixture f;hardwareReady=false;assert(XE::wrapDisplay13SetPowerState(&f.fb[0],2)==kIOReturnNotReady);
+ {Fixture f;hardwareReady=false;display13FBPower.engineEnabled=true;
+  // Shared flags that looked 'ready' must not turn a failed wake preparation
+  // into a native wake.
+  assert(XE::wrapDisplay13SetPowerState(&f.fb[0],2)==kIOReturnNotReady);
   assert(!nativeCalls && !wakes[0]);}
  {Fixture f;nativeResult=99;assert(XE::wrapDisplay13SetPowerState(&f.fb[0],2)==99);
   assert(nativeCalls==1 && !wakes[0] && !wakes[1]);}

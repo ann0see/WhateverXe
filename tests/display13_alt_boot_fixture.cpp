@@ -13,6 +13,7 @@
 #include "kern_display13_tc_native.hpp"
 #include "kern_display13_tc_lightup.hpp"
 #include "kern_display13_clock.hpp"
+#include "kern_display13_sleep_wells.hpp"
 #include "kern_display13_transcoder.hpp"
 #include "kern_xelp_link_requirements.hpp"
 #include "kern_xelp_sst_route.hpp"

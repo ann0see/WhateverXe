@@ -4,6 +4,7 @@
 #include <cassert>
 #include <map>
 #include <cstdio>
+#define FunctionCast(f,p) reinterpret_cast<decltype(&f)>(p)
 using IOLock=int;using IORecursiveLock=int;
 static unsigned ownerDepth,fbDepth;
 void IOLockLock(int*){assert(fbDepth && !ownerDepth);++ownerDepth;}
@@ -34,9 +35,22 @@ struct Display13FBDBUFIO {
 namespace TGLFBBinding {enum class Status {Unavailable,Complete};struct Readout {Status status{};unsigned pipe{},ddi{};};}
 namespace Display13FBTopology {bool multiOutputWiring(unsigned w){return w!=0;}bool selected(void*,uint32_t*,unsigned){return true;}}
 struct Pipe {
- IOService *memoryFramebuffer{};bool destroyingPath{},wmProgramming{},wmCommitting{};
+ IOService *memoryFramebuffer{};bool destroyingPath{},wmProgramming{},wmCommitting{},nativeWM{};
  unsigned wmPending{};uint64_t watermarkClockHz{};Display13WM::Plan wmProgram[2];Display13WM::Latch wmLatch;
 };
+static bool display13NeedsNativeWM(OSObject *plane) {
+ if(!plane || plane->getMetaClass()->getClassSize()<0x1C8)return false;
+ const auto fb=Display13FBMemory::field<IOService *>(plane,0x68);
+ if(fb && fb->getMetaClass()->getClassSize()>=0x4B90 &&
+    (Display13FBMemory::field<uint32_t>(fb,0x4338)&0x30))return true;
+ const auto ctl=Display13FBMemory::field<uint32_t>(plane,0x100);
+ return ctl!=UINT32_MAX && !Display13WM::supportedRGBControl(ctl);
+}
+static void display13UseNativeWM(Pipe &pipe) {
+ pipe.nativeWM=true;pipe.watermarkClockHz=0;pipe.wmPending=0;
+ for(auto &program:pipe.wmProgram)program.status=Display13WM::Status::Unavailable;
+ pipe.wmLatch.status=Display13WM::Status::Unavailable;
+}
 struct Power {
  int *lock{};IOService *controller{};Map *map{};void *power{};
  bool engineEnabled{},clockStopped{},memoryFaulted{},clockFaulted{},watermarkFaulted{};
@@ -60,7 +74,7 @@ bool dsiModeTarget(IOService *fb){return fb && fb==dsiFB;}
 struct XE {
  bool display13FBDBUFHooksReady=true,display13FBWatermarkHooksReady=true;struct {unsigned dsi=0;operator unsigned()const{return 0x78;}}adlnOutputWiring;void *adlnPlatform{};
  bool dsiStopAttempted=false;
- uintptr_t adlnAdjustPixelClock=0;
+ uintptr_t adlnAdjustPixelClock=0,orgDisplay13WMArmUpdate=0;
  static bool dsiSharedWriterStopped(IOService*,unsigned);
  static void wrapAlderLakeNPipeWMSetup(IOService*,IOService*,OSObject*,void*);
  static void adlnSetupDBUFPipe(IOService*,IOService*,unsigned,bool);
@@ -109,6 +123,7 @@ void setup(Map &map){
   ((OSObject*)fb[p])->size=sizeof(fb[p]);((OSObject*)planes[p])->size=sizeof(planes[p]);
   c.pipe[p].memoryFramebuffer=(IOService*)fb[p];put(fb[p],0x4220,&frameMutex);put(fb[p],0x4A00,1U);put(fb[p],0x4A08,(OSObject*)paths[p]);
   put(paths[p],0x32C8,(OSObject*)planes[p]);put(planes[p],0x68,(IOService*)fb[p]);put(planes[p],0x70,(OSObject*)paths[p]);
+  put(planes[p],0x100,0x84000000U);
  }
  Display13FBDBUFIO io{&map};assert(Display13DBUF::begin(io,c.dbuf,7)==Display13DBUF::Status::Complete);
  badBinding=failPrimary=failWM=false;armCalls=0;records.clear();nextLatch={};
@@ -171,14 +186,17 @@ int main(){
  }
  // Generic unavailable results, mismatches, timeouts and allocation failures
  // must not be turned into deferred success by the new branch.
- for(unsigned fault=0;fault<6;++fault){
+ for(unsigned fault=0;fault<5;++fault){
   Map map;setup(map);auto &c=display13FBPower;
   if(fault==1){nextLatch.status=S::Conflict;nextLatch.check=C::AwaitingScanout;}
   if(fault==2){nextLatch.status=S::CommitTimeout;nextLatch.check=C::Frame;}
   if(fault==3)failPrimary=true;
   if(fault==4)failWM=true;
-  if(fault==5)badBinding=true;
   XE::adlnSetupDBUFPipe(c.controller,(IOService*)fb[0],0,false);assert(c.dbuf.faulted);
  }
+ // A malformed path association skips the DBUF hook rather than latching a
+ // resource fault for an unrelated callback.
+ {Map map;setup(map);auto &c=display13FBPower;badBinding=true;
+  XE::adlnSetupDBUFPipe(c.controller,(IOService*)fb[0],0,false);assert(!c.dbuf.faulted);}
  assert(!ownerDepth&&!fbDepth);puts("production DBUF setup: deferred retirement and failure guards passed");
 }
